@@ -74,8 +74,7 @@ export function generateMetadata({ params }: { params: { locale: string; slug: s
       type: "website",
       url,
     },
-    alternates: { canonical: url, languages: { en: url } },
-    robots: "index, follow",
+        robots: "index, follow",
   };
 }
 

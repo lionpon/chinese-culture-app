@@ -6,7 +6,6 @@ import {
 } from "@/data/nfl-2026";
 import { predictMatch, getAccuracyStats, getWeekPredictions, type MatchPrediction, type Prediction } from "@/lib/nfl";
 import { fetchNflResults, mergeNflResults } from "@/lib/nfl-results";
-import { BASE_URL } from "@/lib/config";
 import NflCTA from "@/components/NflCTA";
 import GuideCTA from "@/components/GuideCTA";
 import EmailCaptureForm from "@/components/EmailCaptureForm";
@@ -133,15 +132,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: u.title, description: u.desc,
     openGraph: { title: u.ogTitle, description: u.ogDesc },
     robots: "index, follow",
-    alternates: {
-      languages: {
-        en: `${BASE_URL}/nfl`,
-        ru: `${BASE_URL}/ru/nfl`,
-        ja: `${BASE_URL}/ja/nfl`,
-        ko: `${BASE_URL}/ko/nfl`,
-      },
-    },
-  };
+      };
 }
 
 const PREDICTION_LABELS: Record<string, Record<Prediction, string>> = {

@@ -35,15 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: (m.title as string) || "Chinese Dream Interpretation",
       description: m.description ?? undefined,
     },
-    alternates: {
-      languages: {
-        en: `${BASE_URL}/dream-interpretation`,
-        ru: `${BASE_URL}/ru/dream-interpretation`,
-        ja: `${BASE_URL}/ja/dream-interpretation`,
-        ko: `${BASE_URL}/ko/dream-interpretation`,
-      },
-    },
-  };
+      };
 }
 
 export default function DreamInterpretationLayout({

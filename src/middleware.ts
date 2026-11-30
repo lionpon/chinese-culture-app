@@ -84,6 +84,9 @@ export default function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
+  // CanonicalHead 用：把原始路径传给 RSC（不含查询串，防 utm 污染 canonical）
+  req.headers.set("x-original-path", req.nextUrl.pathname);
+
   return intlMiddleware(req);
 }
 

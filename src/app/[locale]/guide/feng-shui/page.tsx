@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Link } from "@/navigation";
 import GuideFaq from "@/components/GuideFaq";
-import { BASE_URL } from "@/lib/config";
 
 type Props = { params: { locale: string } };
 
@@ -128,15 +127,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: c.desc,
     openGraph: { title: c.ogTitle, description: c.ogDesc },
     robots: "index, follow",
-    alternates: {
-      languages: {
-        en: `${BASE_URL}/guide/feng-shui`,
-        ru: `${BASE_URL}/ru/guide/feng-shui`,
-        ja: `${BASE_URL}/ja/guide/feng-shui`,
-        ko: `${BASE_URL}/ko/guide/feng-shui`,
-      },
-    },
-  };
+      };
 }
 
 export default function FengShuiPage({ params }: Props) {

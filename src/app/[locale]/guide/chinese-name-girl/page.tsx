@@ -180,15 +180,7 @@ const CONTENT: Record<string, { title: string; desc: string; ogTitle: string; og
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = CONTENT[params.locale] || CONTENT.en;
   return { title: c.title, description: c.desc, openGraph: { title: c.ogTitle, description: c.ogDesc },
-    alternates: {
-      languages: {
-        en: "https://www.culture-of-china.com/guide/chinese-name-girl",
-        ru: "https://www.culture-of-china.com/ru/guide/chinese-name-girl",
-        ja: "https://www.culture-of-china.com/ja/guide/chinese-name-girl",
-        uk: "https://www.culture-of-china.com/uk/guide/chinese-name-girl"
-      },
-    },
-    robots: "index, follow"
+        robots: "index, follow"
   };
 }
 

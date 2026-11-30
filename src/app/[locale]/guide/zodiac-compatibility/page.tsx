@@ -159,14 +159,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: c.title,
     description: c.desc,
     openGraph: { title: c.ogTitle, description: c.ogDesc },
-    alternates: {
-      languages: {
-        en: "https://www.culture-of-china.com/guide/zodiac-compatibility",
-        ru: "https://www.culture-of-china.com/ru/guide/zodiac-compatibility",
-        ja: "https://www.culture-of-china.com/ja/guide/zodiac-compatibility",
-      },
-    },
-    robots: "index, follow",
+        robots: "index, follow",
   };
 }
 

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import GuideFaq from "@/components/GuideFaq";
 import GuideCTA from "@/components/GuideCTA";
 import GuideToolEmbed from "@/components/GuideToolEmbed";
-import { BASE_URL } from "@/lib/config";
 
 type Props = { params: { locale: string } };
 
@@ -104,15 +103,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: c.desc,
     openGraph: { title: c.ogTitle, description: c.ogDesc },
     robots: "index, follow",
-    alternates: {
-      languages: {
-        en: `${BASE_URL}/guide/dream-meaning`,
-        ru: `${BASE_URL}/ru/guide/dream-meaning`,
-        ja: `${BASE_URL}/ja/guide/dream-meaning`,
-        ko: `${BASE_URL}/ko/guide/dream-meaning`,
-      },
-    },
-  };
+      };
 }
 
 const SYMBOLS: Record<string, { symbol: string; keyword: string; meaning: string; type: string }[]> = {

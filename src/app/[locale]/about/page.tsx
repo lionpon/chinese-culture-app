@@ -25,15 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: { card: "summary_large_image", title: t("meta.title"), description: t("meta.description") },
     robots: "index, follow",
-    alternates: {
-      languages: {
-        en: `${BASE_URL}/about`,
-        ru: `${BASE_URL}/ru/about`,
-        ja: `${BASE_URL}/ja/about`,
-        ko: `${BASE_URL}/ko/about`,
-      },
-    },
-  };
+      };
 }
 
 export default function AboutPage({ params }: Props) {

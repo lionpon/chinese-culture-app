@@ -16,15 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${snakeYear.yearTitle[l]} — ${snakeYear.yearSubtitle[l]}`,
     description: snakeYear.seoDescription[l],
-    alternates: {
-      languages: {
-        en: "/snake-2027",
-        ru: "/ru/snake-2027",
-        ja: "/ja/snake-2027",
-        ko: "/ko/snake-2027",
-      },
-    },
-  };
+      };
 }
 
 export default async function Snake2027Page({ params }: Props) {

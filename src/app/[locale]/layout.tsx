@@ -7,6 +7,7 @@ import AppProvider from "@/components/AppProvider";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import AutoDailyReport from "@/components/AutoDailyReport";
 import JsonLd from "@/components/JsonLd";
+import CanonicalHead from "@/components/CanonicalHead";
 import NavMenu from "@/components/NavMenu";
 import CookieConsent from "@/components/CookieConsent";
 import ShareButton from "@/components/ShareButton";
@@ -89,19 +90,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [`${BASE_URL}/api/og?lang=${locale}`],
     },
     robots: { index: true, follow: true },
-    alternates: {
-      languages: {
-        en: `${BASE_URL}`,
-        ru: `${BASE_URL}/ru`,
-        ja: `${BASE_URL}/ja`,
-        ko: `${BASE_URL}/ko`,
-        uk: `${BASE_URL}/uk`,
-      },
-      types: {
-        "application/rss+xml": `${BASE_URL}/api/rss`,
-      },
-    },
-  };
+      };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -147,6 +136,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <Suspense fallback={null}>
             <AutoDailyReport />
           </Suspense>
+          <CanonicalHead locale={params.locale} />
           <JsonLd />
           <AppProvider>
             <AnalyticsTracker />

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Link } from "@/navigation";
 import { MATCHES, GROUPS, type WCMatch, getMatchesByDate } from "@/data/world-cup-2026";
 import { predictMatch, getAccuracyStats, type MatchPrediction, type Prediction } from "@/lib/world-cup";
-import { BASE_URL } from "@/lib/config";
 import WorldCupCTA from "@/components/WorldCupCTA";
 import GuideCTA from "@/components/GuideCTA";
 import EmailCaptureForm from "@/components/EmailCaptureForm";
@@ -101,15 +100,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: u.title, description: u.desc,
     openGraph: { title: u.ogTitle, description: u.ogDesc },
     robots: "index, follow",
-    alternates: {
-      languages: {
-        en: `${BASE_URL}/world-cup`,
-        ru: `${BASE_URL}/ru/world-cup`,
-        ja: `${BASE_URL}/ja/world-cup`,
-        ko: `${BASE_URL}/ko/world-cup`,
-      },
-    },
-  };
+      };
 }
 
 const PREDICTION_LABELS: Record<string, Record<Prediction, string>> = {

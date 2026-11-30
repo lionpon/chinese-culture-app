@@ -35,15 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${name} — ${labels[l].titleSuffix}`,
     description: `${pred.summary} · Career: ${pred.career.slice(0,80)}... · Lucky: ${pred.luckyColor}`,
-    alternates: {
-      languages: {
-        en: `/snake-2027/${animal}`,
-        ru: `/ru/snake-2027/${animal}`,
-        ja: `/ja/snake-2027/${animal}`,
-        ko: `/ko/snake-2027/${animal}`,
-      },
-    },
-  };
+      };
 }
 
 export default async function AnimalPage({ params }: Props) {

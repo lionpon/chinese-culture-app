@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import GuideFaq from "@/components/GuideFaq";
-import { BASE_URL } from "@/lib/config";
 import GuideCTA from "@/components/GuideCTA";
 
 type Props = { params: { locale: string } };
@@ -103,15 +102,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: c.desc,
     openGraph: { title: c.ogTitle, description: c.ogDesc },
     robots: "index, follow",
-    alternates: {
-      languages: {
-        en: `${BASE_URL}/guide/face-reading`,
-        ru: `${BASE_URL}/ru/guide/face-reading`,
-        ja: `${BASE_URL}/ja/guide/face-reading`,
-        ko: `${BASE_URL}/ko/guide/face-reading`,
-      },
-    },
-  };
+      };
 }
 
 const FEATURES: Record<string, { feature: string; meaning: string }[]> = {

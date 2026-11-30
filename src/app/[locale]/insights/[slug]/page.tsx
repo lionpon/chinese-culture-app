@@ -4,7 +4,6 @@ import { prisma } from "@/lib/db";
 import { Link } from "@/navigation";
 import { FAQSchema } from "@/components/JsonLd";
 import GuideCTA from "@/components/GuideCTA";
-import { BASE_URL } from "@/lib/config";
 
 type Props = { params: { locale: string; slug: string } };
 
@@ -29,8 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: a.title,
     description: a.metaDesc,
     robots: "index, follow",
-    alternates: { canonical: `${BASE_URL}/insights/${a.slug}` },
-  };
+      };
 }
 
 export default async function InsightArticlePage({ params }: Props) {
