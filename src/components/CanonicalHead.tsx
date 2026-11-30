@@ -18,7 +18,7 @@ export default async function CanonicalHead({ locale }: { locale: string }) {
       : bare.startsWith(`/${locale}`)
         ? bare.slice(locale.length + 1) || "/"
         : bare;
-  const canon = `${BASE_URL}${norm === "/" ? "" : norm}`;
+  const canon = `${BASE_URL}${locale === "en" ? "" : `/${locale}`}${norm === "/" ? "" : norm}`;
   const langUrl = (l: string) =>
     `${BASE_URL}${l === "en" ? "" : `/${l}`}${norm === "/" ? "" : norm}`;
 
