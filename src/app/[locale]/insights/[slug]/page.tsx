@@ -21,6 +21,14 @@ async function getArticle(slug: string): Promise<ArticleRow | null> {
   return rows[0] || null;
 }
 
+// 2026-12-06 blog 收录修复：运行时缓存兜底（实例内 1h，消除每请求 DB 查询；构建期静态化未生效时靠它）
+import { unstable_cache } from "next/cache";
+const getArticleCached = unstable_cache(
+  async (slug: string) => getArticle(slug),
+  ["insights-article"],
+  { revalidate: 3600 }
+);
+
 // 2026-12-06 blog 收录修复：构建期静态化已发布文章（消除每请求 DB 查询 3.8-6.6s 慢页）
 export async function generateStaticParams() {
   try {
@@ -41,7 +49,7 @@ const SIBLINGS: { slug: string; label: string }[] = [
 ];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const a = await getArticle(params.slug);
+  const a = await getArticleCached(params.slug);
   if (!a) return {};
   return {
     title: a.title,
@@ -51,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function InsightArticlePage({ params }: Props) {
-  const a = await getArticle(params.slug);
+  const a = await getArticleCached(params.slug);
   if (!a) notFound();
   const sections = JSON.parse(a.sections) as { h: string; p: string[] }[];
   const faqs = JSON.parse(a.faqs) as { q: string; a: string }[];
