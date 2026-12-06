@@ -72,6 +72,25 @@ export default async function Snake2027Page({ params }: Props) {
         </div>
       </section>
 
+      {/* 12/6 blog 收录修复：运势文章入口（给 insights 页供内链） */}
+      <section className="mb-8">
+        <h2 className="text-lg font-semibold text-center mb-3" style={{ color: "var(--text-primary)" }}>
+          {l === "ru" ? "Гороскопы на 2027 год" : l === "ja" ? "2027年 干支別 運勢" : l === "ko" ? "2027년 띠별 운세" : "2027 Zodiac Fortune Readings"}
+        </h2>
+        <div className="flex flex-wrap justify-center gap-2">
+          {[
+            { slug: "rat-2027-fortune", label: l === "ru" ? "Крыса" : l === "ja" ? "子（ネズミ）" : l === "ko" ? "쥐" : "Rat" },
+            { slug: "dragon-2027-fortune", label: l === "ru" ? "Дракон" : l === "ja" ? "辰（タツ）" : l === "ko" ? "용" : "Dragon" },
+            { slug: "pig-2027-fortune", label: l === "ru" ? "Свинья" : l === "ja" ? "亥（イノシシ）" : l === "ko" ? "돼지" : "Pig" },
+            { slug: "dog-2027-fortune", label: l === "ru" ? "Собака" : l === "ja" ? "戌（イヌ）" : l === "ko" ? "개" : "Dog" },
+          ].map((a) => (
+            <Link key={a.slug} href={`/insights/${a.slug}`} className="card-classic px-4 py-2 text-sm font-medium transition-all hover:shadow-md">
+              {a.label} 2027
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* CTA */}
       <div className="text-center mb-12">
         <GuideCTA service="naming" href="/naming" />

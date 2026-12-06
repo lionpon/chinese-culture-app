@@ -21,6 +21,25 @@ async function getArticle(slug: string): Promise<ArticleRow | null> {
   return rows[0] || null;
 }
 
+// 2026-12-06 blog 收录修复：构建期静态化已发布文章（消除每请求 DB 查询 3.8-6.6s 慢页）
+export async function generateStaticParams() {
+  try {
+    const rows = await prisma.$queryRawUnsafe<{ slug: string }[]>(
+      `SELECT slug FROM "ProgrammaticArticle" WHERE status='published'`
+    );
+    return rows.map((r) => ({ slug: r.slug }));
+  } catch {
+    return [];
+  }
+}
+
+const SIBLINGS: { slug: string; label: string }[] = [
+  { slug: "rat-2027-fortune", label: "Rat 2027 Fortune" },
+  { slug: "dragon-2027-fortune", label: "Dragon 2027 Fortune" },
+  { slug: "pig-2027-fortune", label: "Pig 2027 Fortune" },
+  { slug: "dog-2027-fortune", label: "Dog 2027 Fortune" },
+];
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await getArticle(params.slug);
   if (!a) return {};
@@ -64,6 +83,16 @@ export default async function InsightArticlePage({ params }: Props) {
           <li><Link href="/tools/lunar-calendar">Convert any date to the lunar calendar</Link></li>
           <li><Link href="/calendar">Check the auspicious rating of your chosen day</Link></li>
           <li><Link href="/naming">Get 5 personalized names from your birth chart</Link></li>
+        </ul>
+      </div>
+
+      {/* 12/6 blog 收录修复：四篇运势文章互链（消除孤岛，供 Google 自然发现） */}
+      <div className="not-prose my-6">
+        <p className="text-sm font-semibold mb-2">More 2027 fortune readings</p>
+        <ul className="space-y-1 text-sm list-disc list-inside">
+          {SIBLINGS.filter((s) => s.slug !== params.slug).map((s) => (
+            <li key={s.slug}><Link href={`/insights/${s.slug}`}>{s.label}</Link></li>
+          ))}
         </ul>
       </div>
 
