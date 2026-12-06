@@ -5,7 +5,7 @@
 
 ## 第 1 批（~11/30-12/1，清单未落盘，失传）
 
-## 第 2 批（2026-12-06 修正版，经 URL Inspection API 逐条核验为真实未索引/需重抓页）
+## 第 2 批（2026-12-06 修正版，✅ 已全部提交申请），经 URL Inspection API 逐条核验为真实未索引/需重抓页）
 > ⚠️ 早前版本 A 组 6 个 grand-opening/housewarming URL 为**臆造 slug 的错误清单**（EVENTS 无此二事件，页面 404），已作废。教训：候选 URL 必须逐条 curl 验证 200 再交给用户。
 
 **A 组：已抓取/已发现未索引（直接申请）**
@@ -24,3 +24,7 @@
 
 ## 检查工具
 - URL Inspection API（服务账号 + 本地代理 7890）；交付用户前必须 curl 逐条验证 200
+
+## 后续验证
+- 12/7-12/9 用 URL Inspection API 复检这 10 个 URL 的 coverageState 变化
+- B 组（重复页）重点看是否认领了新的 self-canonical
