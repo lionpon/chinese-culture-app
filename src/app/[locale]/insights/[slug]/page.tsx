@@ -29,17 +29,9 @@ const getArticleCached = unstable_cache(
   { revalidate: 3600 }
 );
 
-// 2026-12-06 blog 收录修复：构建期静态化已发布文章（消除每请求 DB 查询 3.8-6.6s 慢页）
-export async function generateStaticParams() {
-  try {
-    const rows = await prisma.$queryRawUnsafe<{ slug: string }[]>(
-      `SELECT slug FROM "ProgrammaticArticle" WHERE status='published'`
-    );
-    return rows.map((r) => ({ slug: r.slug }));
-  } catch {
-    return [];
-  }
-}
+// 2026-12-06 blog 收录修复：强制动态渲染——静态化会与布局 CanonicalHead 的 headers() 冲突
+// （DYNAMIC_SERVER_USAGE 500）。慢页问题由下方 unstable_cache（1h）解决。
+export const dynamic = "force-dynamic";
 
 const SIBLINGS: { slug: string; label: string }[] = [
   { slug: "rat-2027-fortune", label: "Rat 2027 Fortune" },
