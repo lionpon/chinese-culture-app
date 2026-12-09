@@ -28,3 +28,9 @@
 ## 后续验证
 - 12/7-12/9 用 URL Inspection API 复检这 10 个 URL 的 coverageState 变化
 - B 组（重复页）重点看是否认领了新的 self-canonical
+
+## 第 2 批复检结果（2026-12-09 检查 API）
+
+- **已收录 7/10**：dream-meaning(en/ru)、world-cup、insights(dragon/pig × en/ru)、ru wedding-dates-2026（12/06 收录，申请当天生效）
+- **Google 选了别的 canonical 3/10**：ru/insights/pig-2027-fortune（内容与 en 完全相同，Google 正确地判 en 为 canonical——可接受）、guide/iching、guide/wedding-dates-2026（待重抓，观察）
+- 结论：申请流程有效；重复页的 canonical 认领有滞后，12/20 随 uk 判定再复检一次
