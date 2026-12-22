@@ -81,15 +81,16 @@ curl -s -X POST "https://www.culture-of-china.com/api/checkout" \
 | 项 | 位置 |
 |---|---|
 | 用量（实例小时/带宽/构建分钟） | `https://dashboard.render.com/billing` |
-| ~~升级 Starter（$7/月）~~ | ✅ 已完成 2026-08-28；续费评估 9 月底 |
+| 档位（12/22 核实） | **Hobby 免费档**——8/28 Starter 升级从未生效（账单无 $7，仅 9/10 月 ~5.2 元带宽按量）；`render.yaml` 声明 `plan: free`，blueprint 同步会强制回退免费档 |
+| 带宽配额 | 5 GB/月内含，超限按量（~$0.15/GB）；12/22 已用 >70%，月底可能轻微超（预计几毛钱级）；**每月下旬查一次 billing 用量** |
 | 服务环境变量 | dashboard → chinese-culture-app → Environment |
 | 日志 | 同服务 → Logs（导出后找 `Checkout error:` 等） |
 
 **环境变量审计清单**（8/27 已全部核过，变更才需重查）：
 `PAYPAL_PDT_TOKEN`=`jvQnz...TKi` · `PAYPAL_SANDBOX`=`false` · `PAYPAL_EMAIL`=`22728717@qq.com` · `NEXT_PUBLIC_APP_URL`=`https://www.culture-of-china.com`
 
-**Starter 特性（2026-08-28 起，$7/月）**：无休眠、无冷启动、无 750h 上限。`monitor.yml` 每 10 分钟 ping `/api/health`，失败退出码 → 真实故障才收告警邮件。**告警邮件 ≠ 服务挂了**，先 curl /api/health 再下结论。
-**历史（免费档，已退役）**：750h/月；15 分钟无请求休眠；冷启动 30-60s 超 keep-alive curl 45s 误报失败邮件；4 组 cron 每 7-17min ping，实例小时 ~700h/月贴线。
+**当前档位（12/22 核实：Hobby 免费档）**：8/28 的 Starter 升级**从未生效**（账单无 $7 扣款）；`render.yaml` 声明 `plan: free`，blueprint 同步会把服务拉回免费档——**要升档必须同时改 `render.yaml`**，否则下次同步被回退。免费档特性：750h/月上限（`monitor.yml` 每 10 分钟 ping `/api/health` 保活，~720h/月贴线）、15 分钟无请求休眠、冷启动 30-60s（超 keep-alive 会误报失败邮件）。**告警邮件 ≠ 服务挂了**，先 curl /api/health 再下结论。带宽 5 GB/月内含、超限按量 ~$0.15/GB——每月下旬查一次 billing 用量。
+**历史**：4 组 cron 每 7-17min ping 保活（免费档时代，实例小时 ~700h/月贴线），2026-08-28 起收敛为单 cron 监控。
 
 ---
 

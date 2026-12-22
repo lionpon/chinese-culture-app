@@ -26,7 +26,7 @@ Next.js 14 · TypeScript · Prisma · Supabase PostgreSQL · Tailwind CSS · nex
 | 项 | 值 |
 |---|---|
 | 仓库 | `git@github.com:lionpon/chinese-culture-app.git` (master) |
-| 托管 | Render (oregon, **Starter $7/月** — 2026-08-28 升级，无休眠/无 750h 上限) |
+| 托管 | Render (oregon, **Hobby 免费档** — 12/22 核实：8/28 的 Starter 升级从未生效；9/10 月账单仅 ~5.2 元带宽按量、11 月起无账单；`render.yaml` 声明 `plan: free`；5 GB/月带宽内含、超限按量 ~$0.15/GB) |
 | 数据库 | Supabase PostgreSQL (vnktcrolpcyktduldpfm) — migrated from Neon 2026-07-20 |
 | 支付 | PayPal Standard Checkout (`22728717@qq.com`) |
 | 监控 | GitHub Actions `monitor.yml`（每 10 分钟 ping `/api/health`，失败才发告警邮件；原 `keepalive.yml` 4 组 cron 随免费档退役）|
@@ -199,6 +199,15 @@ PayPal Standard Checkout，支持信用卡支付。
 - **关闭**：访问任何页面 `?test=0`
 - **实现**：middleware 设置 `cc_test_mode` cookie → AnalyticsTracker 客户端跳过 → `/api/track` 服务端跳过
 - 部署前务必确认已关闭测试模式（或关闭不影响，只是你自己的访问不被统计）
+
+## 近期状态 (2026-12-22)
+
+- **线上版本**：无代码变更（`a65c8db` 至今）；本日为 12/20 两节点补做 + Render 档位定案 + 台账修正
+- **🔧 Render 档位定案**：服务实为 **Hobby 免费档**——8/28「升级 Starter」从未生效（账单无 $7；9/10 月仅 ~5.2 元带宽按量，11 月起无账单）；根因 = `render.yaml` 写死 `plan: free`，blueprint 同步强制回退。**升档必须同时改 `render.yaml`**。带宽 5GB/月内含，12/22 已 >70%，月底可能轻微超（按量计费推算几毛钱级）；规矩 = **每月下旬查一次 billing 用量**
+- **uk 预案 A 判定（12/20 节点）**：字面达标（uk 页窗口 CTR 0.549% ≥ 0.5% 阈值，17 点击/3,094 曝光，对照首 4 周 0.22% 为 2.5×；大词仍 0 点击）→ 但 n=17，CI [0.29%,0.81%] 跨三档 → **延窗 1/3 复判**；boy 页扩展暂缓；政策页乌语翻译可先行（待拍板）
+- **GSC 批次 2 canonical 复检**：wedding-dates-2026 ✅ 已认领（12/16 起，位次深属排名问题）；iching ❌ 仍重复页 → 接受现状结案
+- **观察期**：12/23 意图选择器二判 → 1/3 uk 复判 + ru 加码判定
+- **待办**：政策页乌语翻译（待拍板）；VK 手机流量（随时）；NFL 1/15 止损线
 
 ## 近期状态 (2026-11-05)
 
