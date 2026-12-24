@@ -35,7 +35,7 @@
 - **Google 选了别的 canonical 3/10**：ru/insights/pig-2027-fortune（内容与 en 完全相同，Google 正确地判 en 为 canonical——可接受）、guide/iching、guide/wedding-dates-2026（待重抓，观察）
 - 结论：申请流程有效；重复页的 canonical 认领有滞后，12/20 随 uk 判定再复检一次
 
-## 第 2 批复检·第二次（2026-12-22，补 12/20 节点）
+## 第 2 批复检·第二次（2026-12-24，补 12/20 节点）
 
 - 数据源：GscPerformance 页面维度（11/20 起）+ 线上页面实查（两页均 200、self-canonical 标签正确 ✅）
 - **wedding-dates-2026（en）**：✅ **已认领** self-canonical——12/16 起重抓后曝光回归本 URL（28/5/19/19），但位次深（48-78）。收录层面结案；排名弱属页面竞争力问题，非 canonical 问题
