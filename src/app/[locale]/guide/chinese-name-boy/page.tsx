@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Link } from "@/navigation";
 import GuideFaq from "@/components/GuideFaq";
 import GuideToolEmbed from "@/components/GuideToolEmbed";
-import IntentSelector from "@/components/IntentSelector";
 import { BOY_NAMES_EN, BOY_NAMES_RU } from "@/data/name-lists";
 
 type Props = { params: { locale: string } };
@@ -134,7 +133,6 @@ export default function ChineseNameBoyGuide({ params: { locale } }: Props) {
       <div className="not-prose my-4 p-3 rounded-lg" style={{ backgroundColor: "var(--gold-subtle)", borderLeft: "3px solid var(--gold)" }}>
         <p className="text-sm leading-relaxed" style={{ color: "var(--text-body)" }}>{c.directAnswer}</p>
       </div>
-      <IntentSelector />
       <hr className="my-6 border-stone-200" />
       <h2>{c.howTitle}</h2>
       <p>{c.howBody1}</p>
