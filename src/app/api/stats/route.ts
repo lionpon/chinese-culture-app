@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 
+// 构建期静态探测会真实执行本路由（10/28 教训），DB 抖动即 build 超时 → 强制动态
+export const dynamic = "force-dynamic";
+
 let cached: { countries: number; readings: number; ts: number } | null = null;
 const TTL = 300_000; // 5 min
 
