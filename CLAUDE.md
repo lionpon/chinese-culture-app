@@ -200,6 +200,14 @@ PayPal Standard Checkout，支持信用卡支付。
 - **实现**：middleware 设置 `cc_test_mode` cookie → AnalyticsTracker 客户端跳过 → `/api/track` 服务端跳过
 - 部署前务必确认已关闭测试模式（或关闭不影响，只是你自己的访问不被统计）
 
+## 近期状态 (2026-12-25)
+
+- **线上版本**：`51f0c11`（uk 政策页翻译 + 全站邮箱统一；生产已验证）
+- **🌐 uk 政策页翻译**：`/uk/privacy`、`/uk/terms` 全量 native 乌克兰语（11/5 欠账交付）；en/ru/ja/ko 零改动；390px E2E 通过
+- **📮 邮箱统一（Meta 认证准备）**：全站联系邮箱统一 `contact@culture-of-china.com`——privacy/terms/about/messages 旧域名 easternwisdom.app 残留 12 处清零；联系表单收件 = Zoho contact@（Render env 已切换部署）；Resend 域名验证确认早已完成；**Meta Verified 订阅记账待用户操作**
+- **观察期**：1/3 uk 复判 + ru 加码判定；12/30-31 Render 带宽月底检查
+- **待办**：en 隐私政策 §3a(Anthropic)/§8(Qwen) 矛盾勘误（待拍板）；政策页翻译已完结；VK 手机流量（随时）；NFL 1/15 止损线
+
 ## 近期状态 (2026-12-24)
 
 - **线上版本**：`290e0be`（选择器移除 + /api/stats force-dynamic；生产已验证）；本日为 12/20 两节点补做 + Render 档位定案 + Zoho 域名邮箱开通 + 意图选择器二判
