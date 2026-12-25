@@ -57,11 +57,13 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         result. It is not used for identification, authentication, profiling, or any purpose other
         than this reading.</li>
         <li><strong>No Training:</strong> We do not use your palm image to train machine learning models.
-        Our AI provider&apos;s API is accessed via OpenRouter. Neither OpenRouter nor the underlying model
-        provider (Qwen / Alibaba Cloud) train on API-submitted data.</li>
+        Our AI providers&apos; APIs are accessed via OpenRouter. Neither OpenRouter nor the underlying model
+        providers (Qwen / Alibaba Cloud, OpenAI, Google) train on API-submitted data.</li>
         <li><strong>No Sale or Disclosure:</strong> We do not sell, lease, trade, or otherwise disclose
-        your palm image to any third party. It is transmitted only to Anthropic&apos;s API for processing,
-        and only over encrypted (TLS) connections.</li>
+        your palm image to any third party. It is transmitted only to OpenRouter for processing,
+        and only over encrypted (TLS) connections. Image analysis is performed by vision models served
+        through OpenRouter — primarily Qwen (Alibaba Cloud), with gpt-4o-mini (OpenAI) and
+        gemini-2.0-flash (Google) as automatic fallbacks.</li>
         <li><strong>No Collection of Minors&apos; Data:</strong> We do not knowingly process palm images
         from individuals under 18 years of age.</li>
       </ul>
@@ -168,7 +170,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
       </p>
       <ul>
         <li><strong>PayPal</strong> — Payment processing (supports PayPal accounts and major credit/debit cards). Receives only your payment instrument details (not your cultural input data).</li>
-        <li><strong>OpenRouter (OpenRouter, Inc.)</strong> — AI API gateway routing Palm Reading requests. Receives only your palm image (transmitted over encrypted TLS). Underlying model inference is performed by <strong>Qwen (Alibaba Cloud)</strong>. Neither OpenRouter nor Alibaba Cloud store API-submitted images or use them for model training.</li>
+        <li><strong>OpenRouter (OpenRouter, Inc.)</strong> — AI API gateway routing Palm Reading requests. Receives only your palm image (transmitted over encrypted TLS). Underlying model inference is performed primarily by <strong>Qwen (Alibaba Cloud)</strong>, with <strong>gpt-4o-mini (OpenAI)</strong> and <strong>gemini-2.0-flash (Google)</strong> as automatic fallbacks. Neither OpenRouter nor these providers store API-submitted images or use them for model training.</li>
         <li><strong>Render (Render Services, Inc.)</strong> — US-based cloud hosting. Our application code and database queries run on Render infrastructure.</li>
         <li><strong>Supabase, Inc.</strong> — US-based managed PostgreSQL database. All stored data resides in Supabase&apos;s us-east-1 region.</li>
       </ul>
