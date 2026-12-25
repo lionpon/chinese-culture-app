@@ -1,0 +1,103 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Link } from "@/navigation";
+import { goatYear, goatFortunes, zodiacAnimals, type Lang } from "@/data/goat-2027";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
+import GuideCTA from "@/components/GuideCTA";
+
+const names: Record<Lang, Record<string, string>> = {
+  en: { rat: "Rat", ox: "Ox", tiger: "Tiger", rabbit: "Rabbit", dragon: "Dragon", snake: "Snake", horse: "Horse", goat: "Goat", monkey: "Monkey", rooster: "Rooster", dog: "Dog", pig: "Pig" },
+  ru: { rat: "Крыса", ox: "Бык", tiger: "Тигр", rabbit: "Кролик", dragon: "Дракон", snake: "Змея", horse: "Лошадь", goat: "Коза", monkey: "Обезьяна", rooster: "Петух", dog: "Собака", pig: "Свинья" },
+  ja: { rat: "子", ox: "丑", tiger: "寅", rabbit: "卯", dragon: "辰", snake: "巳", horse: "午", goat: "未", monkey: "申", rooster: "酉", dog: "戌", pig: "亥" },
+  uk: { rat: "Щур", ox: "Бик", tiger: "Тигр", rabbit: "Кролик", dragon: "Дракон", snake: "Змія", horse: "Кінь", goat: "Коза", monkey: "Мавпа", rooster: "Півень", dog: "Собака", pig: "Свиня" },
+};
+
+const monthNames: Record<Lang, string[]> = {
+  en: ["Feb 2027", "Mar 2027", "Apr 2027", "May 2027", "Jun 2027", "Jul 2027", "Aug 2027", "Sep 2027", "Oct 2027", "Nov 2027", "Dec 2027", "Jan 2028"],
+  ru: ["Фев 2027", "Мар 2027", "Апр 2027", "Май 2027", "Июн 2027", "Июл 2027", "Авг 2027", "Сен 2027", "Окт 2027", "Ноя 2027", "Дек 2027", "Янв 2028"],
+  ja: ["2027年2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月", "2028年1月"],
+  uk: ["Лют 2027", "Бер 2027", "Кві 2027", "Тра 2027", "Чер 2027", "Лип 2027", "Сер 2027", "Вер 2027", "Жов 2027", "Лис 2027", "Гру 2027", "Січ 2028"],
+};
+
+const labels: Record<Lang, Record<string, string>> = {
+  en: { career: "Career", love: "Love", wealth: "Wealth", health: "Health", luckyColor: "Lucky Colors", luckyNumber: "Lucky Numbers", compatible: "Most Compatible", avoid: "Watch Out For", summary: "2027 in One Line", luckyMonths: "Lucky Months", taisuiTitle: "Taisui Notice", monthly: "Month-by-Month Fortune", back: "← All 12 Signs", rank: "of 12 · Overall Rank", titleSuffix: "Goat Year 2027 Monthly Fortune", disclaimer: "For entertainment and cultural appreciation." },
+  ru: { career: "Карьера", love: "Любовь", wealth: "Богатство", health: "Здоровье", luckyColor: "Счастливые цвета", luckyNumber: "Счастливые числа", compatible: "Совместимость", avoid: "Осторожно", summary: "2027 одной строкой", luckyMonths: "Удачные месяцы", taisuiTitle: "Предупреждение Тай-Суй", monthly: "Прогноз по месяцам", back: "← Все 12 знаков", rank: "из 12 · Общий рейтинг", titleSuffix: "Год Козы 2027: прогноз по месяцам", disclaimer: "Для развлечения и знакомства с культурой." },
+  ja: { career: "仕事運", love: "恋愛運", wealth: "金運", health: "健康運", luckyColor: "ラッキーカラー", luckyNumber: "ラッキーナンバー", compatible: "相性の良い干支", avoid: "注意すべき干支", summary: "2027年を一言で", luckyMonths: "ラッキー月", taisuiTitle: "太歳のお知らせ", monthly: "月ごとの運勢", back: "← 十二支一覧へ", rank: "位 / 12 · 総合ランキング", titleSuffix: "2027年未年 月ごとの運勢", disclaimer: "娯楽および文化紹介を目的としています。" },
+  uk: { career: "Кар'єра", love: "Кохання", wealth: "Статки", health: "Здоров'я", luckyColor: "Щасливі кольори", luckyNumber: "Щасливі числа", compatible: "Найкраща сумісність", avoid: "Обережно", summary: "2027 одним рядком", luckyMonths: "Вдалі місяці", taisuiTitle: "Попередження Тай-Суй", monthly: "Прогноз по місяцях", back: "← Усі 12 знаків", rank: "із 12 · Загальний рейтинг", titleSuffix: "Рік Кози 2027: прогноз по місяцях", disclaimer: "Для розваги та культурного ознайомлення." },
+};
+
+const fallback = (entry: { en: { career: string; love: string; wealth: string; health: string } } & Partial<Record<Lang, { career: string; love: string; wealth: string; health: string }>>, l: Lang) => entry[l] ?? entry.en;
+
+interface Props { params: Promise<{ locale: string; animal: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { animal } = await params;
+  const f = goatFortunes[animal];
+  if (!f) return { title: "Not Found" };
+  return {
+    title: `${f.animal} — ${labels.en.titleSuffix}`,
+    description: `${f.summary.en} Lucky months: ${f.luckyMonths.en}.`,
+    alternates: { canonical: `https://www.culture-of-china.com/goat-2027/${animal}` },
+  };
+}
+export default async function AnimalPage({ params }: Props) {
+  const { locale, animal } = await params;
+  const l: Lang = (["en", "ru", "ja", "uk"] as Lang[]).includes(locale as Lang) ? (locale as Lang) : "en";
+  const f = goatFortunes[animal];
+  if (!f) notFound();
+  const lb = labels[l];
+  const name = names[l][animal] || f.animal;
+
+  return (
+    <div className="max-w-3xl mx-auto">
+      <AnalyticsTracker />
+      <div className="pt-6">
+        <Link href="/goat-2027" className="text-xs underline" style={{ color: "var(--text-muted)" }}>{lb.back}</Link>
+      </div>
+
+      <header className="text-center py-8">
+        <div className="text-5xl mb-2">{zodiacAnimals.find(a => a.key === animal)?.nameZh}</div>
+        <h1 className="text-2xl sm:text-3xl font-bold mb-1" style={{ color: "var(--text-primary)" }}>{name} — {goatYear.yearTitle[l]}</h1>
+        <p className="text-xs" style={{ color: "var(--text-muted)" }}>{goatYear.element[l]} · #{f.ranking} {lb.rank}</p>
+        {f.taisui[l] !== "" && (
+          <div className="mt-3 rounded-lg border p-3 max-w-lg mx-auto" style={{ borderColor: "var(--vermilion)", backgroundColor: "var(--bg-surface)" }}>
+            <p className="text-xs font-semibold mb-1" style={{ color: "var(--vermilion)" }}>⚠️ {lb.taisuiTitle}</p>
+            <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>{f.taisui[l]}</p>
+          </div>
+        )}
+      </header>
+
+      <section className="rounded-xl border p-4 mb-6" style={{ borderColor: "var(--border-medium)", backgroundColor: "var(--bg-surface)" }}>
+        <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-body)" }}>{f.summary[l] || f.summary.en}</p>
+        <div className="grid grid-cols-2 gap-2 text-xs">
+          <p><strong style={{ color: "var(--gold)" }}>{lb.luckyColor}:</strong> {f.luckyColor[l] || f.luckyColor.en}</p>
+          <p><strong style={{ color: "var(--gold)" }}>{lb.luckyNumber}:</strong> {f.luckyNumber[l] || f.luckyNumber.en}</p>
+          <p><strong style={{ color: "var(--gold)" }}>{lb.compatible}:</strong> {f.compatible[l] || f.compatible.en}</p>
+          <p><strong style={{ color: "var(--gold)" }}>{lb.avoid}:</strong> {f.avoid[l] || f.avoid.en}</p>
+        </div>
+        <p className="text-xs mt-2"><strong style={{ color: "var(--gold)" }}>{lb.luckyMonths}:</strong> {f.luckyMonths[l] || f.luckyMonths.en}</p>
+      </section>
+
+      <h2 className="text-lg font-semibold text-center mb-4" style={{ color: "var(--text-primary)" }}>{lb.monthly}</h2>
+      <div className="space-y-3 mb-8">
+        {f.months.map((m, i) => {
+          const a = fallback(m, l);
+          return (
+            <div key={i} className="rounded-xl border p-3" style={{ borderColor: "var(--border-medium)", backgroundColor: "var(--bg-surface)" }}>
+              <p className="text-sm font-bold mb-2" style={{ color: "var(--gold)" }}>{monthNames[l][i]}</p>
+              <div className="grid sm:grid-cols-2 gap-x-4 gap-y-1 text-xs leading-relaxed">
+                <p><strong>{lb.career}:</strong> {a.career}</p>
+                <p><strong>{lb.love}:</strong> {a.love}</p>
+                <p><strong>{lb.wealth}:</strong> {a.wealth}</p>
+                <p><strong>{lb.health}:</strong> {a.health}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <p className="text-center text-[10px] mb-8" style={{ color: "var(--text-muted)" }}>{lb.disclaimer}</p>
+      <GuideCTA href="/naming" service="naming" />
+    </div>
+  );
+}

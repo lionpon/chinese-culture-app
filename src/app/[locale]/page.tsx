@@ -310,7 +310,7 @@ export default function HomePage() {
           {([
             { key: "iching", href: "/guide/iching-beginner" },
             { key: "fiveElements", href: "/guide/five-elements" },
-            { key: "snake2027", href: "/snake-2027" },
+            { key: "goat2027", href: "/goat-2027" },
             { key: "zodiac", href: "/guide/chinese-zodiac" },
             { key: "compatibility", href: "/guide/zodiac-compatibility" },
             { key: "lucky", href: "/guide/lucky-numbers" },
