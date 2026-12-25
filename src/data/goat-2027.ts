@@ -376,3 +376,23 @@ for (const [key, r] of Object.entries(ruFortunes)) {
   f.compatible.ru = r.compatible; f.avoid.ru = r.avoid; f.luckyMonths.ru = r.luckyMonths; f.taisui.ru = r.taisui;
   r.months.forEach((m, i) => { if (f.months[i]) f.months[i].ru = m; });
 }
+
+// ── 日语覆盖层合并 ──
+import { jaFortunes } from "./goat-2027-ja";
+for (const [key, r] of Object.entries(jaFortunes)) {
+  const f = goatFortunes[key];
+  if (!f) continue;
+  f.summary.ja = r.summary; f.luckyColor.ja = r.luckyColor; f.luckyNumber.ja = r.luckyNumber;
+  f.compatible.ja = r.compatible; f.avoid.ja = r.avoid; f.luckyMonths.ja = r.luckyMonths; f.taisui.ja = r.taisui;
+  r.months.forEach((m, i) => { if (f.months[i]) f.months[i].ja = m; });
+}
+
+// ── 乌克兰语覆盖层合并 ──
+import { ukFortunes } from "./goat-2027-uk";
+for (const [key, r] of Object.entries(ukFortunes)) {
+  const f = goatFortunes[key];
+  if (!f) continue;
+  f.summary.uk = r.summary; f.luckyColor.uk = r.luckyColor; f.luckyNumber.uk = r.luckyNumber;
+  f.compatible.uk = r.compatible; f.avoid.uk = r.avoid; f.luckyMonths.uk = r.luckyMonths; f.taisui.uk = r.taisui;
+  r.months.forEach((m, i) => { if (f.months[i]) f.months[i].uk = m; });
+}

@@ -77,3 +77,11 @@ export const cnyDays: CnyDay[] = [
 // ── 俄语覆盖层合并 ──
 import { ruDays } from "./cny-traditions-ru";
 ruDays.forEach((d, i) => { if (cnyDays[i]) { cnyDays[i].title.ru = d.title; cnyDays[i].desc.ru = d.desc; } });
+
+// ── 日语覆盖层合并 ──
+import { jaDays } from "./cny-traditions-ja";
+jaDays.forEach((d, i) => { if (cnyDays[i]) { cnyDays[i].title.ja = d.title; cnyDays[i].desc.ja = d.desc; } });
+
+// ── 乌克兰语覆盖层合并 ──
+import { ukDays } from "./cny-traditions-uk";
+ukDays.forEach((d, i) => { if (cnyDays[i]) { cnyDays[i].title.uk = d.title; cnyDays[i].desc.uk = d.desc; } });

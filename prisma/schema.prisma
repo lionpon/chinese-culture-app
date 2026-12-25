@@ -45,5 +45,25 @@ model Subscriber {
   id        String   @id @default(cuid())
   email     String   @unique
   source    String
+  zodiac    String?
+  createdAt DateTime @default(now())
+}
+
+model GoatMailLog {
+  monthKey String   @id
+  sentAt   DateTime @default(now())
+}
+
+model ProgrammaticArticle {
+  id        String   @id
+  slug      String
+  type      String
+  title     String
+  metaDesc  String
+  intro     String
+  sections  String
+  faqs      String
+  source    String
+  status    String
   createdAt DateTime @default(now())
 }

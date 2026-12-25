@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useLocale } from "next-intl";
 import { cnyGreetings } from "@/data/cny-greetings";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 
@@ -13,7 +14,8 @@ const ui: Record<string, Record<string, string>> = {
 export default function CnyGreetingPage() {
   const [rel, setRel] = useState<string>("friend");
   const [copied, setCopied] = useState<string | null>(null);
-  const t = ui.en;
+  const locale = useLocale();
+  const t = ui[locale] || ui.en;
   const relList = Object.entries(cnyGreetings);
 
   const copy = async (zh: string, pinyin: string, en: string) => {
