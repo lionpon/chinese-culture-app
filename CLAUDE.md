@@ -206,7 +206,7 @@ PayPal Standard Checkout，支持信用卡支付。
 - **🌐 uk 政策页翻译**：`/uk/privacy`、`/uk/terms` 全量 native 乌克兰语（11/5 欠账交付）；en/ru/ja/ko 零改动；390px E2E 通过
 - **📮 邮箱统一（Meta 认证准备）**：全站联系邮箱统一 `contact@culture-of-china.com`——privacy/terms/about/messages 旧域名 easternwisdom.app 残留 12 处清零；联系表单收件 = Zoho contact@（Render env 已切换部署）；Resend 域名验证确认早已完成；**Meta Verified 订阅记账待用户操作**
 - **观察期**：1/3 uk 复判 + ru 加码判定；12/30-31 Render 带宽月底检查
-- **待办**：en 隐私政策 §3a(Anthropic)/§8(Qwen) 矛盾勘误（待拍板）；政策页翻译已完结；VK 手机流量（随时）；NFL 1/15 止损线
+- **待办**：VK 手机流量（随时）；NFL 1/15 止损线；Meta Verified 订阅记账（用户侧操作）
 
 ## 近期状态 (2026-12-24)
 
