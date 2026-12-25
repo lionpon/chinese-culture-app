@@ -1,4 +1,9 @@
-export default function PrivacyPage() {
+import PrivacyUk from "@/components/legal/PrivacyUk";
+
+export default function PrivacyPage({ params }: { params: { locale: string } }) {
+  // uk 政策页翻译（12/25 交付，11/5 待办）；其余 locale 继续 en 版
+  if (params.locale === "uk") return <PrivacyUk />;
+
   return (
     <div className="max-w-2xl mx-auto prose prose-sm prose-stone">
       <h1 className="text-2xl font-bold text-accent">Privacy Policy</h1>
@@ -214,7 +219,7 @@ export default function PrivacyPage() {
         For privacy-related inquiries, to exercise your data rights, or to report concerns:
       </p>
       <p>
-        <strong>Email:</strong> privacy@easternwisdom.app<br />
+        <strong>Email:</strong> contact@culture-of-china.com<br />
         <strong>Response time:</strong> Within 10 days for users in Korea (PIPA), 2 weeks for users in Japan (APPI), 30 days for all other users (GDPR).
       </p>
       <p className="text-xs text-stone-400 mt-6 border-t border-stone-200 pt-4">

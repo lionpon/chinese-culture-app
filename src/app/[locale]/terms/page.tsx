@@ -1,4 +1,9 @@
-export default function TermsPage() {
+import TermsUk from "@/components/legal/TermsUk";
+
+export default function TermsPage({ params }: { params: { locale: string } }) {
+  // uk 政策页翻译（12/25 交付，11/5 待办）；其余 locale 继续 en 版
+  if (params.locale === "uk") return <TermsUk />;
+
   return (
     <div className="max-w-2xl mx-auto prose prose-sm prose-stone">
       <h1 className="text-2xl font-bold text-accent">Terms of Service</h1>
@@ -94,7 +99,7 @@ export default function TermsPage() {
 
       <h2>10. Contact</h2>
       <p>
-        For any questions about these terms, please contact us at support@easternwisdom.app.
+        For any questions about these terms, please contact us at contact@culture-of-china.com.
       </p>
     </div>
   );
