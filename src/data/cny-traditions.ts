@@ -73,3 +73,7 @@ export const cnyDays: CnyDay[] = [
     title: { en: "Lantern Festival", ru: "", ja: "", uk: "" },
     desc: { en: "Yuanxiao Jie (元宵节) closes the New Year: rivers of lanterns, tangyuan (sweet rice balls) for family togetherness, and riddle-guessing under the first full moon of the year.", ru: "", ja: "", uk: "" } },
 ];
+
+// ── 俄语覆盖层合并 ──
+import { ruDays } from "./cny-traditions-ru";
+ruDays.forEach((d, i) => { if (cnyDays[i]) { cnyDays[i].title.ru = d.title; cnyDays[i].desc.ru = d.desc; } });

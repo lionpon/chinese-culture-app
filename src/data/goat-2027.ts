@@ -366,3 +366,13 @@ export const goatFortunes: Record<string, GoatYearFortune> = {
     ],
   },
 };
+
+// ── 语言覆盖层合并(ru/ja/uk 陆续补齐) ──
+import { ruFortunes } from "./goat-2027-ru";
+for (const [key, r] of Object.entries(ruFortunes)) {
+  const f = goatFortunes[key];
+  if (!f) continue;
+  f.summary.ru = r.summary; f.luckyColor.ru = r.luckyColor; f.luckyNumber.ru = r.luckyNumber;
+  f.compatible.ru = r.compatible; f.avoid.ru = r.avoid; f.luckyMonths.ru = r.luckyMonths; f.taisui.ru = r.taisui;
+  r.months.forEach((m, i) => { if (f.months[i]) f.months[i].ru = m; });
+}
