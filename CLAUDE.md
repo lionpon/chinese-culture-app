@@ -15,7 +15,7 @@
 | I Ching Divination | `/divination` | 易经占卜（时间/随机/手动起卦） |
 
 ### 免费内容
-`/palm-reading` `/dream-interpretation` `/daily` `/guide/*` `/tools/*` `/world-cup` `/nfl` `/snake-2027` `/tools/dream-ai`
+`/palm-reading` `/dream-interpretation` `/daily` `/guide/*` `/tools/*` `/world-cup` `/nfl` `/goat-2027` `/tools/dream-ai`
 
 ## 技术栈
 
@@ -47,7 +47,7 @@ src/
 │   │   ├── tools/         # 工具
 │   │   ├── world-cup/     # 世界杯（2026 已结束，存档）
 │   │   ├── nfl/           # 🏈 I Ching x NFL 2026（焦点战预测 + Super Bowl LXI 倒计时；赛果每日 cron 自动同步 ESPN → Supabase NflResult）
-│   │   ├── snake-2027/    # 🐍 蛇年运势 (13页: 总览+12生肖)
+│   │   ├── goat-2027/     # 🐐 羊年2027运势 (15页: 枢纽+12生肖+习俗日历)
 │   │   ├── admin/         # 管理后台
 │   │   ├── success/       # 支付成功
 │   │   ├── about/privacy/terms/
