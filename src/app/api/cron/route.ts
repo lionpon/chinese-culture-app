@@ -5,6 +5,7 @@ import { sendDailyHexagramEmail } from "@/lib/email";
 import { runPurchaseRecovery } from "@/lib/purchase-recovery";
 import { syncNflResultsFromEspn } from "@/lib/nfl-espn";
 import { sendGoatMonthlyFortunes } from "@/lib/goat-monthly-mail";
+import { processInbox } from "@/lib/inbox";
 import { BASE_URL } from "@/lib/config";
 
 export const runtime = "nodejs";
@@ -203,6 +204,13 @@ export async function GET(req: NextRequest) {
     results.nflSync = await syncNflResultsFromEspn();
   } catch (err) {
     results.nflSync = { error: String(err) };
+  }
+
+  // 9. 邮件收件箱自动回复（凭证缺省静默跳过）
+  try {
+    results.inbox = await processInbox();
+  } catch (err) {
+    results.inbox = { error: String(err) };
   }
 
   // 8. 月运订阅推送（每月 1 日按生肖发送；GoatMailLog 幂等去重）
