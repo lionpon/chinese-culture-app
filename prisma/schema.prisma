@@ -9,6 +9,7 @@ datasource db {
 }
 
 model Purchase {
+  tenant     String   @default("culture-of-china")
   id          String   @id @default(cuid())
   checkoutId  String   @unique
   type        String
@@ -47,6 +48,8 @@ model Subscriber {
   id        String   @id @default(cuid())
   email     String   @unique
   source    String
+  tenant    String   @default("culture-of-china")
+  active    Boolean  @default(true)
   createdAt DateTime @default(now())
 }
 

@@ -76,14 +76,14 @@ export default function BotWidget() {
       <button
         onClick={() => { setOpen(o => { if (!o) trackClick("bot_open"); return !o; }); }}
         aria-label={u.open}
-        className="fixed bottom-4 right-4 z-50 w-14 h-14 rounded-full text-2xl shadow-lg btn-primary"
+        className="fixed bottom-4 right-4 z-[110] w-14 h-14 rounded-full text-2xl shadow-lg btn-primary"
         style={{ boxShadow: "0 4px 20px rgba(201,169,110,0.4)" }}
       >
         💬
       </button>
 
       {open && (
-        <div className="fixed bottom-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border overflow-hidden"
+        <div className="fixed bottom-20 right-4 z-[110] w-[calc(100vw-2rem)] max-w-sm rounded-2xl border overflow-hidden"
           style={{ borderColor: "var(--border-medium)", backgroundColor: "var(--bg-surface)", boxShadow: "0 12px 40px rgba(0,0,0,0.5)" }}>
           <div className="px-4 py-3" style={{ borderBottom: "1px solid var(--border-subtle)" }}>
             <p className="text-sm font-bold" style={{ color: "var(--gold)" }}>✦ {u.title}</p>
