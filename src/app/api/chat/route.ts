@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "@/lib/db";
 import { chatCompletionText, TEXT_MODEL_CHAIN } from "@/lib/ai";
 import { KNOWLEDGE_BASE } from "@/lib/chat/kb";
 import { SYSTEM_PROMPT_EN, SYSTEM_PROMPT_ZH, PROMPT_VERSION } from "@/lib/chat/rules";
 import { runBotAction, type BotAction } from "@/lib/chat/actions";
+import { lookupGeo, referrerDomain } from "@/lib/geo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,6 +30,12 @@ const SYSTEM = [
 ];
 
 export async function POST(req: NextRequest) {
+  async function logChat(sessionId: string, role: string, text: string, lang: string, country: string, referrer: string, page: string) {
+    try {
+      await prisma.chatLog.create({ data: { sessionId, role, text: text.slice(0, 2000), lang, country, referrer, page } });
+    } catch { /* 记录失败不影响对话 */ }
+  }
+
   try {
     const ip = ipOf(req);
     const now = Date.now();
@@ -48,6 +56,10 @@ export async function POST(req: NextRequest) {
     const messages: { role: string; content: string }[] = Array.isArray(body.messages) ? body.messages.slice(-12) : [];
     if (!messages.length) return NextResponse.json({ error: "empty" }, { status: 400 });
     const lastUser = messages.filter(m => m.role === "user").pop()?.content || "";
+    const sessionId = typeof body.sessionId === "string" && body.sessionId ? body.sessionId : "anon";
+    const geo = await lookupGeo(ip);
+    const refDomain = referrerDomain(typeof body.referrer === "string" ? body.referrer : "");
+    const entryPage = typeof body.page === "string" ? body.page : "";
     if (INJECTION.test(messages.map(m => m.content).join("\n"))) {
       return NextResponse.json({ error: "blocked" }, { status: 400 });
     }
@@ -77,6 +89,8 @@ export async function POST(req: NextRequest) {
     if (action) {
       dayBudget.count++;
       const text = await runBotAction(action, scriptLang);
+      await logChat(sessionId, "user", lastUser, scriptLang, geo.country, refDomain, entryPage);
+      await logChat(sessionId, "bot", text, scriptLang, geo.country, refDomain, entryPage);
       return NextResponse.json({ reply: text, source: "tool", version: PROMPT_VERSION });
     }
 
@@ -86,6 +100,8 @@ export async function POST(req: NextRequest) {
       ...SYSTEM,
       ...messages.map(m => ({ role: m.role, content: m.content })),
     ], 700);
+    await logChat(sessionId, "user", lastUser, "", geo.country, refDomain, entryPage);
+    await logChat(sessionId, "bot", llm, "", geo.country, refDomain, entryPage);
     return NextResponse.json({ reply: llm, source: "llm", version: PROMPT_VERSION });
   } catch (e) {
     return NextResponse.json({ error: String(e) }, { status: 500 });

@@ -22,6 +22,7 @@ export default function BotWidget() {
   const [interacted, setInteracted] = useState(false);
   const [teaser, setTeaser] = useState(true);
   const recRef = useRef<{ stop: () => void } | null>(null);
+  const sessionRef = useRef<string>(typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2));
   const bottomRef = useRef<HTMLDivElement>(null);
   const locale = typeof window !== "undefined" ? (window.location.pathname.split("/")[1] || "en") : "en";
   const u = UI[locale] || UI.en;
@@ -86,7 +87,7 @@ export default function BotWidget() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: [...msgs.map(m => ({ role: m.role, content: m.text })), { role: "user", content: text }] }),
+        body: JSON.stringify({ messages: [...msgs.map(m => ({ role: m.role, content: m.text })), { role: "user", content: text }], sessionId: sessionRef.current, referrer: document.referrer || "", page: window.location.pathname }),
       });
       const data = await res.json();
       const reply = data.reply || data.error || "…";
@@ -115,6 +116,7 @@ export default function BotWidget() {
       >
         <span className="text-lg">💬</span>
         <span>{u.open}</span>
+        <span className="text-[10px] px-1.5 py-0.5 rounded-full font-bold" style={{ backgroundColor: "var(--bg-deep)", color: "var(--gold)" }}>AI</span>
       </button>
 
       {/* 首访引导气泡 */}
@@ -132,7 +134,10 @@ export default function BotWidget() {
         <div className="fixed bottom-20 right-4 z-[110] w-[calc(100vw-2rem)] max-w-sm rounded-2xl border overflow-hidden"
           style={{ borderColor: "var(--border-medium)", backgroundColor: "var(--bg-surface)", boxShadow: "0 12px 40px rgba(0,0,0,0.5)" }}>
           <div className="px-4 py-3" style={{ borderBottom: "1px solid var(--border-subtle)" }}>
-            <p className="text-sm font-bold" style={{ color: "var(--gold)" }}>✦ {u.title}</p>
+            <div className="flex items-center gap-2">
+              <p className="text-sm font-bold" style={{ color: "var(--gold)" }}>✦ {u.title}</p>
+              <span className="text-[10px] px-1.5 py-0.5 rounded-full font-bold" style={{ backgroundColor: "var(--gold-subtle)", color: "var(--gold)", border: "1px solid var(--border-medium)" }}>AI</span>
+            </div>
             <p className="text-[10px]" style={{ color: "var(--text-muted)" }}>{u.sub}</p>
           </div>
 

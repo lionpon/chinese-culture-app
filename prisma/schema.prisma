@@ -125,3 +125,18 @@ model ApiUsage {
   count     Int      @default(0)
   @@unique([tenantKey, date])
 }
+
+model ChatLog {
+  id        String   @id @default(cuid())
+  sessionId String
+  role      String
+  text      String
+  lang      String   @default("")
+  country   String   @default("")
+  referrer  String   @default("")
+  page      String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([sessionId])
+  @@index([createdAt])
+}

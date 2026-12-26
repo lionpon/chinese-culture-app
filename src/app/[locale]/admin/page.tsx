@@ -157,6 +157,7 @@ function DailySocialPosts({ token }: { token: string }) {
 
 export default function AdminDashboard() {
   const [botStats, setBotStats] = useState<{ opens: number; messages: number; todayOpens: number; todayMessages: number } | null>(null);
+  const [botSessions, setBotSessions] = useState<{ sessionid: string; count: number; country: string; referrer: string; page: string; lang: string; lastat: string; firstmsg: string; messages: { role: string; text: string; at: string }[] }[]>([]);
   const [reports, setReports] = useState<ReportData[]>([]);
   const [today, setToday] = useState<ReportData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -178,6 +179,11 @@ export default function AdminDashboard() {
       const r = await fetch("/api/admin/bot-stats");
       const j = await r.json();
       setBotStats(j);
+    } catch { /* noop */ }
+    try {
+      const r2 = await fetch("/api/admin/bot-chats", { headers: { "x-admin-token": token } });
+      const j2 = await r2.json();
+      if (Array.isArray(j2.sessions)) setBotSessions(j2.sessions);
     } catch { /* noop */ }
   }
 
@@ -385,6 +391,27 @@ export default function AdminDashboard() {
               <div><p className="text-2xl font-bold" style={{ color: "var(--gold)" }}>{botStats.todayMessages}</p><p className="text-xs t-muted">今日消息</p><p className="text-xs t-dim">累计 {botStats.messages}</p></div>
             </div>
           ) : <p className="text-xs t-muted">加载中…</p>}
+        </div>
+
+        {/* Bot 会话审计 (12/26) */}
+        <div className="card-classic p-4 sm:p-6 mb-6">
+          <h2 className="text-sm font-semibold t-body mb-4">机器人会话审计(近30天, 最新20条)</h2>
+          {botSessions.length === 0 ? <p className="text-xs t-muted">暂无会话</p> : (
+            <div className="space-y-3">
+              {botSessions.map(s => (
+                <details key={s.sessionid} className="text-xs">
+                  <summary className="cursor-pointer t-body py-1">
+                    <span className="t-gold">{s.count} 条</span> · {s.country || "?"} · {s.referrer || "直连"} · {s.page} · {s.lang || "?"} · {new Date(s.lastat).toLocaleString("zh-CN")} · {s.firstmsg ? s.firstmsg.slice(0, 40) : ""}
+                  </summary>
+                  <div className="mt-1 space-y-1 pl-3" style={{ borderLeft: "1px solid var(--border-subtle)" }}>
+                    {s.messages.map((m, i) => (
+                      <p key={i} className={m.role === "user" ? "t-gold" : "t-muted"}>{m.role === "user" ? "访客: " : "Bot: "}{m.text.slice(0, 160)}</p>
+                    ))}
+                  </div>
+                </details>
+              ))}
+            </div>
+          )}
         </div>
 
       {/* Free Trials Detail Section */}
