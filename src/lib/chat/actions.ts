@@ -21,11 +21,12 @@ const EVENTS: Record<string, string> = {
   education: "education", meeting: "meeting", renovation: "renovation", date: "date",
 };
 
-export function runBotAction(a: BotAction): string {
+export function runBotAction(a: BotAction, lang: "zh" | "ru" | "ja" | "en" = "en"): string {
   switch (a.kind) {
     case "daily_hexagram": {
       const r = performDivination({ method: "random" as never });
-      return `今日卦象:${r.mainHexagram.nameEn}(${r.mainHexagram.nameZh})。${r.mainHexagram.judgmentEn.slice(0, 220)}`;
+      return `今日卦象:${r.mainHexagram.nameZh} ${r.mainHexagram.nameEn}
+${lang === "zh" ? r.mainHexagram.judgment.slice(0, 200) : lang === "ru" ? (r.mainHexagram.judgmentRu ?? r.mainHexagram.judgmentEn).slice(0, 200) : r.mainHexagram.judgmentEn.slice(0, 200)}`;
     }
     case "divination": {
       const r = performDivination({ method: "random" as never, question: a.question });

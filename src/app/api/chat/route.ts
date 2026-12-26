@@ -62,17 +62,19 @@ export async function POST(req: NextRequest) {
       if (hit) action = { kind: "zodiac_fortune", animal: hit[1] };
     }
     else if (/\d{4}-\d{2}-\d{2}/.test(t) && /(生肖|属|zodiac|born)/i.test(t)) action = { kind: "zodiac_from_birthdate", date: t.match(/\d{4}-\d{2}-\d{2}/)![0] };
-    else if (/\d{4}-\d{2}-\d{2}/.test(t) && /(吉|日子|date|auspicious|婚礼|wedding|搬家|moving|开业|business)/i.test(t)) {
-      const ev = t.match(/wedding|engagement|business|travel|moving|contract|construction|medical|education|meeting|renovation/)?.[0];
+    else if (/\d{4}-\d{2}-\d{2}/.test(t) && /(吉|日子|结婚|婚礼|date|auspicious|wedding|搬家|moving|开业|business)/i.test(t)) {
+      const ev = t.match(/wedding|engagement|business|travel|moving|contract|construction|medical|education|meeting|renovation/)?.[0] ?? (/(结婚|婚礼)/.test(t) ? "wedding" : undefined);
       action = { kind: "auspicious_date", date: t.match(/\d{4}-\d{2}-\d{2}/)![0], event: ev };
     }
     else if (/(祝福|greeting|拜年|happy new year|春节快乐)/i.test(t)) action = { kind: "greeting", relationship: t.match(/friend|family|colleague|partner/)?.[0] };
     else if (/(习俗|tradition|custom|lunar new year day|春节)/i.test(t)) action = { kind: "festival_info" };
     else if (/(在哪里|怎么用|where|how do i|导航|去哪)/i.test(t)) action = { kind: "site_help" };
 
+    const scriptLang = /[一-鿿]/.test(lastUser) ? "zh" : /[а-яА-Я]/.test(lastUser) ? "ru" : /[ぁ-んァ-ン]/.test(lastUser) ? "ja" : "en";
+
     if (action) {
       dayBudget.count++;
-      const text = runBotAction(action);
+      const text = runBotAction(action, scriptLang);
       return NextResponse.json({ reply: text, source: "tool", version: PROMPT_VERSION });
     }
 

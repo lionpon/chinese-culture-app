@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { trackClick } from "@/lib/track";
 
 // 主页智能助手挂件 — promisteck 真人节奏:正在输入…随机 0.5-1.1s → 整段一次弹出(无打字机)
 type Msg = { role: "user" | "bot"; text: string };
@@ -29,6 +30,7 @@ export default function BotWidget() {
     const text = input.trim();
     if (!text || busy) return;
     setInput("");
+    trackClick("bot_message_sent");
     setMsgs(m => [...m, { role: "user", text }]);
     setBusy(true);
     setTyping(true);
@@ -58,7 +60,7 @@ export default function BotWidget() {
   return (
     <>
       <button
-        onClick={() => setOpen(o => !o)}
+        onClick={() => { setOpen(o => { if (!o) trackClick("bot_open"); return !o; }); }}
         aria-label={u.open}
         className="fixed bottom-4 right-4 z-50 w-14 h-14 rounded-full text-2xl shadow-lg btn-primary"
         style={{ boxShadow: "0 4px 20px rgba(201,169,110,0.4)" }}
@@ -84,7 +86,7 @@ export default function BotWidget() {
               <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                 <div className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap ${m.role === "user" ? "btn-primary" : ""}`}
                   style={m.role === "user" ? {} : { backgroundColor: "var(--bg-surface-hover)", color: "var(--text-primary)", border: "1px solid var(--border-subtle)" }}>
-                  {m.text}
+                  {m.text.split(/(https?://[^s]+)/g).map((part, j) => part.startsWith("http") ? <a key={j} href={part} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--gold)" }}>{part}</a> : <span key={j}>{part}</span>)}
                 </div>
               </div>
             ))}
