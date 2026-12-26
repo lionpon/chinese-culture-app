@@ -100,3 +100,28 @@ model GoatMailLog {
   monthKey String   @id
   sentAt   DateTime @default(now()) @db.Timestamptz(6)
 }
+
+model ApiTenant {
+  id         String   @id @default(cuid())
+  tenantKey  String   @unique
+  name       String
+  plan       String   @default("free")
+  dailyLimit Int      @default(100)
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model ApiToken {
+  tokenHash String   @id
+  tenantKey String
+  label     String   @default("")
+  createdAt DateTime @default(now())
+}
+
+model ApiUsage {
+  id        String   @id @default(cuid())
+  tenantKey String
+  date      String
+  count     Int      @default(0)
+  @@unique([tenantKey, date])
+}
