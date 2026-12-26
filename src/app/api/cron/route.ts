@@ -7,6 +7,7 @@ import { syncNflResultsFromEspn } from "@/lib/nfl-espn";
 import { sendGoatMonthlyFortunes } from "@/lib/goat-monthly-mail";
 import { processInbox } from "@/lib/inbox";
 import { BASE_URL } from "@/lib/config";
+import { prisma } from "@/lib/db";
 
 export const runtime = "nodejs";
 
@@ -204,6 +205,14 @@ export async function GET(req: NextRequest) {
     results.nflSync = await syncNflResultsFromEspn();
   } catch (err) {
     results.nflSync = { error: String(err) };
+  }
+
+  // 10. 聊天记录 30 天留存清理（隐私最小化）
+  try {
+    const del = await prisma.chatLog.deleteMany({ where: { createdAt: { lt: new Date(Date.now() - 30 * 86400_000) } } });
+    results.chatLogRetention = { deleted: del.count };
+  } catch (err) {
+    results.chatLogRetention = { error: String(err) };
   }
 
   // 9. 邮件收件箱自动回复（凭证缺省静默跳过）
