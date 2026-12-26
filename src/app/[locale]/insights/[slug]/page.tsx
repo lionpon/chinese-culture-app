@@ -108,6 +108,13 @@ export default async function InsightArticlePage({ params }: Props) {
         </div>
       </details>
 
+      {params.slug.match(/^([a-z]+)-2027-fortune$/) && (
+        <div className="not-prose my-6 p-4 rounded-xl" style={{ border: "1px solid var(--border-medium)", backgroundColor: "var(--bg-surface)" }}>
+          <p className="text-sm font-semibold mb-1" style={{ color: "var(--gold)" }}>🐐 Year of the Goat 2027 — month-by-month</p>
+          <p className="text-sm"><Link href={"/goat-2027/" + params.slug.split("-")[0]} className="underline" style={{ color: "var(--gold)" }}>See your sign&apos;s fortune for all 12 months →</Link></p>
+        </div>
+      )}
+
       <GuideCTA href="/calendar" service="calendar" />
 
       <p className="text-xs text-stone-400 mt-6">For entertainment purposes only. Dates and readings are computed from the traditional Chinese almanac and zodiac tradition.</p>

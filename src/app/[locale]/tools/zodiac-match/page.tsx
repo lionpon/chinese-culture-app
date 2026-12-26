@@ -131,6 +131,7 @@ export default function ZodiacMatchPage() {
               <div className="bg-white/70 rounded-xl p-3">
                 <p className="text-xs text-red-400 font-semibold mb-1">❤️ {t("love")}</p>
                 <p className="text-xs text-stone-700">{result.love}</p>
+                <p className="text-xs mt-2"><Link href="/goat-2027" className="underline" style={{ color: "var(--gold)" }}>{t("goatLink")}</Link></p>
               </div>
               <div className="bg-white/70 rounded-xl p-3">
                 <p className="text-xs text-blue-400 font-semibold mb-1">🤝 {t("friendship")}</p>

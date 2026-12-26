@@ -101,6 +101,7 @@ export default function DailyFortunePage() {
             </div>
             <h2 className="text-xl font-bold text-stone-800 mb-4">{result.title}</h2>
             <p className="text-sm text-stone-700 mb-4 leading-relaxed">{result.fortune}</p>
+            <p className="text-sm mb-2"><Link href={"/goat-2027/" + result.sign} className="underline" style={{ color: "var(--gold)" }}>{t("goatLink")}</Link></p>
             <div className="inline-flex items-center gap-2 bg-white/80 rounded-full px-4 py-1.5 mb-4">
               <span className="text-xs text-stone-500">📖 I Ching:</span>
               <span className="text-xs font-semibold text-purple-700">{result.hexagram} (#{result.hexagramNum})</span>

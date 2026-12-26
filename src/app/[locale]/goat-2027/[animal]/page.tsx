@@ -5,6 +5,7 @@ import { goatYear, goatFortunes, zodiacAnimals, type Lang } from "@/data/goat-20
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import GuideCTA from "@/components/GuideCTA";
 import GoatSubscribeForm from "@/components/GoatSubscribeForm";
+import GoatFaq from "@/components/GoatFaq";
 
 const names: Record<Lang, Record<string, string>> = {
   en: { rat: "Rat", ox: "Ox", tiger: "Tiger", rabbit: "Rabbit", dragon: "Dragon", snake: "Snake", horse: "Horse", goat: "Goat", monkey: "Monkey", rooster: "Rooster", dog: "Dog", pig: "Pig" },
@@ -27,11 +28,11 @@ const labels: Record<Lang, Record<string, string>> = {
   uk: { career: "Кар'єра", love: "Кохання", wealth: "Статки", health: "Здоров'я", luckyColor: "Щасливі кольори", luckyNumber: "Щасливі числа", compatible: "Найкраща сумісність", avoid: "Обережно", summary: "2027 одним рядком", luckyMonths: "Вдалі місяці", taisuiTitle: "Попередження Тай-Суй", monthly: "Прогноз по місяцях", back: "← Усі 12 знаків", rank: "із 12 · Загальний рейтинг", titleSuffix: "Рік Кози 2027: прогноз по місяцях", disclaimer: "Для розваги та культурного ознайомлення." },
 };
 
-const subUi: Record<Lang, { title: string; sub: string; placeholder: string; button: string; success: string; error: string }> = {
-  en: { title: "Get Your Monthly Fortune", sub: "One email on the 1st of each month with your sign's fortune for that month. Free, no spam.", placeholder: "you@example.com", button: "Subscribe", success: "You are in! Your first monthly fortune arrives on the 1st.", error: "Please enter a valid email." },
-  ru: { title: "Получайте прогноз на месяц", sub: "Одно письмо 1-го числа каждого месяца с прогнозом для вашего знака. Бесплатно, без спама.", placeholder: "you@example.com", button: "Подписаться", success: "Готово! Первый прогноз придёт 1-го числа.", error: "Введите корректный email." },
-  ja: { title: "毎月の運勢を受け取る", sub: "毎月1日にあなたの干支の月運を1通お届けします。無料・スパムなし。", placeholder: "you@example.com", button: "登録する", success: "登録完了!最初の月運は1日にお届けします。", error: "正しいメールアドレスを入力してください。" },
-  uk: { title: "Отримуйте прогноз на місяць", sub: "Один лист 1-го числа щомісяця з прогнозом для вашого знака. Безкоштовно, без спаму.", placeholder: "you@example.com", button: "Підписатися", success: "Готово! Перший прогноз прийде 1-го числа.", error: "Введіть коректний email." },
+const subUi: Record<Lang, { title: string; sub: string; placeholder: string; button: string; success: string; error: string; calTitle: string; calDesc: string; greetTitle: string; greetDesc: string; nameTitle: string; nameDesc: string; datesTitle: string; datesDesc: string }> = {
+  en: { calTitle: "CNY Traditions Calendar", calDesc: "22 days of customs until the Lantern Festival.", greetTitle: "CNY Greeting Generator", greetDesc: "Send a blessing with pinyin and meaning.", nameTitle: "A Name for Your Sign", nameDesc: "Five personalized Chinese names from your birth chart.", datesTitle: "Auspicious Dates for Your Sign", datesDesc: "Pick a lucky day for weddings, moves, and launches.", title: "Get Your Monthly Fortune", sub: "One email on the 1st of each month with your sign's fortune for that month. Free, no spam.", placeholder: "you@example.com", button: "Subscribe", success: "You are in! Your first monthly fortune arrives on the 1st.", error: "Please enter a valid email." },
+  ru: { calTitle: "Календарь новогодних традиций", calDesc: "22 дня обычаев до Праздника фонарей.", greetTitle: "Генератор поздравлений", greetDesc: "Отправьте пожелание с пиньинем и переводом.", nameTitle: "Имя для вашего знака", nameDesc: "Пять персональных китайских имён по вашей карте рождения.", datesTitle: "Благоприятные даты для вашего знака", datesDesc: "Выберите удачный день для свадьбы, переезда и стартов.", title: "Получайте прогноз на месяц", sub: "Одно письмо 1-го числа каждого месяца с прогнозом для вашего знака. Бесплатно, без спама.", placeholder: "you@example.com", button: "Подписаться", success: "Готово! Первый прогноз придёт 1-го числа.", error: "Введите корректный email." },
+  ja: { calTitle: "春節の伝統カレンダー", calDesc: "元宵節までの22日間の習わし。", greetTitle: "新年の挨拶ジェネレーター", greetDesc: "ピンインと意味付きの祝福を送りましょう。", nameTitle: "あなたの干支に合う名前", nameDesc: "生年月日から作る5つの中国名。", datesTitle: "あなたの干支の吉日", datesDesc: "結婚・引っ越し・開業に良い日を選びましょう。", title: "毎月の運勢を受け取る", sub: "毎月1日にあなたの干支の月運を1通お届けします。無料・スパムなし。", placeholder: "you@example.com", button: "登録する", success: "登録完了!最初の月運は1日にお届けします。", error: "正しいメールアドレスを入力してください。" },
+  uk: { calTitle: "Календар новорічних традицій", calDesc: "22 дні звичаїв до Свята ліхтарів.", greetTitle: "Генератор привітань", greetDesc: "Надішліть побажання з піньїнем і перекладом.", nameTitle: "Ім'я для вашого знака", nameDesc: "П'ять персональних китайських імен за картою народження.", datesTitle: "Сприятливі дати для вашого знака", datesDesc: "Оберіть вдалий день для весілля, переїзду й стартів.", title: "Отримуйте прогноз на місяць", sub: "Один лист 1-го числа щомісяця з прогнозом для вашого знака. Безкоштовно, без спаму.", placeholder: "you@example.com", button: "Підписатися", success: "Готово! Перший прогноз прийде 1-го числа.", error: "Введіть коректний email." },
 };
 
 const fallback = (entry: { en: { career: string; love: string; wealth: string; health: string } } & Partial<Record<Lang, { career: string; love: string; wealth: string; health: string }>>, l: Lang) => entry[l] ?? entry.en;
@@ -105,6 +106,26 @@ export default async function AnimalPage({ params }: Props) {
       </div>
 
       <GoatSubscribeForm zodiac={animal} ui={subUi[l]} />
+      <section className="grid grid-cols-2 gap-3 my-6">
+        <Link href="/goat-2027/cny-calendar" className="rounded-xl border p-3" style={{ borderColor: "var(--border-medium)", backgroundColor: "var(--bg-surface)" }}>
+          <p className="text-xs font-semibold mb-1" style={{ color: "var(--gold)" }}>🏮 {subUi[l].calTitle}</p>
+          <p className="text-[10px] leading-relaxed" style={{ color: "var(--text-muted)" }}>{subUi[l].calDesc}</p>
+        </Link>
+        <Link href="/tools/cny-greeting" className="rounded-xl border p-3" style={{ borderColor: "var(--border-medium)", backgroundColor: "var(--bg-surface)" }}>
+          <p className="text-xs font-semibold mb-1" style={{ color: "var(--gold)" }}>🧧 {subUi[l].greetTitle}</p>
+          <p className="text-[10px] leading-relaxed" style={{ color: "var(--text-muted)" }}>{subUi[l].greetDesc}</p>
+        </Link>
+        <Link href="/naming" className="rounded-xl border p-3" style={{ borderColor: "var(--border-medium)", backgroundColor: "var(--bg-surface)" }}>
+          <p className="text-xs font-semibold mb-1" style={{ color: "var(--gold)" }}>✨ {subUi[l].nameTitle}</p>
+          <p className="text-[10px] leading-relaxed" style={{ color: "var(--text-muted)" }}>{subUi[l].nameDesc}</p>
+        </Link>
+        <Link href="/calendar" className="rounded-xl border p-3" style={{ borderColor: "var(--border-medium)", backgroundColor: "var(--bg-surface)" }}>
+          <p className="text-xs font-semibold mb-1" style={{ color: "var(--gold)" }}>📅 {subUi[l].datesTitle}</p>
+          <p className="text-[10px] leading-relaxed" style={{ color: "var(--text-muted)" }}>{subUi[l].datesDesc}</p>
+        </Link>
+      </section>
+
+      <GoatFaq animal={animal} l={l} />
 
       <p className="text-center text-[10px] mb-8" style={{ color: "var(--text-muted)" }}>{lb.disclaimer}</p>
       <GuideCTA href="/naming" service="naming" />

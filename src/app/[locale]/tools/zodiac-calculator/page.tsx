@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/navigation";
+import { zodiacAnimals } from "@/data/goat-2027";
 import { getZodiacInfo, getZodiacAnimalZh } from "@/data/zodiac-data";
 import { getElementFromStem } from "@/lib/zodiac-calculator";
 import EmailCaptureForm from "@/components/EmailCaptureForm";
@@ -136,6 +137,11 @@ export default function ZodiacCalculatorPage() {
           <Link href="/naming" className="btn-primary inline-block px-5 py-2 text-sm font-medium rounded-md">
             {t("zodiacCalculator.ctaLink")} →
           </Link>
+          <p className="mt-3 text-sm">
+            <Link href={"/goat-2027/" + (zodiacAnimals.find(a => a.nameEn === result.info.animal)?.key || "goat")} className="underline" style={{ color: "var(--gold)" }}>
+              {t("zodiacCalculator.goatLink")}
+            </Link>
+          </p>
         </div>
       )}
 

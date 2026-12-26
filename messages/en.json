@@ -862,7 +862,8 @@
       "incompatible": "Least Compatible With",
       "note": "Chinese New Year falls on different dates each year (late January to early February). If you were born in January or early February, your zodiac sign may be the previous year's animal.",
       "ctaNaming": "Want a personalized Chinese name based on your zodiac?",
-      "ctaLink": "Try Our Naming Service"
+      "ctaLink": "Try Our Naming Service",
+      "goatLink": "See your 2027 monthly fortune →"
     },
     "fiveElements": {
       "title": "Five Elements Personality Test",
@@ -954,7 +955,8 @@
     "upsellDesc": "Get a personalized Chinese name based on your zodiac element, Bazi, and Wu Xing.",
     "upsellCta": "Get My Chinese Name",
     "tryAnother": "Try another pair",
-    "error": "The stars are not aligned. Try again?"
+    "error": "The stars are not aligned. Try again?",
+    "goatLink": "Explore both signs' 2027 monthly fortunes →"
   },
   "dailyFortune": {
     "title": "Daily Fortune Cookie",
@@ -974,7 +976,8 @@
     "upsellDesc": "Cast your own hexagram and get a complete reading with changing lines and specific guidance.",
     "upsellCta": "Cast I Ching",
     "tryAnother": "Try another sign",
-    "error": "The cosmos is quiet. Try again?"
+    "error": "The cosmos is quiet. Try again?",
+    "goatLink": "See your full 2027 monthly fortune →"
   },
   "namePreview": {
     "title": "Your Chinese Name Awaits",
