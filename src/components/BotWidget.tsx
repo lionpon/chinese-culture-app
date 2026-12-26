@@ -26,6 +26,20 @@ export default function BotWidget() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [msgs, typing]);
 
+  function renderText(text: string) {
+    const parts = text.split(/(https?:\/\/\S+)/g);
+    return parts.map((part, j) => {
+      if (part.startsWith("http")) {
+        return (
+          <a key={j} href={part} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--gold)" }}>
+            {part}
+          </a>
+        );
+      }
+      return <span key={j}>{part}</span>;
+    });
+  }
+
   async function send() {
     const text = input.trim();
     if (!text || busy) return;
@@ -86,7 +100,7 @@ export default function BotWidget() {
               <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                 <div className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap ${m.role === "user" ? "btn-primary" : ""}`}
                   style={m.role === "user" ? {} : { backgroundColor: "var(--bg-surface-hover)", color: "var(--text-primary)", border: "1px solid var(--border-subtle)" }}>
-                  {m.text.split(/(https?://[^s]+)/g).map((part, j) => part.startsWith("http") ? <a key={j} href={part} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--gold)" }}>{part}</a> : <span key={j}>{part}</span>)}
+                  {renderText(m.text)}
                 </div>
               </div>
             ))}
