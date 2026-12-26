@@ -93,9 +93,9 @@
     }
   },
   "home": {
-    "title": "Find Your Authentic Chinese Name",
-    "subtitle": "Based on 3,000 years of Eastern wisdom. Personalized. In 30 seconds.",
-    "heroPricing": "From $5.99 — personalized results, grounded in 3,000 years of wisdom",
+    "title": "Your Chinese Name, Zodiac & Lucky Dates",
+    "subtitle": "3,000 years of Eastern wisdom — personalized readings in 30 seconds. Free to preview.",
+    "heroPricing": "First reading $1.99 · usually from $5.99 — grounded in classical Chinese texts",
     "quickStart": {
       "naming": "Get Your Chinese Name",
       "divination": "Try I Ching",
@@ -231,7 +231,7 @@
         }
       ]
     },
-    "purposeStatement": "Chinese Culture Studio is a collection of free tools and personalized readings — Chinese naming, auspicious dates, I Ching divination, palm and dream interpretation — grounded in classical Chinese texts, for entertainment and cultural education. All readings are text-based: no images are generated, and uploaded photos are analyzed transiently and never stored.",
+    "purposeStatement": "Chinese Culture Studio is a collection of free tools and personalized readings — Chinese naming, auspicious dates, I Ching divination, 2027 Year of the Goat horoscopes, palm and dream interpretation — grounded in classical Chinese texts, for entertainment and cultural education. Text-based readings only: photos are analyzed transiently and never stored.",
     "stats": {
       "visitors": "visitors served",
       "countries": "countries",
