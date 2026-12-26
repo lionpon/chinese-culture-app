@@ -99,9 +99,9 @@ export async function POST(req: NextRequest) {
     const fp = typeof original.fingerprint === "string" && original.fingerprint ? original.fingerprint : null;
     let offerApplied = false;
     if (fp) {
-      const bucket = parseInt(fp.slice(0, 8), 16) % 2;
+      // 12/26 用户拍板:50/50 指纹分桶改为全量首单 offer(对照样本仅 3 无法判定,破 0 优先)
       const paidBefore = await prisma.purchase.count({ where: { fingerprint: fp, paid: true } });
-      offerApplied = bucket === 1 && paidBefore === 0;
+      offerApplied = paidBefore === 0;
     }
     const payAmount = offerApplied ? 1.99 : baseAmount;
 

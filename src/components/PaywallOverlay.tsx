@@ -25,7 +25,7 @@ export default function PaywallOverlay({
   const t = useTranslations("success");
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
-  const [stage, setStage] = useState<"locked" | "confirm" | "pay">("locked");
+  const [stage, setStage] = useState<"locked" | "pay">("locked");
   // Smart Buttons state: after /api/unlock creates/reuses the pending order,
   // the JS SDK buttons render inline (no redirect → no abandonment at PayPal).
   const [pendingId, setPendingId] = useState<string | null>(null);
@@ -73,14 +73,15 @@ export default function PaywallOverlay({
         // Already-paid sibling: straight to the owned result page.
         window.location.href = data.url;
       } else if (data.purchase_id) {
-        // Smart mode: pending order exists — show confirmation layer first,
-        // PayPal buttons reveal only after the buyer confirms the price.
+        // Smart mode: pending order exists — 价格/offer 常显后直接渲染 PayPal 按钮(2 步流, 12/26)
         setPendingId(data.purchase_id);
         setFallbackUrl(data.standard_url || null);
         if (typeof data.amount === "number") setPayAmount(data.amount);
         setOfferApplied(!!data.offer);
-        setStage("confirm");
-        trackClick("paywall_confirm_shown");
+        // 12/26 拍板:确认层由阻塞步骤改为常显信息 — 解锁后直接渲染 PayPal 按钮(2 步流)
+        if (email.trim()) trackClick("paywall_email_filled_" + emailVariant);
+        setStage("pay");
+        trackClick("pay_smart_buttons_revealed");
         if (data.offer) trackClick("paywall_offer_shown");
       } else if (data.url) {
         // Legacy path (Smart Buttons disabled server-side).
@@ -93,13 +94,6 @@ export default function PaywallOverlay({
     } finally {
       setLoading(false);
     }
-  }
-
-  function continueToPay() {
-    if (email.trim()) trackClick("paywall_email_filled_" + emailVariant);
-    trackClick("paywall_confirm_continue");
-    setStage("pay");
-    trackClick("pay_smart_buttons_revealed");
   }
 
   const features = lockedTitles || [t(featureKey1), t(featureKey2)];
@@ -124,58 +118,7 @@ export default function PaywallOverlay({
           border: "1px solid var(--border-medium)",
         }}
       >
-        {/* Confirmation layer — exact price + what-you-get + trust, BEFORE PayPal buttons */}
-        {stage === "confirm" && (
-          <div className="rounded-lg p-4 mb-4" style={{ backgroundColor: "var(--bg-deep)", border: "1px solid var(--border-medium)" }}>
-            <p className="text-sm font-semibold mb-2" style={{ color: "var(--text-primary)" }}>{t("confirmTitle")}</p>
-            {offerApplied ? (
-              <div>
-                <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mb-1" style={{ backgroundColor: "var(--gold)", color: "var(--bg-deep)" }}>
-                  {t("confirmOfferBadge")}
-                </span>
-                <p className="text-lg font-bold" style={{ color: "var(--gold)" }}>
-                  {t("confirmOfferPrice", { amount: amountLabel })}
-                </p>
-              </div>
-            ) : (
-              <p className="text-lg font-bold" style={{ color: "var(--gold)" }}>
-                {t("confirmPrice", { amount: amountLabel })}
-              </p>
-            )}
-            <p className="text-xs mt-2 mb-2" style={{ color: "var(--text-body)" }}>{t("confirmYouGet")}:</p>
-            <ul className="space-y-1 mb-2">
-              {features.map((title, i) => (
-                <li key={i} className="flex items-start gap-2 text-xs" style={{ color: "var(--text-body)" }}>
-                  <span className="mt-0.5 flex-shrink-0" style={{ color: "var(--gold)" }}>✓</span>
-                  <span>{title}</span>
-                </li>
-              ))}
-              <li className="flex items-start gap-2 text-xs" style={{ color: "var(--text-body)" }}>
-                <span className="mt-0.5 flex-shrink-0" style={{ color: "var(--gold)" }}>✓</span>
-                <span>{t("confirmInstant")}</span>
-              </li>
-            </ul>
-            <PaymentTrustBadges />
-            <p className="text-[11px] text-center mt-2" style={{ color: "var(--text-dim)" }}>
-              🔄 {t("refundNote")}
-            </p>
-            <button
-              onClick={continueToPay}
-              className="w-full py-3 rounded-xl text-sm font-semibold btn-primary mt-3"
-            >
-              {t("continueCta")}
-            </button>
-            <button
-              onClick={() => { setStage("locked"); setSmartError(null); }}
-              className="w-full text-center text-xs underline mt-2"
-              style={{ color: "var(--text-muted)" }}
-            >
-              {t("confirmBack")}
-            </button>
-          </div>
-        )}
-
-        {stage !== "confirm" && (
+        {(
           <>
             {/* Feature list */}
             <ul className="space-y-2 mb-4">
@@ -217,6 +160,23 @@ export default function PaywallOverlay({
             {stage === "pay" && pendingId ? (
               /* Inline Smart Buttons — PayPal balance + guest debit/credit card */
               <>
+                {offerApplied ? (
+                  <div className="text-center mb-2">
+                    <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mb-1" style={{ backgroundColor: "var(--gold)", color: "var(--bg-deep)" }}>
+                      {t("confirmOfferBadge")}
+                    </span>
+                    <p className="text-lg font-bold" style={{ color: "var(--gold)" }}>
+                      {t("confirmOfferPrice", { amount: amountLabel })}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="text-center text-lg font-bold mb-2" style={{ color: "var(--gold)" }}>
+                    {t("confirmPrice", { amount: amountLabel })}
+                  </p>
+                )}
+                <p className="text-[11px] text-center mb-1" style={{ color: "var(--text-dim)" }}>
+                  {t("confirmInstant")}
+                </p>
                 <p className="text-[11px] text-center mb-2" style={{ color: "var(--text-dim)" }}>
                   💳 {t("cardNote")}
                 </p>
