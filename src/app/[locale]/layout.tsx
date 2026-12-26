@@ -147,6 +147,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                 </a>
                 <nav className="hidden sm:flex gap-3 text-sm items-center">
                   <a href={`${pathname}/nfl`} className="font-semibold hover:opacity-80 transition-opacity" style={{ color: "var(--vermilion)" }}>🏈 NFL</a>
+                  <a href={`${pathname}/goat-2027`} className="nav-link" style={{ color: "var(--gold)" }}>🐐 {t("nav.goat2027")}</a>
                   <a href={`${pathname}/naming`} className="nav-link">{t("nav.name")}</a>
                   <a href={`${pathname}/calendar`} className="nav-link">{t("nav.dates")}</a>
                   <a href={`${pathname}/divination`} className="nav-link">{t("nav.iching")}</a>
