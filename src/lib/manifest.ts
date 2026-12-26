@@ -21,17 +21,17 @@ export const CAPABILITIES: Capability[] = [
   { id: "naming_hook", label: "起名入口", args: [], sample: "给我起个中文名" },
 ];
 
-export function executeCapability(id: string, args: Record<string, string>, lang: "zh" | "ru" | "ja" | "en" = "en"): string | null {
+export async function executeCapability(id: string, args: Record<string, string>, lang: "zh" | "ru" | "ja" | "en" = "en"): Promise<string | null> {
   switch (id) {
-    case "daily_hexagram": return runBotAction({ kind: "daily_hexagram" }, lang);
-    case "divination": return runBotAction({ kind: "divination", question: args.question }, lang);
-    case "zodiac_fortune": return runBotAction({ kind: "zodiac_fortune", animal: args.animal }, lang);
-    case "zodiac_from_birthdate": return runBotAction({ kind: "zodiac_from_birthdate", date: args.date }, lang);
-    case "auspicious_date": return runBotAction({ kind: "auspicious_date", date: args.date, event: args.event }, lang);
-    case "greeting": return runBotAction({ kind: "greeting", relationship: args.relationship }, lang);
-    case "festival_info": return runBotAction({ kind: "festival_info" }, lang);
-    case "site_help": return runBotAction({ kind: "site_help" }, lang);
-    case "naming_hook": return runBotAction({ kind: "naming_hook" }, lang);
+    case "daily_hexagram": return await runBotAction({ kind: "daily_hexagram" }, lang);
+    case "divination": return await runBotAction({ kind: "divination", question: args.question }, lang);
+    case "zodiac_fortune": return await runBotAction({ kind: "zodiac_fortune", animal: args.animal }, lang);
+    case "zodiac_from_birthdate": return await runBotAction({ kind: "zodiac_from_birthdate", date: args.date }, lang);
+    case "auspicious_date": return await runBotAction({ kind: "auspicious_date", date: args.date, event: args.event }, lang);
+    case "greeting": return await runBotAction({ kind: "greeting", relationship: args.relationship }, lang);
+    case "festival_info": return await runBotAction({ kind: "festival_info" }, lang);
+    case "site_help": return await runBotAction({ kind: "site_help" }, lang);
+    case "naming_hook": return await runBotAction({ kind: "naming_hook" }, lang);
     default: return null;
   }
 }

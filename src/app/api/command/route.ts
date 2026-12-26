@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
   if (!capability || !CAPABILITIES.some(c => c.id === capability)) {
     return NextResponse.json({ error: "unknown_capability", capabilities: CAPABILITIES.map(c => c.id) }, { status: 400 });
   }
-  const text = executeCapability(capability, args, lang);
+  const text = await executeCapability(capability, args, lang);
   if (text === null) return NextResponse.json({ error: "bad_args" }, { status: 400 });
   return NextResponse.json({ reply: text, capability });
 }

@@ -4,6 +4,7 @@ import { selectAuspiciousDays } from "@/lib/calendar";
 import { goatFortunes, zodiacAnimals, zodiacKeyFromBirthDate } from "@/data/goat-2027";
 import { cnyGreetings } from "@/data/cny-greetings";
 import { cnyDays } from "@/data/cny-traditions";
+import { prisma } from "@/lib/db";
 import { getCitation } from "@/data/hexagram-citations";
 
 export type BotAction =
@@ -15,7 +16,8 @@ export type BotAction =
   | { kind: "greeting"; relationship?: string }
   | { kind: "festival_info" }
   | { kind: "site_help" }
-  | { kind: "naming_hook" };
+  | { kind: "naming_hook" }
+  | { kind: "subscribe_email"; email: string };
 
 const EVENTS: Record<string, string> = {
   wedding: "wedding", engagement: "engagement", business: "business", travel: "travel",
@@ -80,7 +82,7 @@ function buildHexagramText(r: ReturnType<typeof performDivination>, lang: "zh" |
   ].filter(Boolean).join("\n");
 }
 
-export function runBotAction(a: BotAction, lang: "zh" | "ru" | "ja" | "en" = "en"): string {
+export async function runBotAction(a: BotAction, lang: "zh" | "ru" | "ja" | "en" = "en"): Promise<string> {
   switch (a.kind) {
     case "daily_hexagram": {
       const r = performDivination({ method: "random" as never });
@@ -137,6 +139,20 @@ export function runBotAction(a: BotAction, lang: "zh" | "ru" | "ja" | "en" = "en
     }
     case "site_help": {
       return "起名 /naming,择日 /calendar,占卜 /divination,解梦 /tools/dream-ai,生肖运势 /goat-2027。免费预览,满意再解锁(首单 $1.99)。";
+    }
+    case "subscribe_email": {
+      const ok = await prisma.subscriber.upsert({
+        where: { email: a.email },
+        update: { source: "chat-bot" },
+        create: { email: a.email, source: "chat-bot" },
+      }).then(() => true).catch(() => false);
+      const L = {
+        zh: ok ? "订好了!以后重要运势和日卦会发到这个邮箱,随时可以退订。" : "订阅没成功,稍后再试?或者直接到 /goat-2027 订阅月运。",
+        ru: ok ? "Готово! Важные прогнозы и гексаграмма дня будут приходить на этот адрес. Отписаться можно в любой момент." : "Не получилось — попробуйте позже или подпишитесь на /goat-2027.",
+        ja: ok ? "登録しました!大切な運勢と日々の卦をこのアドレスにお届けします。いつでも解除できます。" : "登録できませんでした。後でもう一度、または /goat-2027 で月運を購読できます。",
+        en: ok ? "Done! Key fortunes and the daily hexagram will land in this inbox. Unsubscribe anytime." : "That didn't go through — try again later, or subscribe to monthly fortunes at /goat-2027.",
+      };
+      return L[lang] ?? L.en;
     }
     case "naming_hook": {
       const L = {

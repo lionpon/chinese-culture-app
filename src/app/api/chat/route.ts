@@ -70,12 +70,13 @@ export async function POST(req: NextRequest) {
     else if (/(习俗|tradition|custom|lunar new year day|春节)/i.test(t)) action = { kind: "festival_info" };
     else if (/(在哪里|怎么用|where|how do i|导航|去哪)/i.test(t)) action = { kind: "site_help" };
     else if (/(起名|取名|名字|中文名|name for|chinese name|baby name)/i.test(t)) action = { kind: "naming_hook" };
+    else if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(t) && /(订阅|订|subscribe|邮箱|email|send|发我|登録|購読)/i.test(t)) action = { kind: "subscribe_email", email: t.match(/[\w.+-]+@[\w-]+\.[\w.]+/)![0] };
 
     const scriptLang = /[一-鿿]/.test(lastUser) ? "zh" : /[а-яА-Я]/.test(lastUser) ? "ru" : /[ぁ-んァ-ン]/.test(lastUser) ? "ja" : "en";
 
     if (action) {
       dayBudget.count++;
-      const text = runBotAction(action, scriptLang);
+      const text = await runBotAction(action, scriptLang);
       return NextResponse.json({ reply: text, source: "tool", version: PROMPT_VERSION });
     }
 
