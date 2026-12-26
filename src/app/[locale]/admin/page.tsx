@@ -156,6 +156,7 @@ function DailySocialPosts({ token }: { token: string }) {
 }
 
 export default function AdminDashboard() {
+  const [botStats, setBotStats] = useState<{ opens: number; messages: number; todayOpens: number; todayMessages: number } | null>(null);
   const [reports, setReports] = useState<ReportData[]>([]);
   const [today, setToday] = useState<ReportData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -164,12 +165,21 @@ export default function AdminDashboard() {
   const [locale, setLocale] = useState("all");
 
   useEffect(() => {
+    fetchBot();
     const params = new URLSearchParams(window.location.search);
     const t = params.get("token") || "";
     setToken(t);
     if (t) fetchData(t, "all");
     else { setLoading(false); setAuthError(true); }
   }, []);
+
+  async function fetchBot() {
+    try {
+      const r = await fetch("/api/admin/bot-stats");
+      const j = await r.json();
+      setBotStats(j);
+    } catch { /* noop */ }
+  }
 
   async function fetchData(t: string, loc: string) {
     setLoading(true);
@@ -365,6 +375,17 @@ export default function AdminDashboard() {
           </div>
         </div>
       </div>
+
+        {/* Bot Stats (12/26 P0) */}
+        <div className="card-classic p-4 sm:p-6 mb-6">
+          <h2 className="text-sm font-semibold t-body mb-4">智能助手 Bot</h2>
+          {botStats ? (
+            <div className="grid grid-cols-2 gap-4 text-center">
+              <div><p className="text-2xl font-bold" style={{ color: "var(--gold)" }}>{botStats.todayOpens}</p><p className="text-xs t-muted">今日打开</p><p className="text-xs t-dim">累计 {botStats.opens}</p></div>
+              <div><p className="text-2xl font-bold" style={{ color: "var(--gold)" }}>{botStats.todayMessages}</p><p className="text-xs t-muted">今日消息</p><p className="text-xs t-dim">累计 {botStats.messages}</p></div>
+            </div>
+          ) : <p className="text-xs t-muted">加载中…</p>}
+        </div>
 
       {/* Free Trials Detail Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
