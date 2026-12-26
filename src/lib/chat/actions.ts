@@ -22,12 +22,45 @@ const EVENTS: Record<string, string> = {
   education: "education", meeting: "meeting", renovation: "renovation", date: "date",
 };
 
+
+function buildHexagramText(r: ReturnType<typeof performDivination>, lang: "zh" | "ru" | "ja" | "en", withQuestion: boolean): string {
+  const h = r.mainHexagram;
+  const J = lang === "zh" ? h.judgment : lang === "ru" ? (h.judgmentRu ?? h.judgmentEn) : lang === "ja" ? (h.judgmentJa ?? h.judgmentEn) : h.judgmentEn;
+  const D = lang === "zh" ? h.description : lang === "ru" ? (h.descriptionRu ?? h.descriptionEn) : lang === "ja" ? (h.descriptionJa ?? h.descriptionEn) : h.descriptionEn;
+  const A = lang === "zh" ? h.advice : lang === "ru" ? (h.adviceRu ?? h.descriptionRu ?? h.descriptionEn) : lang === "ja" ? (h.adviceJa ?? h.descriptionJa ?? h.descriptionEn) : (h.descriptionEn);
+  const sent = D.split(/(?<=[。.!?])s*/).filter(x => x.trim());
+  const work = sent[0] ?? "";
+  const love = sent[1] ?? sent[0] ?? "";
+  const labels = lang === "zh"
+    ? { name: "今日卦象", work: "工作", love: "感情", decide: "决策" }
+    : lang === "ru"
+    ? { name: "Гексаграмма дня", work: "Работа", love: "Отношения", decide: "Решение" }
+    : lang === "ja"
+    ? { name: "今日の卦", work: "仕事", love: "恋愛", decide: "決断" }
+    : { name: "Today's Hexagram", work: "Work", love: "Love", decide: "Decision" };
+  const hooks = lang === "zh"
+    ? ["想听这卦对你眼下处境的完整解读?到 /divination 起一卦,完整版首单 $1.99。", "这卦对你具体问题的完整答案在 /divination,首单 $1.99 一次解锁。", "拿去对照你自己的事?/divination 免费起卦,满意再解锁完整版(首单 $1.99)。"]
+    : lang === "ru"
+    ? ["Хотите полное толкование для вашей ситуации? /divination — первое чтение $1.99.", "Полный разбор под ваш вопрос — на /divination, первое чтение $1.99.", "Сверьте со своей ситуацией: /divination, полная версия от $1.99 за первое чтение."]
+    : lang === "ja"
+    ? ["この卦の詳しい読み解きは /divination で。初回 $1.99。", "あなたの状況に合わせた完全な解釈は /divination、初回 $1.99。", "自分のことに照らして読みたいなら /divination。初回 $1.99 でフル版を。"]
+    : ["Want the full reading for your situation? /divination — first reading $1.99.", "The complete answer to your question lives on /divination — $1.99 for your first reading.", "Hold it up against your own life: /divination, unlock the full reading from $1.99."];
+  const hook = hooks[Math.floor(Math.random() * hooks.length)];
+  return [
+    labels.name + ": " + h.nameZh + " " + h.nameEn,
+    (lang === "zh" ? "" : "") + J.slice(0, 140),
+    labels.work + ": " + work.slice(0, 120),
+    labels.love + ": " + love.slice(0, 120),
+    labels.decide + ": " + A.slice(0, 120),
+    withQuestion ? "\n" + hook : hook,
+  ].filter(Boolean).join("\n");
+}
+
 export function runBotAction(a: BotAction, lang: "zh" | "ru" | "ja" | "en" = "en"): string {
   switch (a.kind) {
     case "daily_hexagram": {
       const r = performDivination({ method: "random" as never });
-      return `今日卦象:${r.mainHexagram.nameZh} ${r.mainHexagram.nameEn}
-${lang === "zh" ? r.mainHexagram.judgment.slice(0, 200) : lang === "ru" ? (r.mainHexagram.judgmentRu ?? r.mainHexagram.judgmentEn).slice(0, 200) : r.mainHexagram.judgmentEn.slice(0, 200)}`;
+      return buildHexagramText(r, lang, false);
     }
     case "divination": {
       const r = performDivination({ method: "random" as never, question: a.question });
