@@ -35,7 +35,12 @@ ${lang === "zh" ? r.mainHexagram.judgment.slice(0, 200) : lang === "ru" ? (r.mai
     case "zodiac_fortune": {
       const f = goatFortunes[a.animal];
       if (!f) return "这个生肖我还没学会,试试 rat/ox/tiger/rabbit/dragon/snake/horse/goat/monkey/rooster/dog/pig 之一。";
-      return `${f.animal} 在 2027 火羊年:${f.summary.en}幸运月:${f.luckyMonths.en}。幸运色:${f.luckyColor.en}。${f.taisui.en ? "注意:" + f.taisui.en : ""}完整逐月运势:${"https://www.culture-of-china.com/goat-2027/" + a.animal}`;
+      const sm = f.summary[lang] || f.summary.en;
+      const lm = f.luckyMonths[lang] || f.luckyMonths.en;
+      const ts = f.taisui[lang] || "";
+      const head = lang === "zh" ? `${f.animal} 在 2027 火羊年:` : lang === "ru" ? `${f.animal} в год Огненной Козы 2027:` : lang === "ja" ? `${f.animal} 2027年火の未年:` : `${f.animal} in the Fire Goat year 2027:`;
+      const lbl = lang === "zh" ? "幸运月:" : lang === "ru" ? " Удачные месяцы: " : lang === "ja" ? " ラッキー月:" : " Lucky months:";
+      return `${head}${sm}${lbl}${lm}。${ts ? (lang === "zh" ? "注意:" : lang === "ru" ? " Внимание: " : " Note: ") + ts : ""} ${"https://www.culture-of-china.com/goat-2027/" + a.animal}`;
     }
     case "zodiac_from_birthdate": {
       const key = zodiacKeyFromBirthDate(a.date);
@@ -46,13 +51,20 @@ ${lang === "zh" ? r.mainHexagram.judgment.slice(0, 200) : lang === "ru" ? (r.mai
     }
     case "auspicious_date": {
       const d = a.date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (!d) return "给我一个具体日期(YYYY-MM-DD),我帮你查吉凶。";
+      if (!d) return lang === "zh" ? "给我一个具体日期(YYYY-MM-DD),我帮你查吉凶。" : "Give me a date (YYYY-MM-DD) and I will check it.";
       const ev = a.event ? (EVENTS[a.event.toLowerCase()] ?? "date") : "date";
       const r = selectAuspiciousDays({ startDate: a.date, endDate: a.date, eventType: ev as never });
       const days = (r as { auspiciousDays?: { date: string; score: number; reason?: string }[] }).auspiciousDays ?? [];
-      if (!days.length) return `${a.date} 这一天对「${ev}」来说一般,建议换一天,或者到 /calendar 看更多选择。`;
       const top = days[0];
-      return `${a.date} 对「${ev}」是吉日(评分 ${top.score})${top.reason ? "," + top.reason : ""}。`;
+      const LA: Record<string, [string, string]> = {
+        zh: [`${a.date} 这一天对「${ev}」来说一般,建议换一天,或者到 /calendar 看更多选择。`, `${a.date} 对「${ev}」是吉日(评分 ${top?.score ?? ""})`],
+        ru: [`${a.date} — обычный день для «${ev}». Другую дату можно подобрать на /calendar.`, `${a.date} — благоприятный день для «${ev}» (балл ${top?.score ?? ""})`],
+        ja: [`${a.date}は「${ev}」には普通の日です。/calendar で別の日を。`, `${a.date}は「${ev}」に吉日(スコア ${top?.score ?? ""})`],
+        en: [`${a.date} is an ordinary day for "${ev}" — try /calendar for alternatives.`, `${a.date} is an auspicious day for "${ev}" (score ${top?.score ?? ""})`],
+      };
+      const LAp = LA[lang] ?? LA.en;
+      if (!days.length) return LAp[0];
+      return LAp[1] + (top.reason ? " · " + top.reason : "") + "。";
     }
     case "greeting": {
       const rel = cnyGreetings[a.relationship ?? "friend"] ?? cnyGreetings.friend;
