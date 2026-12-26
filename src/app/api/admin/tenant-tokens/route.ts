@@ -21,7 +21,8 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   if (!auth(req)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  const { action, tenantKey, name, plan, label } = await req.json().catch(() => ({}));
+  const body = await req.json().catch(() => ({}));
+  const { action, tenantKey, name, plan, label, tokenHash } = body;
   try {
     if (action === "create") {
       if (!tenantKey || !name) return NextResponse.json({ error: "tenantKey+name required" }, { status: 400 });
@@ -39,7 +40,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, token: raw, note: "仅显示一次,库中只存哈希" });
     }
     if (action === "revoke") {
-      const { tokenHash } = await req.json().catch(() => ({}));
       if (!tokenHash) return NextResponse.json({ error: "tokenHash required" }, { status: 400 });
       await prisma.apiToken.deleteMany({ where: { tokenHash } });
       return NextResponse.json({ ok: true });
