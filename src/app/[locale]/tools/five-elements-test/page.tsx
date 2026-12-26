@@ -54,36 +54,36 @@ export default function FiveElementsTestPage() {
     const r = elementResults[result];
     return (
       <div className="max-w-lg mx-auto px-3 sm:px-4 py-6 sm:py-10">
-        <h1 className="text-2xl sm:text-3xl font-bold text-stone-800 text-center mb-6">
+        <h1 className="text-2xl sm:text-3xl font-bold t-pri text-center mb-6">
           {t("fiveElements.title")}
         </h1>
 
         <div className="card-classic p-5 sm:p-6 mb-6 text-center">
-          <div className="text-sm text-stone-500 mb-2">{t("fiveElements.yourElement")}</div>
+          <div className="text-sm t-muted mb-2">{t("fiveElements.yourElement")}</div>
           <div className="text-7xl mb-3" style={{ color: r.color }}>{r.elementZh}</div>
           <h2 className="text-2xl font-bold mb-1" style={{ color: r.color }}>
             {r.element[l]}
           </h2>
           <div className="w-16 h-1 mx-auto rounded-full mt-2 mb-4" style={{ backgroundColor: r.color }} />
 
-          <p className="text-stone-600 text-sm leading-relaxed mb-6 text-left">
+          <p className="t-body text-sm leading-relaxed mb-6 text-left">
             {r.description[l]}
           </p>
 
           <div className="space-y-4 text-left">
             <div>
-              <h3 className="text-sm font-semibold text-stone-700 mb-1">{t("fiveElements.career")}</h3>
-              <p className="text-sm text-stone-600">{r.career[l]}</p>
+              <h3 className="text-sm font-semibold t-body mb-1">{t("fiveElements.career")}</h3>
+              <p className="text-sm t-body">{r.career[l]}</p>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-stone-700 mb-1">{t("fiveElements.compatible")}</h3>
-              <p className="text-sm text-stone-600">{r.compatible[l]}</p>
+              <h3 className="text-sm font-semibold t-body mb-1">{t("fiveElements.compatible")}</h3>
+              <p className="text-sm t-body">{r.compatible[l]}</p>
             </div>
           </div>
 
           <button
             onClick={handleRestart}
-            className="mt-6 text-sm text-stone-500 hover:text-stone-700 underline"
+            className="mt-6 text-sm t-muted hover:t-body underline"
           >
             {t("fiveElements.restart")}
           </button>
@@ -92,21 +92,21 @@ export default function FiveElementsTestPage() {
         <EmailCaptureForm source="five-elements-test" />
 
         <div className="mt-6 grid grid-cols-2 gap-3">
-          <div className="p-4 bg-stone-50 rounded-lg border border-stone-200 text-center">
-            <p className="text-sm text-stone-600 mb-2">{t("fiveElements.ctaDivination")}</p>
+          <div className="p-4 bg-chip rounded-lg border border-chip text-center">
+            <p className="text-sm t-body mb-2">{t("fiveElements.ctaDivination")}</p>
             <Link href="/divination" className="btn-primary inline-block px-4 py-1.5 text-xs font-medium rounded-md">
               I Ching →
             </Link>
           </div>
-          <div className="p-4 bg-stone-50 rounded-lg border border-stone-200 text-center">
-            <p className="text-sm text-stone-600 mb-2">{t("fiveElements.ctaCalendar")}</p>
+          <div className="p-4 bg-chip rounded-lg border border-chip text-center">
+            <p className="text-sm t-body mb-2">{t("fiveElements.ctaCalendar")}</p>
             <Link href="/calendar" className="btn-primary inline-block px-4 py-1.5 text-xs font-medium rounded-md">
               Calendar →
             </Link>
           </div>
         </div>
 
-        <p className="text-center text-stone-400 text-xs mt-8">{t("disclaimer")}</p>
+        <p className="text-center t-muted text-xs mt-8">{t("disclaimer")}</p>
       </div>
     );
   }
@@ -115,10 +115,10 @@ export default function FiveElementsTestPage() {
 
   return (
     <div className="max-w-lg mx-auto px-3 sm:px-4 py-6 sm:py-10">
-      <h1 className="text-2xl sm:text-3xl font-bold text-stone-800 text-center mb-2">
+      <h1 className="text-2xl sm:text-3xl font-bold t-pri text-center mb-2">
         {t("fiveElements.title")}
       </h1>
-      <p className="text-stone-500 text-center text-sm mb-8">
+      <p className="t-muted text-center text-sm mb-8">
         {t("fiveElements.subtitle")}
       </p>
 
@@ -133,13 +133,13 @@ export default function FiveElementsTestPage() {
             />
           ))}
         </div>
-        <p className="text-stone-400 text-xs text-center">
+        <p className="t-muted text-xs text-center">
           {t("fiveElements.question")} {currentQ + 1} {t("fiveElements.of")} {totalQ}
         </p>
       </div>
 
       <div className="card-classic p-5 sm:p-6 mb-4">
-        <p className="text-stone-800 font-medium mb-4">{q.question[l]}</p>
+        <p className="t-pri font-medium mb-4">{q.question[l]}</p>
         <div className="space-y-2">
           {q.options.map((opt, i) => {
             const label = opt.label[l];
@@ -150,8 +150,8 @@ export default function FiveElementsTestPage() {
                 disabled={answered}
                 className={`w-full text-left px-4 py-3 rounded-md border text-sm transition-colors ${
                   answered
-                    ? "border-stone-200 bg-stone-50 opacity-60 cursor-default"
-                    : "border-stone-200 hover:border-accent/50 hover:bg-stone-50 cursor-pointer"
+                    ? "border-chip bg-chip opacity-60 cursor-default"
+                    : "border-chip hover:border-accent/50 hover:bg-chip cursor-pointer"
                 }`}
               >
                 {label}
@@ -165,7 +165,7 @@ export default function FiveElementsTestPage() {
         <button
           onClick={() => { setCurrentQ(currentQ - 1); setAnswered(false); }}
           disabled={currentQ === 0}
-          className="text-sm text-stone-500 hover:text-stone-700 disabled:opacity-30 disabled:cursor-default"
+          className="text-sm t-muted hover:t-body disabled:opacity-30 disabled:cursor-default"
         >
           ← {t("fiveElements.prev")}
         </button>
@@ -178,7 +178,7 @@ export default function FiveElementsTestPage() {
         </button>
       </div>
 
-      <p className="text-center text-stone-400 text-xs mt-8">{t("disclaimer")}</p>
+      <p className="text-center t-muted text-xs mt-8">{t("disclaimer")}</p>
     </div>
   );
 }

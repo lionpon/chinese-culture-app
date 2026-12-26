@@ -99,7 +99,7 @@ function DailySocialPosts({ token }: { token: string }) {
 
   return (
     <div className="card-classic p-4 sm:p-6 mb-6 sm:mb-8">
-      <h2 className="text-sm font-semibold text-stone-700 mb-4">
+      <h2 className="text-sm font-semibold t-body mb-4">
         📋 Daily Social Posts — {posts.date}
       </h2>
       {!token && (
@@ -108,7 +108,7 @@ function DailySocialPosts({ token }: { token: string }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {(["en", "ru", "ja", "ko"] as const).map((lang) => (
           <div key={lang}>
-            <h3 className="text-xs font-semibold text-stone-500 uppercase mb-3">
+            <h3 className="text-xs font-semibold t-muted uppercase mb-3">
               {lang === "en" ? "🇬🇧 English" : lang === "ru" ? "🇷🇺 Русский" : lang === "ja" ? "🇯🇵 日本語" : "🇰🇷 한국어"}
             </h3>
             <div className="space-y-3">
@@ -117,18 +117,18 @@ function DailySocialPosts({ token }: { token: string }) {
                 const text = typeof content === "string" ? content : `${content.title}\n\n${content.description}`;
                 const labelKey = `${key}-${lang}`;
                 return (
-                  <div key={key} className="bg-stone-50 rounded-lg p-3">
+                  <div key={key} className="bg-chip rounded-lg p-3">
                     <div className="flex items-center justify-between mb-1.5 gap-2 flex-wrap">
-                      <span className="text-xs font-medium text-stone-600">{icon} {label}</span>
+                      <span className="text-xs font-medium t-body">{icon} {label}</span>
                       <span className="flex items-center gap-2">
                         {postResult[labelKey] && (
-                          <span className={`text-xs ${postResult[labelKey].startsWith("✓") ? "text-emerald-600" : "text-red-500"}`}>
+                          <span className={`text-xs ${postResult[labelKey].startsWith("✓") ? "text-emerald-600" : "t-danger"}`}>
                             {postResult[labelKey]}
                           </span>
                         )}
                         <button
                           onClick={() => copy(text, labelKey)}
-                          className="text-xs px-2 py-0.5 rounded bg-stone-200 hover:bg-stone-300 text-stone-600 transition-colors"
+                          className="text-xs px-2 py-0.5 rounded bg-stone-200 hover:bg-stone-300 t-body transition-colors"
                         >
                           {copied === labelKey ? "Copied!" : "Copy"}
                         </button>
@@ -141,7 +141,7 @@ function DailySocialPosts({ token }: { token: string }) {
                         </button>
                       </span>
                     </div>
-                    <pre className="text-xs text-stone-700 whitespace-pre-wrap leading-relaxed font-sans">
+                    <pre className="text-xs t-body whitespace-pre-wrap leading-relaxed font-sans">
                       {text}
                     </pre>
                   </div>
@@ -203,7 +203,7 @@ export default function AdminDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 sm:mb-8">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold" style={{ color: "var(--accent)" }}>Chinese Culture Studio — Admin</h1>
-          <p className="text-stone-500 text-sm">Analytics & Daily Report — auto-generates on visit</p>
+          <p className="t-muted text-sm">Analytics & Daily Report — auto-generates on visit</p>
         </div>
         <div className="flex items-center gap-2">
           <input
@@ -212,7 +212,7 @@ export default function AdminDashboard() {
             value={token}
             onChange={(e) => { setToken(e.target.value); setAuthError(false); }}
             onKeyDown={(e) => e.key === "Enter" && fetchData(token, locale)}
-            className="px-3 py-1.5 text-sm border border-stone-300 rounded-lg w-48"
+            className="px-3 py-1.5 text-sm border border-chip rounded-lg w-48"
           />
           <button onClick={() => fetchData(token, locale)} className="px-4 py-2 rounded-lg text-sm btn-primary">
             Refresh
@@ -235,7 +235,7 @@ export default function AdminDashboard() {
             className={`px-3 py-1 text-sm rounded-lg transition-colors ${
               locale === val
                 ? "bg-amber-500 text-white"
-                : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                : "bg-chip t-body hover:bg-stone-200"
             }`}
           >
             {label}
@@ -253,47 +253,47 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4 mb-6 sm:mb-8">
         <div className="card-classic p-3 sm:p-5 text-center">
           <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--accent)" }}>{today?.visits ?? "-"}</p>
-          <p className="text-[10px] sm:text-xs text-stone-500 mt-1">Visits Today</p>
+          <p className="text-[10px] sm:text-xs t-muted mt-1">Visits Today</p>
         </div>
         <div className="card-classic p-3 sm:p-5 text-center">
           <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--jade)" }}>{today ? Math.max(0, today.visits - (today.datacenterVisits || 0)) : "-"}</p>
-          <p className="text-[10px] sm:text-xs text-stone-500 mt-1">Real Visits (est.)</p>
+          <p className="text-[10px] sm:text-xs t-muted mt-1">Real Visits (est.)</p>
         </div>
         <div className="card-classic p-3 sm:p-5 text-center">
           <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--gold)" }}>{today?.uniqueCountries ?? "-"}</p>
-          <p className="text-[10px] sm:text-xs text-stone-500 mt-1">Countries Today</p>
+          <p className="text-[10px] sm:text-xs t-muted mt-1">Countries Today</p>
         </div>
         <div className="card-classic p-3 sm:p-5 text-center">
           <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--jade)" }}>${today?.revenue ?? "0"}</p>
-          <p className="text-[10px] sm:text-xs text-stone-500 mt-1">Revenue Today</p>
+          <p className="text-[10px] sm:text-xs t-muted mt-1">Revenue Today</p>
         </div>
         <div className="card-classic p-3 sm:p-5 text-center">
-          <p className="text-2xl sm:text-3xl font-bold text-purple-600">{today?.freeTrials ?? "-"}</p>
-          <p className="text-[10px] sm:text-xs text-stone-500 mt-1">Free Trials Today</p>
+          <p className="text-2xl sm:text-3xl font-bold t-gold">{today?.freeTrials ?? "-"}</p>
+          <p className="text-[10px] sm:text-xs t-muted mt-1">Free Trials Today</p>
         </div>
         <div className="card-classic p-3 sm:p-5 text-center">
           <p className="text-2xl sm:text-3xl font-bold text-indigo-600">{today?.subscribers ?? "-"}</p>
-          <p className="text-[10px] sm:text-xs text-stone-500 mt-1">Subscribers Today</p>
+          <p className="text-[10px] sm:text-xs t-muted mt-1">Subscribers Today</p>
         </div>
         <div className="card-classic p-3 sm:p-5 text-center">
-          <p className="text-2xl sm:text-3xl font-bold text-stone-700">{loading ? "..." : totalVisits}</p>
-          <p className="text-[10px] sm:text-xs text-stone-500 mt-1">7-Day Visits</p>
+          <p className="text-2xl sm:text-3xl font-bold t-body">{loading ? "..." : totalVisits}</p>
+          <p className="text-[10px] sm:text-xs t-muted mt-1">7-Day Visits</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
         {/* 7-Day Trend */}
         <div className="card-classic p-4 sm:p-6">
-          <h2 className="text-sm font-semibold text-stone-700 mb-4">7-Day Trend</h2>
+          <h2 className="text-sm font-semibold t-body mb-4">7-Day Trend</h2>
           <div className="flex items-end gap-1 sm:gap-2 h-32 sm:h-40">
             {reports.map((r) => (
               <div key={r.date} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-                <span className="text-xs text-stone-600">{r.visits}</span>
+                <span className="text-xs t-body">{r.visits}</span>
                 <div
                   className="w-full rounded-t transition-all"
                   style={{ height: `${Math.max(4, (r.visits / maxVisits) * 100)}%`, backgroundColor: "var(--accent)", opacity: r.date === new Date().toISOString().slice(0, 10) ? 1 : 0.5 }}
                 />
-                <span className="text-[10px] text-stone-400">{r.date.slice(5)}</span>
+                <span className="text-[10px] t-muted">{r.date.slice(5)}</span>
               </div>
             ))}
           </div>
@@ -301,7 +301,7 @@ export default function AdminDashboard() {
 
         {/* Country Distribution */}
         <div className="card-classic p-4 sm:p-6">
-          <h2 className="text-sm font-semibold text-stone-700 mb-4">Country Distribution (7-Day)</h2>
+          <h2 className="text-sm font-semibold t-body mb-4">Country Distribution (7-Day)</h2>
           <div className="space-y-2 max-h-48 sm:max-h-60 overflow-y-auto">
             {today?.countries &&
               Object.entries(today.countries)
@@ -310,11 +310,11 @@ export default function AdminDashboard() {
                 .map(([c, n]) => (
                   <div key={c} className="flex items-center justify-between text-xs">
                     <span>{flag(c)} {COUNTRY_NAMES[c] || c}</span>
-                    <span className="text-stone-500">{n}</span>
+                    <span className="t-muted">{n}</span>
                   </div>
                 ))}
             {(!today?.countries || Object.keys(today.countries).length === 0) && (
-              <p className="text-xs text-stone-400">No data yet. Generate today&apos;s report.</p>
+              <p className="text-xs t-muted">No data yet. Generate today&apos;s report.</p>
             )}
           </div>
         </div>
@@ -323,35 +323,35 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
         {/* Page Visits */}
         <div className="card-classic p-4 sm:p-6">
-          <h2 className="text-sm font-semibold text-stone-700 mb-4">Page Visits Today</h2>
+          <h2 className="text-sm font-semibold t-body mb-4">Page Visits Today</h2>
           <div className="space-y-2">
             {today?.pages &&
               Object.entries(today.pages)
                 .sort(([, a], [, b]) => b - a)
                 .map(([p, n]) => (
                   <div key={p} className="flex items-center justify-between text-xs">
-                    <span className="text-stone-600">{p === "/" ? "Home" : p.slice(1).charAt(0).toUpperCase() + p.slice(2)}</span>
+                    <span className="t-body">{p === "/" ? "Home" : p.slice(1).charAt(0).toUpperCase() + p.slice(2)}</span>
                     <span style={{ color: "var(--accent)" }}>{n}</span>
                   </div>
                 ))}
             {(!today?.pages || Object.keys(today.pages).length === 0) && (
-              <p className="text-xs text-stone-400">No data yet.</p>
+              <p className="text-xs t-muted">No data yet.</p>
             )}
           </div>
         </div>
 
         {/* Revenue by Type */}
         <div className="card-classic p-4 sm:p-6">
-          <h2 className="text-sm font-semibold text-stone-700 mb-4">Revenue by Service</h2>
+          <h2 className="text-sm font-semibold t-body mb-4">Revenue by Service</h2>
           <div className="space-y-3">
             {today?.byType &&
               Object.entries(today.byType).map(([type, data]) => (
                 <div key={type}>
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="text-stone-600 capitalize">{type}</span>
-                    <span className="text-stone-500">{data.count} payments · ${data.revenue}</span>
+                    <span className="t-body capitalize">{type}</span>
+                    <span className="t-muted">{data.count} payments · ${data.revenue}</span>
                   </div>
-                  <div className="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-chip rounded-full overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all"
                       style={{ width: `${totalRevenue > 0 ? (data.revenue / Math.max(1, totalRevenue)) * 100 : 0}%`, backgroundColor: "var(--accent)" }}
@@ -360,7 +360,7 @@ export default function AdminDashboard() {
                 </div>
               ))}
             {(!today?.byType || Object.keys(today.byType).length === 0) && (
-              <p className="text-xs text-stone-400">No purchases today.</p>
+              <p className="text-xs t-muted">No purchases today.</p>
             )}
           </div>
         </div>
@@ -370,18 +370,18 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
         {/* Free Trials by Module Today */}
         <div className="card-classic p-4 sm:p-6">
-          <h2 className="text-sm font-semibold text-stone-700 mb-4">今日免费试用分布</h2>
+          <h2 className="text-sm font-semibold t-body mb-4">今日免费试用分布</h2>
           {today?.freeTrialsByType && Object.keys(today.freeTrialsByType).length > 0 ? (
             <div className="space-y-3">
               {FREE_MODULES.filter((m) => (today.freeTrialsByType[m] || 0) > 0).map((type) => (
                 <div key={type}>
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="text-stone-700 font-medium">{MODULE_NAMES[type]}</span>
+                    <span className="t-body font-medium">{MODULE_NAMES[type]}</span>
                     <span className="font-medium" style={{ color: MODULE_COLORS[type] }}>
                       {today.freeTrialsByType[type]} 次
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-chip rounded-full overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all"
                       style={{
@@ -393,18 +393,18 @@ export default function AdminDashboard() {
                 </div>
               ))}
               <div className="border-t border-stone-100 pt-2 mt-2 flex justify-between text-xs">
-                <span className="text-stone-500">合计</span>
-                <span className="text-purple-600 font-bold">{today.freeTrials} 次</span>
+                <span className="t-muted">合计</span>
+                <span className="t-gold font-bold">{today.freeTrials} 次</span>
               </div>
             </div>
           ) : (
-            <p className="text-xs text-stone-400">今日尚无免费试用。</p>
+            <p className="text-xs t-muted">今日尚无免费试用。</p>
           )}
         </div>
 
         {/* 7-Day Free Trials by Module Trend */}
         <div className="card-classic p-4 sm:p-6">
-          <h2 className="text-sm font-semibold text-stone-700 mb-4">7日免费试用趋势（按模块）</h2>
+          <h2 className="text-sm font-semibold t-body mb-4">7日免费试用趋势（按模块）</h2>
           {reports.length > 0 ? (
             <div className="space-y-4">
               <div className="flex items-end gap-1 sm:gap-1.5 h-32 sm:h-40">
@@ -412,7 +412,7 @@ export default function AdminDashboard() {
                   const dayTotal = (r.freeTrialsByType?.naming || 0) + (r.freeTrialsByType?.calendar || 0) + (r.freeTrialsByType?.divination || 0);
                   return (
                     <div key={r.date} className="flex-1 flex flex-col items-center gap-0.5 h-full justify-end">
-                      <span className="text-[10px] text-stone-500">{dayTotal || ""}</span>
+                      <span className="text-[10px] t-muted">{dayTotal || ""}</span>
                       <div className="w-full flex flex-col-reverse rounded-t overflow-hidden" style={{ height: `${Math.max(4, (dayTotal / maxFreeByModule) * 100)}%` }}>
                         {FREE_MODULES.map((m) => {
                           const cnt = r.freeTrialsByType?.[m] || 0;
@@ -428,7 +428,7 @@ export default function AdminDashboard() {
                           );
                         })}
                       </div>
-                      <span className="text-[10px] text-stone-400">{r.date.slice(5)}</span>
+                      <span className="text-[10px] t-muted">{r.date.slice(5)}</span>
                     </div>
                   );
                 })}
@@ -436,18 +436,18 @@ export default function AdminDashboard() {
               {/* Legend */}
               <div className="flex justify-center gap-4 text-[10px]">
                 {FREE_MODULES.map((m) => (
-                  <span key={m} className="flex items-center gap-0.5 text-stone-500">
+                  <span key={m} className="flex items-center gap-0.5 t-muted">
                     <span className="inline-block w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: MODULE_COLORS[m] }} />
                     {MODULE_NAMES[m]}
                   </span>
                 ))}
               </div>
-              <div className="text-center text-xs text-stone-400">
+              <div className="text-center text-xs t-muted">
                 7日合计：{totalFreeTrials7d} 次免费试用
               </div>
             </div>
           ) : (
-            <p className="text-xs text-stone-400">暂无数据。</p>
+            <p className="text-xs t-muted">暂无数据。</p>
           )}
         </div>
       </div>
@@ -455,7 +455,7 @@ export default function AdminDashboard() {
       {/* Subscribers Detail */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
         <div className="card-classic p-4 sm:p-6">
-          <h2 className="text-sm font-semibold text-stone-700 mb-4">今日订阅来源分布</h2>
+          <h2 className="text-sm font-semibold t-body mb-4">今日订阅来源分布</h2>
           {today?.subscribersBySource && Object.keys(today.subscribersBySource).length > 0 ? (
             <div className="space-y-3">
               {Object.entries(today.subscribersBySource)
@@ -463,10 +463,10 @@ export default function AdminDashboard() {
                 .map(([source, count]) => (
                   <div key={source}>
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="text-stone-700 font-medium capitalize">{source.replace(/-/g, " ")}</span>
+                      <span className="t-body font-medium capitalize">{source.replace(/-/g, " ")}</span>
                       <span className="font-medium text-indigo-600">{count} 人</span>
                     </div>
-                    <div className="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+                    <div className="w-full h-2 bg-chip rounded-full overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all bg-indigo-500"
                         style={{ width: `${today.subscribers > 0 ? (count / today.subscribers) * 100 : 0}%` }}
@@ -475,18 +475,18 @@ export default function AdminDashboard() {
                   </div>
                 ))}
               <div className="border-t border-stone-100 pt-2 mt-2 flex justify-between text-xs">
-                <span className="text-stone-500">合计</span>
+                <span className="t-muted">合计</span>
                 <span className="text-indigo-600 font-bold">{today.subscribers} 人</span>
               </div>
             </div>
           ) : (
-            <p className="text-xs text-stone-400">今日尚无邮件订阅。</p>
+            <p className="text-xs t-muted">今日尚无邮件订阅。</p>
           )}
         </div>
 
         {/* 7-Day Subscribers Trend */}
         <div className="card-classic p-4 sm:p-6">
-          <h2 className="text-sm font-semibold text-stone-700 mb-4">7日订阅趋势</h2>
+          <h2 className="text-sm font-semibold t-body mb-4">7日订阅趋势</h2>
           {reports.length > 0 ? (
             <div className="space-y-4">
               <div className="flex items-end gap-1 sm:gap-1.5 h-32 sm:h-40">
@@ -495,33 +495,33 @@ export default function AdminDashboard() {
                   const maxSubs = Math.max(1, ...reports.map((x) => (x.subscribers ?? 0)));
                   return (
                     <div key={r.date} className="flex-1 flex flex-col items-center gap-0.5 h-full justify-end">
-                      <span className="text-[10px] text-stone-500">{total || ""}</span>
+                      <span className="text-[10px] t-muted">{total || ""}</span>
                       <div
                         className="w-full rounded-t transition-all bg-indigo-400"
                         style={{ height: `${Math.max(4, (total / maxSubs) * 100)}%`, opacity: total > 0 ? 1 : 0.3 }}
                       />
-                      <span className="text-[10px] text-stone-400">{r.date.slice(5)}</span>
+                      <span className="text-[10px] t-muted">{r.date.slice(5)}</span>
                     </div>
                   );
                 })}
               </div>
-              <div className="text-center text-xs text-stone-400">
+              <div className="text-center text-xs t-muted">
                 7日合计：{reports.reduce((s, r) => s + (r.subscribers ?? 0), 0)} 人订阅
               </div>
             </div>
           ) : (
-            <p className="text-xs text-stone-400">暂无数据。</p>
+            <p className="text-xs t-muted">暂无数据。</p>
           )}
         </div>
       </div>
 
       {/* 7-Day Summary Table */}
       <div className="card-classic p-4 sm:p-6">
-        <h2 className="text-sm font-semibold text-stone-700 mb-4">7日汇总明细</h2>
+        <h2 className="text-sm font-semibold t-body mb-4">7日汇总明细</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-stone-400 border-b border-stone-100">
+              <tr className="t-muted border-b border-stone-100">
                 <th className="text-left py-2 font-medium">Date</th>
                 <th className="text-right py-2 font-medium">Visits</th>
                 <th className="text-right py-2 font-medium">Trials</th>
@@ -536,17 +536,17 @@ export default function AdminDashboard() {
             </thead>
             <tbody>
               {reports.map((r) => (
-                  <tr key={r.date} className="border-b border-stone-50 hover:bg-stone-50/50">
-                    <td className="py-2 text-stone-700">{r.date}</td>
+                  <tr key={r.date} className="border-b border-stone-50 hover:bg-chip/50">
+                    <td className="py-2 t-body">{r.date}</td>
                     <td className="py-2 text-right" style={{ color: "var(--accent)" }}>{r.visits}</td>
-                    <td className="py-2 text-right text-purple-600 font-medium">{r.freeTrials ?? 0}</td>
+                    <td className="py-2 text-right t-gold font-medium">{r.freeTrials ?? 0}</td>
                     <td className="py-2 text-right text-indigo-600 font-medium">{r.subscribers ?? 0}</td>
                     {ALL_MODULES.map((m) => (
-                      <td key={m} className="py-2 text-right text-stone-500">
+                      <td key={m} className="py-2 text-right t-muted">
                         {r.freeTrialsByType?.[m] || 0}
                       </td>
                     ))}
-                    <td className="py-2 text-right text-stone-600">{r.uniqueCountries}</td>
+                    <td className="py-2 text-right t-body">{r.uniqueCountries}</td>
                     <td className="py-2 text-right" style={{ color: "var(--jade)" }}>${r.revenue}</td>
                   </tr>
                 ))}
@@ -558,8 +558,8 @@ export default function AdminDashboard() {
       {/* Daily Social Posts */}
       <DailySocialPosts token={token} />
 
-      <p className="text-center text-xs text-stone-400 mt-8">
-        Admin dashboard — protected by token. Set <code className="bg-stone-100 px-1 rounded">ADMIN_TOKEN</code> in your environment variables.
+      <p className="text-center text-xs t-muted mt-8">
+        Admin dashboard — protected by token. Set <code className="bg-chip px-1 rounded">ADMIN_TOKEN</code> in your environment variables.
       </p>
     </div>
   );

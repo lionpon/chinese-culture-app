@@ -147,7 +147,7 @@ export default function PaywallOverlay({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t("emailPlaceholder")}
                 autoComplete="email"
-                className="w-full rounded-lg px-3 py-2 text-sm border bg-white"
+                className="w-full rounded-lg px-3 py-2 text-sm border input-dark"
                 style={{ borderColor: "var(--border-medium)", color: "var(--text-body)" }}
               />
               {emailVariant === "b" && (

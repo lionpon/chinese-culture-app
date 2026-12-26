@@ -291,9 +291,9 @@ const SYMBOLS: Record<string, { symbol: string; keyword: string; meaning: string
 
 const TYPE_GROUPS = [
   { type: "auspicious", color: "green", icon: "🟢", border: "border-l-green-400", bg: "bg-green-50/50" },
-  { type: "mixed", color: "purple", icon: "🟣", border: "border-l-purple-400", bg: "bg-purple-50/50" },
+  { type: "mixed", color: "purple", icon: "🟣", border: "border-l-purple-400", bg: "bg-chip/50" },
   { type: "warning", color: "orange", icon: "🟠", border: "border-l-orange-400", bg: "bg-orange-50/50" },
-  { type: "neutral", color: "stone", icon: "⚪", border: "border-l-stone-300", bg: "bg-stone-50/50" },
+  { type: "neutral", color: "stone", icon: "⚪", border: "border-l-stone-300", bg: "bg-chip/50" },
 ] as const;
 
 const GROUP_LABELS: Record<string, Record<string, string>> = {
@@ -326,10 +326,10 @@ function SymbolCard({ s }: { s: { symbol: string; keyword: string; meaning: stri
     <div className={`card-classic p-2.5 sm:p-3 border-l-2 ${borderColor} hover:shadow-md transition-shadow`}>
       <div className="flex items-center gap-1.5 mb-1">
         <span className="text-lg sm:text-xl leading-none">{emoji}</span>
-        <span className="text-xs sm:text-sm font-medium text-stone-700 truncate">{name}</span>
-        <span className="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-full bg-stone-100 text-stone-500 shrink-0">{s.keyword}</span>
+        <span className="text-xs sm:text-sm font-medium t-body truncate">{name}</span>
+        <span className="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-full bg-chip t-muted shrink-0">{s.keyword}</span>
       </div>
-      <p className="text-[11px] sm:text-xs text-stone-500 leading-relaxed">{s.meaning}</p>
+      <p className="text-[11px] sm:text-xs t-muted leading-relaxed">{s.meaning}</p>
     </div>
   );
 }
@@ -350,26 +350,26 @@ export default function DreamMeaningPage({ params }: Props) {
       <h1 className="text-xl sm:text-3xl font-bold mb-2 sm:mb-3 text-center" style={{ color: "var(--accent)" }}>
         {c.heading}
       </h1>
-      <p className="text-xs sm:text-sm text-stone-500 text-center mb-6 sm:mb-8 leading-relaxed">{c.subtitle}</p>
+      <p className="text-xs sm:text-sm t-muted text-center mb-6 sm:mb-8 leading-relaxed">{c.subtitle}</p>
 
       <section className="card-classic p-3 sm:p-6 mb-6">
-        <h2 className="text-base sm:text-lg font-semibold text-stone-700 mb-2 sm:mb-3">{c.whatTitle}</h2>
-        <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">{c.whatBody}</p>
+        <h2 className="text-base sm:text-lg font-semibold t-body mb-2 sm:mb-3">{c.whatTitle}</h2>
+        <p className="text-xs sm:text-sm t-body leading-relaxed">{c.whatBody}</p>
       </section>
 
       <section className="mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base sm:text-lg font-semibold text-stone-700">{c.symbolsTitle}</h2>
-          <span className="text-[11px] sm:text-xs text-stone-400">{symbols.length} symbols</span>
+          <h2 className="text-base sm:text-lg font-semibold t-body">{c.symbolsTitle}</h2>
+          <span className="text-[11px] sm:text-xs t-muted">{symbols.length} symbols</span>
         </div>
 
         <div className="space-y-4">
           {grouped.map((group) => (
             <details key={group.type} open className="group">
-              <summary className={`flex items-center gap-2 cursor-pointer px-3 py-2 rounded-lg -ml-1 hover:bg-stone-50 text-stone-600 marker:hidden`}>
+              <summary className={`flex items-center gap-2 cursor-pointer px-3 py-2 rounded-lg -ml-1 hover:bg-chip t-body marker:hidden`}>
                 <span className="text-[10px] sm:text-xs font-medium uppercase tracking-wide opacity-60 transition-transform group-open:rotate-90">▶</span>
                 <span className="text-xs sm:text-sm font-semibold">{group.label}</span>
-                <span className="text-[10px] sm:text-xs text-stone-400 ml-auto">{group.items.length}</span>
+                <span className="text-[10px] sm:text-xs t-muted ml-auto">{group.items.length}</span>
               </summary>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-3">
                 {group.items.map((s: { symbol: string; keyword: string; meaning: string; type: string }) => (
@@ -385,7 +385,7 @@ export default function DreamMeaningPage({ params }: Props) {
       <GuideToolEmbed tool="dreamSearch" />
 
       <section className="card-classic p-4 sm:p-6 mb-8 text-center">
-        <p className="text-sm text-stone-600 mb-4">
+        <p className="text-sm t-body mb-4">
           {lang === "ru" ? "Ваш сон говорит с вами. Узнайте, что он хочет сказать." :
            lang === "ja" ? "あなたの夢はあなたに話しかけています。それが何を伝えようとしているのか知りましょう。" :
            lang === "ko" ? "당신의 꿈이 당신에게 말을 걸고 있습니다. 그것이 무엇을 말하려는지 알아보세요." :

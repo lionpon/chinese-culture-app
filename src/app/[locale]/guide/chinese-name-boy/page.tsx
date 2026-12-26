@@ -129,19 +129,19 @@ export default function ChineseNameBoyGuide({ params: { locale } }: Props) {
   return (
     <article className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-10 prose prose-stone">
       <h1 className="text-2xl sm:text-3xl font-bold">{c.heading}</h1>
-      <p className="text-stone-500 text-sm">{c.subtitle}</p>
+      <p className="t-muted text-sm">{c.subtitle}</p>
       <div className="not-prose my-4 p-3 rounded-lg" style={{ backgroundColor: "var(--gold-subtle)", borderLeft: "3px solid var(--gold)" }}>
         <p className="text-sm leading-relaxed" style={{ color: "var(--text-body)" }}>{c.directAnswer}</p>
       </div>
-      <hr className="my-6 border-stone-200" />
+      <hr className="my-6 border-chip" />
       <h2>{c.howTitle}</h2>
       <p>{c.howBody1}</p>
       <ul>{c.howBullets.map((b) => <li key={b}>{b}</li>)}</ul>
       <h2>{c.tableTitle}</h2>
       <div id="name-table" className="not-prose overflow-x-auto">
         <table className="w-full text-sm border-collapse">
-          <thead><tr className="bg-stone-100"><th className="p-2 text-left">{c.nameH}</th><th className="p-2 text-left">{c.meaningH}</th><th className="p-2 text-left">{c.styleH}</th></tr></thead>
-          <tbody>{c.names.map((n) => <tr key={n.name} className="border-t border-stone-200"><td className="p-2 font-medium">{n.name}</td><td className="p-2 text-xs">{n.meaning}</td><td className="p-2 text-xs text-stone-500">{n.style}</td></tr>)}</tbody>
+          <thead><tr className="bg-chip"><th className="p-2 text-left">{c.nameH}</th><th className="p-2 text-left">{c.meaningH}</th><th className="p-2 text-left">{c.styleH}</th></tr></thead>
+          <tbody>{c.names.map((n) => <tr key={n.name} className="border-t border-chip"><td className="p-2 font-medium">{n.name}</td><td className="p-2 text-xs">{n.meaning}</td><td className="p-2 text-xs t-muted">{n.style}</td></tr>)}</tbody>
         </table>
       </div>
       <h2>{c.categoriesTitle}</h2>
@@ -166,7 +166,7 @@ export default function ChineseNameBoyGuide({ params: { locale } }: Props) {
       <div className="not-prose my-8 text-center">
         <Link href="/naming" className="inline-block px-6 py-3 rounded-xl text-white font-medium" style={{ backgroundColor: "var(--accent)" }}>{c.cta}</Link>
       </div>
-      <hr className="my-6 border-stone-200" /><p className="text-xs text-stone-400">{c.disclaimer}</p>
+      <hr className="my-6 border-chip" /><p className="text-xs t-muted">{c.disclaimer}</p>
     </article>
   );
 }

@@ -238,3 +238,14 @@ select:focus {
 .animate-fadeIn {
   animation: fadeIn 0.4s ease-out;
 }
+
+/* ── 暗色主题语义类（12/26 换肤:统一亮色残留） ── */
+.t-pri { color: var(--text-primary); }
+.t-body { color: var(--text-body); }
+.t-muted { color: var(--text-muted); }
+.t-dim { color: var(--text-dim); }
+.t-gold { color: var(--gold); }
+.t-danger { color: var(--vermilion); }
+.bg-chip { background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.border-chip { border-color: var(--border-medium); }
+.input-dark { background: var(--bg-deep); border: 1px solid var(--border-medium); color: var(--text-primary); }

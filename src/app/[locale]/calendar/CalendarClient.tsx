@@ -81,7 +81,7 @@ export default function CalendarClient({
  function ExampleResult() {
  return (
  <details className="card-classic p-4 sm:p-5 mb-6 cursor-pointer group">
- <summary className="text-sm font-medium text-stone-600 select-none">
+ <summary className="text-sm font-medium t-body select-none">
  {t("example.summary")}
  </summary>
  <div className="mt-4 pt-4 border-t border-stone-100 space-y-4">
@@ -90,25 +90,25 @@ export default function CalendarClient({
  <p className="text-xl font-bold text-accent">2026-06-15</p>
  <span className="bg-green-50 text-green-700 text-xs px-2 py-1 rounded">{t("example.score")}</span>
  </div>
- <p className="text-sm text-stone-500 mb-3">农历五月廿九</p>
+ <p className="text-sm t-muted mb-3">农历五月廿九</p>
  <div className="grid grid-cols-2 gap-2 text-sm">
  <div>
- <p className="text-stone-400 text-xs">{t("example.suitableLabel")}</p>
+ <p className="t-muted text-xs">{t("example.suitableLabel")}</p>
  <p className="text-accent">嫁娶、纳采</p>
- <p className="text-stone-400 text-xs mt-0.5">{t("example.suitableItems")}</p>
+ <p className="t-muted text-xs mt-0.5">{t("example.suitableItems")}</p>
  </div>
  <div>
- <p className="text-stone-400 text-xs">{t("example.unsuitableLabel")}</p>
- <p className="text-stone-600">词讼、安葬</p>
- <p className="text-stone-400 text-xs mt-0.5">{t("example.unsuitableItems")}</p>
+ <p className="t-muted text-xs">{t("example.unsuitableLabel")}</p>
+ <p className="t-body">词讼、安葬</p>
+ <p className="t-muted text-xs mt-0.5">{t("example.unsuitableItems")}</p>
  </div>
  </div>
  <p className="mt-2 text-xs text-accent">
  {t("example.godsLabel")}: 天德、月德
- <span className="text-stone-400 block">{t("example.godsItems")}</span>
+ <span className="t-muted block">{t("example.godsItems")}</span>
  </p>
  </div>
- <p className="text-xs text-stone-400 italic">
+ <p className="text-xs t-muted italic">
  {t("example.footer")}
  </p>
  </div>
@@ -145,7 +145,7 @@ export default function CalendarClient({
  <div className="max-w-lg mx-auto">
  <div className="text-center mb-8">
  <h1 className="text-2xl sm:text-3xl font-bold text-accent">{t("title")}</h1>
- <p className="text-stone-500 mt-2">{t("subtitle")}</p>
+ <p className="t-muted mt-2">{t("subtitle")}</p>
  {!hasFree && (
  <p className="text-xs mt-1 inline-block px-3 py-1 rounded badge-accent">{t("badge")}</p>
  )}
@@ -170,12 +170,12 @@ export default function CalendarClient({
      <p className="text-sm font-semibold" style={{ color: "var(--gold)" }}>
       {preview.totalDays} {t("preview.daysFound")} · {preview.eventType}
      </p>
-     <p className="text-xs text-stone-400">{preview.hint}</p>
+     <p className="text-xs t-muted">{preview.hint}</p>
     </div>
    </div>
    <div className="rounded-lg p-3 mb-3" style={{ backgroundColor: "var(--bg-surface)" }}>
     <div className="flex items-center justify-between mb-2">
-     <p className="text-sm font-medium text-stone-400">{t("preview.bestDate")}</p>
+     <p className="text-sm font-medium t-muted">{t("preview.bestDate")}</p>
      <span className="text-xs px-2 py-0.5 rounded-full font-medium"
       style={{ backgroundColor: "var(--gold-subtle)", color: "var(--gold)" }}>
       {t("preview.score")}: {preview.bestScore}/100
@@ -189,11 +189,11 @@ export default function CalendarClient({
       </span>
      ))}
     </div>
-    <p className="text-xs text-stone-400">{preview.bestJianchu} · {preview.bestConstellation}</p>
+    <p className="text-xs t-muted">{preview.bestJianchu} · {preview.bestConstellation}</p>
    </div>
-   <div className="bg-stone-50 rounded-lg p-3 text-center">
-    <p className="text-sm font-medium text-stone-700">{t("preview.cta")}</p>
-    <p className="text-xs text-stone-400 mt-1">{t("preview.ctaSub")}</p>
+   <div className="bg-chip rounded-lg p-3 text-center">
+    <p className="text-sm font-medium t-body">{t("preview.cta")}</p>
+    <p className="text-xs t-muted mt-1">{t("preview.ctaSub")}</p>
    </div>
   </div>
  )}
@@ -201,35 +201,35 @@ export default function CalendarClient({
  {previewLoading && !preview && (
   <div className="card-classic p-4 mb-6 animate-pulse">
    <div className="h-4 bg-stone-200 rounded w-3/4 mb-3" />
-   <div className="h-2 bg-stone-100 rounded w-full mb-2" />
-   <div className="h-2 bg-stone-100 rounded w-2/3" />
+   <div className="h-2 bg-chip rounded w-full mb-2" />
+   <div className="h-2 bg-chip rounded w-2/3" />
   </div>
  )}
 
  <form onSubmit={handleSubmit} className="space-y-5 card-classic p-4 sm:p-6">
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-1">{t("form.range")}</label>
+ <label className="block text-sm font-medium t-body mb-1">{t("form.range")}</label>
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
- <div><span className="text-xs text-stone-400">{t("form.start")}</span>
+ <div><span className="text-xs t-muted">{t("form.start")}</span>
  <input name="startDate" type="date" required onChange={onFieldChange} defaultValue={initialDate}
  onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.inputRequired"))}
  onInput={(e) => e.currentTarget.setCustomValidity("")}
- className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" /></div>
- <div><span className="text-xs text-stone-400">{t("form.end")}</span>
+ className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" /></div>
+ <div><span className="text-xs t-muted">{t("form.end")}</span>
  <input name="endDate" type="date" onChange={onFieldChange}
  onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.inputRequired"))}
  onInput={(e) => e.currentTarget.setCustomValidity("")}
- className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" /></div>
+ className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" /></div>
  </div>
- <p className="text-xs text-stone-400 mt-1">{t("form.rangeHelper")}</p>
+ <p className="text-xs t-muted mt-1">{t("form.rangeHelper")}</p>
  </div>
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-1">{t("form.eventType")}</label>
+ <label className="block text-sm font-medium t-body mb-1">{t("form.eventType")}</label>
  <select name="eventType" required onChange={onFieldChange}
  defaultValue={initialEvent || (initialDate ? "wedding" : "")}
  onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.selectRequired"))}
  onInput={(e) => e.currentTarget.setCustomValidity("")}
- className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
+ className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
  <option value="">{t("form.eventPlaceholder")}</option>
  <option value="wedding">{t("events.wedding")}</option>
  <option value="engagement">{t("events.engagement")}</option>
@@ -252,7 +252,7 @@ export default function CalendarClient({
  {/* Price picker appears only after the free preview hooks the user */}
  {preview && <AmountPicker value={amount} onChange={setAmount} />}
  {hasFree && (
- <p className="text-xs text-stone-400 text-center">{t("form.previewNote")}</p>
+ <p className="text-xs t-muted text-center">{t("form.previewNote")}</p>
  )}
  <SubmitButton loading={loading} label={t("form.submit")} hasFree={hasFree} onPaidClick={handlePaidClick} amount={amount} />
  </form>

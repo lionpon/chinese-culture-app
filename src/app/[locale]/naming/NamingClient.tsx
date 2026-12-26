@@ -83,7 +83,7 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
   function ExampleResult() {
     return (
       <details className="card-classic p-4 sm:p-5 mb-6 cursor-pointer group">
-        <summary className="text-sm font-medium text-stone-600 select-none">
+        <summary className="text-sm font-medium t-body select-none">
           {t("example.summary")}
         </summary>
         <div className="mt-4 pt-4 border-t space-y-4" style={{ borderColor: "var(--border-subtle)" }}>
@@ -91,21 +91,21 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
             <div className="text-center mb-2">
               <p className="text-3xl font-bold text-accent">林明哲</p>
               <div className="flex items-center justify-center gap-2 mt-1">
-                <p className="text-lg text-stone-500">lín míng zhé</p>
+                <p className="text-lg t-muted">lín míng zhé</p>
                 <SpeakButton text="林明哲" />
               </div>
             </div>
             <div className="space-y-1 text-sm">
-              <p><span className="text-stone-400">{t("example.meaning")}:</span> {t("example.meaningText")}</p>
-              <p><span className="text-stone-400">{t("example.elements")}:</span> {t("example.elementsText")}</p>
-              <p><span className="text-stone-400">{t("example.source")}:</span> 《尚书·尧典》, 《易经·系辞》</p>
+              <p><span className="t-muted">{t("example.meaning")}:</span> {t("example.meaningText")}</p>
+              <p><span className="t-muted">{t("example.elements")}:</span> {t("example.elementsText")}</p>
+              <p><span className="t-muted">{t("example.source")}:</span> 《尚书·尧典》, 《易经·系辞》</p>
             </div>
           </div>
-          <div className="bg-stone-50 rounded-lg p-3 text-xs text-stone-500">
+          <div className="bg-chip rounded-lg p-3 text-xs t-muted">
             <p className="font-medium mb-1">{t("example.baziTitle")}</p>
             <p>{t("example.baziText")}</p>
           </div>
-          <p className="text-xs text-stone-400 italic">
+          <p className="text-xs t-muted italic">
             {t("example.footer")}
           </p>
         </div>
@@ -206,8 +206,8 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
     <div className="max-w-lg mx-auto">
       <div className="text-center mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-accent">{t("title")}</h1>
-        <p className="text-stone-500 mt-2">{t("subtitle")}</p>
-        <p className="text-xs text-stone-400 mt-1 flex items-center justify-center gap-1">
+        <p className="t-muted mt-2">{t("subtitle")}</p>
+        <p className="text-xs t-muted mt-1 flex items-center justify-center gap-1">
           ⚡ 30s · {hasFree ? "1 free reading" : ""}
         </p>
         {!hasFree && (
@@ -233,18 +233,18 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
             <div>
               <p className="text-sm font-semibold text-accent">
                 {t("preview.dayMaster")}: <span className="text-base">{preview.dayMaster.heavenlyStem}</span>
-                <span className="text-stone-500"> ({preview.dayMaster.wuxing}{preview.dayMaster.element})</span>
+                <span className="t-muted"> ({preview.dayMaster.wuxing}{preview.dayMaster.element})</span>
               </p>
-              <p className="text-xs text-stone-400">{preview.analysis}</p>
+              <p className="text-xs t-muted">{preview.analysis}</p>
             </div>
           </div>
 
           {/* Five Elements Balance Bars */}
           <div className="space-y-1.5 mb-3">
-            <p className="text-xs font-medium text-stone-500">{t("preview.elementsTitle")}</p>
+            <p className="text-xs font-medium t-muted">{t("preview.elementsTitle")}</p>
             {preview.elements.map((el) => (
               <div key={el.element} className="flex items-center gap-2">
-                <span className="text-xs w-12 text-stone-500">{el.elementEn} {el.element}</span>
+                <span className="text-xs w-12 t-muted">{el.elementEn} {el.element}</span>
                 <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ backgroundColor: "var(--bg-surface)" }}>
                   <div
                     className="h-full rounded-full transition-all duration-700"
@@ -254,14 +254,14 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
                     }}
                   />
                 </div>
-                <span className="text-xs w-4 text-stone-400">{el.count}</span>
+                <span className="text-xs w-4 t-muted">{el.count}</span>
               </div>
             ))}
           </div>
 
           {/* Lucky Elements */}
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="text-xs text-stone-500">{t("preview.favorable")}:</span>
+            <span className="text-xs t-muted">{t("preview.favorable")}:</span>
             {preview.favorable.map((el) => (
               <span
                 key={el.element}
@@ -285,9 +285,9 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
           )}
 
           {/* Teaser CTA */}
-          <div className="bg-stone-50 rounded-lg p-3 text-center">
-            <p className="text-sm font-medium text-stone-700">{t("preview.teaser")}</p>
-            <p className="text-xs text-stone-400 mt-1">{t("preview.teaserSub")}</p>
+          <div className="bg-chip rounded-lg p-3 text-center">
+            <p className="text-sm font-medium t-body">{t("preview.teaser")}</p>
+            <p className="text-xs t-muted mt-1">{t("preview.teaserSub")}</p>
           </div>
         </div>
       )}
@@ -296,7 +296,7 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
       {previewLimit && (
         <div className="card-classic p-4 sm:p-5 mb-6 animate-fadeIn" style={{ borderColor: "var(--gold)", backgroundColor: "rgba(201, 169, 110, 0.06)" }}>
           <p className="text-sm font-semibold text-accent text-center">🔒 {t("preview.limitTitle")}</p>
-          <p className="text-xs text-stone-500 text-center mt-1.5">{t("preview.limitText")}</p>
+          <p className="text-xs t-muted text-center mt-1.5">{t("preview.limitText")}</p>
         </div>
       )}
 
@@ -306,7 +306,7 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
           <div className="h-4 bg-stone-200 rounded w-3/4 mb-3" />
           <div className="space-y-2">
             {[1, 2, 3, 4, 5].map(i => (
-              <div key={i} className="h-2 bg-stone-100 rounded w-full" />
+              <div key={i} className="h-2 bg-chip rounded w-full" />
             ))}
           </div>
         </div>
@@ -316,7 +316,7 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
         {/* Mode toggle — only for ja/ko users who may already have a Chinese name */}
         {isJaKo && (
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-2">{t("form.modeLabel")}</label>
+            <label className="block text-sm font-medium t-body mb-2">{t("form.modeLabel")}</label>
             <div className="flex gap-2">
               <button
                 type="button"
@@ -324,7 +324,7 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
                 className={`flex-1 py-2 px-3 rounded-lg text-sm border transition-colors ${
                   mode === "create"
                     ? "bg-accent text-white border-accent"
-                    : "bg-white text-stone-600 border-stone-300 hover:border-stone-400"
+                    : "bg-white t-body border-chip hover:border-stone-400"
                 }`}
               >
                 {t("form.modeCreate")}
@@ -335,7 +335,7 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
                 className={`flex-1 py-2 px-3 rounded-lg text-sm border transition-colors ${
                   mode === "analyze"
                     ? "bg-accent text-white border-accent"
-                    : "bg-white text-stone-600 border-stone-300 hover:border-stone-400"
+                    : "bg-white t-body border-chip hover:border-stone-400"
                 }`}
               >
                 {t("form.modeAnalyze")}
@@ -346,64 +346,64 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1">
+            <label className="block text-sm font-medium t-body mb-1">
               {mode === "analyze" ? t("form.firstNameAnalyze") : t("form.firstName")}
             </label>
             <input name="firstName" required
               placeholder={mode === "analyze" ? t("form.firstNameAnalyzePlaceholder") : t("form.firstNamePlaceholder")}
               onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.inputRequired"))}
               onInput={(e) => e.currentTarget.setCustomValidity("")}
-              className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
+              className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1">
+            <label className="block text-sm font-medium t-body mb-1">
               {mode === "analyze" ? t("form.lastNameAnalyze") : t("form.lastName")}
             </label>
             <input name="lastName" required
               placeholder={mode === "analyze" ? t("form.lastNameAnalyzePlaceholder") : t("form.lastNamePlaceholder")}
               onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.inputRequired"))}
               onInput={(e) => e.currentTarget.setCustomValidity("")}
-              className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
+              className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1">{t("form.gender")}</label>
+          <label className="block text-sm font-medium t-body mb-1">{t("form.gender")}</label>
           <select name="gender" required defaultValue={initialGender || ""}
             onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.selectRequired"))}
             onInput={(e) => e.currentTarget.setCustomValidity("")}
-            className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
+            className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
             <option value="">{t("form.genderPlaceholder")}</option>
             <option value="male">{t("form.male")}</option>
             <option value="female">{t("form.female")}</option>
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1">
+          <label className="block text-sm font-medium t-body mb-1">
             {t("form.dob")}
-            <span className="text-stone-400 font-normal text-xs ml-1">({t("form.optional")})</span>
+            <span className="t-muted font-normal text-xs ml-1">({t("form.optional")})</span>
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input name="birthYear" type="number" defaultValue={initialBirthYear || undefined} placeholder={t("form.year")} min={1900} max={2100} onChange={onBirthInput} className="border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
-            <input name="birthMonth" type="number" placeholder={t("form.month")} min={1} max={12} onChange={onBirthInput} className="border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
-            <input name="birthDay" type="number" placeholder={t("form.day")} min={1} max={31} onChange={onBirthInput} className="border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
+            <input name="birthYear" type="number" defaultValue={initialBirthYear || undefined} placeholder={t("form.year")} min={1900} max={2100} onChange={onBirthInput} className="border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
+            <input name="birthMonth" type="number" placeholder={t("form.month")} min={1} max={12} onChange={onBirthInput} className="border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
+            <input name="birthDay" type="number" placeholder={t("form.day")} min={1} max={31} onChange={onBirthInput} className="border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1">
+          <label className="block text-sm font-medium t-body mb-1">
             {t("form.hour")}
-            <span className="text-stone-400 font-normal text-xs ml-1">({t("form.optional")})</span>
+            <span className="t-muted font-normal text-xs ml-1">({t("form.optional")})</span>
           </label>
-          <input name="birthHour" type="number" placeholder={t("form.hourPlaceholder")} min={0} max={23} onChange={onBirthInput} className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
-          <p className="text-xs text-stone-400 mt-1">{t("form.hourHelper")}</p>
+          <input name="birthHour" type="number" placeholder={t("form.hourPlaceholder")} min={0} max={23} onChange={onBirthInput} className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
+          <p className="text-xs t-muted mt-1">{t("form.hourHelper")}</p>
         </div>
 
         {mode !== "analyze" && (
           <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1">{t("form.style")}</label>
+            <label className="block text-sm font-medium t-body mb-1">{t("form.style")}</label>
             <select name="style" required
               onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.selectRequired"))}
               onInput={(e) => e.currentTarget.setCustomValidity("")}
-              className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
+              className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
               <option value="">{t("form.stylePlaceholder")}</option>
               <option value="elegant">{t("form.styleElegant")}</option>
               <option value="grand">{t("form.styleGrand")}</option>
@@ -416,7 +416,7 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
 
         <AmountPicker value={amount} onChange={setAmount} />
         {hasFree && (
-          <p className="text-xs text-stone-400 text-center">{t("form.previewNote")}</p>
+          <p className="text-xs t-muted text-center">{t("form.previewNote")}</p>
         )}
         <SubmitButton loading={loading} label={mode === "analyze" ? t("form.submitAnalyze") : t("form.submit")} hasFree={hasFree} onPaidClick={handlePaidClick} amount={amount} />
       </form>

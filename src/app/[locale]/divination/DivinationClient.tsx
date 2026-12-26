@@ -40,29 +40,29 @@ export default function DivinationClient({ initialHasFree }: { initialHasFree: b
  function ExampleResult() {
  return (
  <details className="card-classic p-4 sm:p-5 mb-6 cursor-pointer group">
- <summary className="text-sm font-medium text-stone-600 select-none">
+ <summary className="text-sm font-medium t-body select-none">
  {t("example.summary")}
  </summary>
  <div className="mt-4 pt-4 border-t border-stone-100 space-y-4">
  <div className="rounded-xl p-4 advice-card">
  <p className="text-xs font-medium mb-1 uppercase tracking-wide text-accent">{t("example.guidance")}</p>
- <p className="text-sm text-stone-800 leading-relaxed">
+ <p className="text-sm t-pri leading-relaxed">
  {t("example.guidanceText")}
  </p>
  </div>
  <div className="text-center">
  <p className="text-2xl font-bold text-accent">乾</p>
  <div className="flex items-center justify-center gap-2">
- <p className="text-base text-stone-500">qián</p>
+ <p className="text-base t-muted">qián</p>
  <SpeakButton text="乾" />
  </div>
- <p className="text-sm text-stone-400">The Creative (Heaven)</p>
+ <p className="text-sm t-muted">The Creative (Heaven)</p>
  </div>
- <div className="bg-stone-50 rounded-lg p-3 text-xs text-stone-500">
+ <div className="bg-chip rounded-lg p-3 text-xs t-muted">
  <p className="font-medium mb-1">{t("example.judgmentTitle")}</p>
  <p>{t("example.judgmentText")}</p>
  </div>
- <p className="text-xs text-stone-400 italic">
+ <p className="text-xs t-muted italic">
  {t("example.footer")}
  </p>
  </div>
@@ -112,7 +112,7 @@ export default function DivinationClient({ initialHasFree }: { initialHasFree: b
  <div className="max-w-lg mx-auto">
  <div className="text-center mb-8">
  <h1 className="text-2xl sm:text-3xl font-bold text-accent">{t("title")}</h1>
- <p className="text-stone-500 mt-2">{t("subtitle")}</p>
+ <p className="t-muted mt-2">{t("subtitle")}</p>
  {!hasFree && (
  <p className="text-xs mt-1 inline-block px-3 py-1 rounded badge-accent">{t("badge")}</p>
  )}
@@ -136,37 +136,37 @@ export default function DivinationClient({ initialHasFree }: { initialHasFree: b
     style={{ backgroundColor: "var(--gold)", color: "var(--bg-deep)" }}>
     {previewLoading ? "⏳ ..." : "🔮 " + t("preview.button")}
    </button>
-   <p className="text-xs text-stone-400 mt-2">{t("preview.hint")}</p>
+   <p className="text-xs t-muted mt-2">{t("preview.hint")}</p>
   </div>
  )}
 
  {preview && (
   <div className="card-classic p-4 sm:p-5 mb-6 animate-fadeIn text-center" style={{ borderColor: "var(--border-strong)" }}>
    <p className="text-3xl font-bold mb-2" style={{ color: "var(--gold)" }}>{preview.nameZh}</p>
-   <p className="text-sm text-stone-400 mb-3">{preview.pinyin} — {preview.nameEn}</p>
+   <p className="text-sm t-muted mb-3">{preview.pinyin} — {preview.nameEn}</p>
    <div className="rounded-lg p-3 mb-4" style={{ backgroundColor: "var(--bg-surface)" }}>
-    <p className="text-xs font-medium text-stone-400 mb-1">{t("preview.judgmentLabel")}</p>
+    <p className="text-xs font-medium t-muted mb-1">{t("preview.judgmentLabel")}</p>
     <p className="text-sm leading-relaxed" style={{ color: "var(--text-body)" }}>{preview.judgmentEn}</p>
    </div>
-   <p className="text-xs italic text-stone-400 mb-4">{preview.advice}</p>
-   <div className="bg-stone-50 rounded-lg p-3">
-    <p className="text-sm font-medium text-stone-700">{t("preview.cta")}</p>
-    <p className="text-xs text-stone-400 mt-1">{t("preview.ctaSub")}</p>
+   <p className="text-xs italic t-muted mb-4">{preview.advice}</p>
+   <div className="bg-chip rounded-lg p-3">
+    <p className="text-sm font-medium t-body">{t("preview.cta")}</p>
+    <p className="text-xs t-muted mt-1">{t("preview.ctaSub")}</p>
    </div>
   </div>
  )}
 
  <form onSubmit={handleSubmit} className="space-y-5 card-classic p-4 sm:p-6">
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-1">{t("form.question")}</label>
- <input name="question" placeholder={t("form.questionPlaceholder")} className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
+ <label className="block text-sm font-medium t-body mb-1">{t("form.question")}</label>
+ <input name="question" placeholder={t("form.questionPlaceholder")} className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
  </div>
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-2">{t("form.method")}</label>
+ <label className="block text-sm font-medium t-body mb-2">{t("form.method")}</label>
  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
  {(["time", "random", "manual"] as const).map(m => (
  <button key={m} type="button" onClick={() => setMethod(m)}
- className="py-2 px-3 rounded-lg text-sm border transition-colors border-stone-200 text-stone-500 hover:border-stone-300"
+ className="py-2 px-3 rounded-lg text-sm border transition-colors border-chip t-muted hover:border-chip"
  style={method === m ? { borderColor: "var(--accent)", backgroundColor: "var(--accent-muted)", color: "var(--accent)" } : {}}>
  {methodLabels[m]}
  </button>
@@ -178,20 +178,20 @@ export default function DivinationClient({ initialHasFree }: { initialHasFree: b
  </div>
  {method === "manual" && (
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-1">{t("form.numbers")}</label>
+ <label className="block text-sm font-medium t-body mb-1">{t("form.numbers")}</label>
  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
  <input name="num1" type="number" placeholder={t("form.firstNum")} required min={1} max={999}
  onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.inputRequired"))}
  onInput={(e) => e.currentTarget.setCustomValidity("")}
- className="border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
+ className="border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
  <input name="num2" type="number" placeholder={t("form.secondNum")} required min={1} max={999}
  onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.inputRequired"))}
  onInput={(e) => e.currentTarget.setCustomValidity("")}
- className="border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
+ className="border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
  <input name="num3" type="number" placeholder={t("form.thirdNum")} required min={1} max={999}
  onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.inputRequired"))}
  onInput={(e) => e.currentTarget.setCustomValidity("")}
- className="border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
+ className="border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300" />
  </div>
  </div>
  )}
@@ -200,7 +200,7 @@ export default function DivinationClient({ initialHasFree }: { initialHasFree: b
 
  <AmountPicker value={amount} onChange={setAmount} />
  {hasFree && (
- <p className="text-xs text-stone-400 text-center">{t("form.previewNote")}</p>
+ <p className="text-xs t-muted text-center">{t("form.previewNote")}</p>
  )}
  <SubmitButton loading={loading} label={t("form.submit")} hasFree={hasFree} onPaidClick={handlePaidClick} amount={amount} />
  </form>

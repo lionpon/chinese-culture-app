@@ -96,22 +96,22 @@ export default function DreamAiPage() {
     <div className="max-w-lg mx-auto">
       <div className="text-center mb-8">
         <h1 className="text-2xl sm:text-3xl font-bold text-accent">{t("title")}</h1>
-        <p className="text-stone-500 mt-2 text-sm">{t("subtitle")}</p>
+        <p className="t-muted mt-2 text-sm">{t("subtitle")}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="card-classic p-4 sm:p-6 space-y-4 mb-8">
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-2">{t("label")}</label>
+          <label className="block text-sm font-medium t-body mb-2">{t("label")}</label>
           <textarea
             value={dreamText}
             onChange={(e) => setDreamText(e.target.value)}
             rows={4}
             maxLength={500}
             placeholder={t("placeholder")}
-            className="w-full border border-stone-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300 resize-y"
+            className="w-full border border-chip rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300 resize-y"
             disabled={loading}
           />
-          <p className="text-xs text-stone-400 mt-1 text-right">{dreamText.length}/500</p>
+          <p className="text-xs t-muted mt-1 text-right">{dreamText.length}/500</p>
         </div>
         <button
           type="submit"
@@ -125,15 +125,15 @@ export default function DreamAiPage() {
             </span>
           ) : (t("submit"))}
         </button>
-        {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+        {error && <p className="t-danger text-sm text-center">{error}</p>}
       </form>
 
       {result && (
         <div ref={resultRef} className="space-y-6">
-          <div className="relative overflow-hidden rounded-2xl border border-stone-200 bg-gradient-to-br from-amber-50 via-white to-red-50 p-6 shadow-lg">
+          <div className="relative overflow-hidden rounded-2xl border border-chip bg-gradient-to-br from-amber-50 via-white to-red-50 p-6 shadow-lg">
             <div className="text-center mb-4"><span className="text-5xl">{result.emoji}</span></div>
-            <h2 className="text-xl font-bold text-stone-800 text-center mb-4 leading-snug">{result.title}</h2>
-            <div className="text-sm text-stone-700 mb-4 space-y-2">
+            <h2 className="text-xl font-bold t-pri text-center mb-4 leading-snug">{result.title}</h2>
+            <div className="text-sm t-body mb-4 space-y-2">
               {result.interpretation.split("\n").map((p, i) => p.trim() ? <p key={i} className="leading-relaxed">{p}</p> : null)}
             </div>
             {result.symbol && (
@@ -142,22 +142,22 @@ export default function DreamAiPage() {
               </div>
             )}
             <div className="border-t border-amber-200 pt-4 mt-4 text-center">
-              <p className="text-sm italic text-stone-600">.. {result.fortune}</p>
+              <p className="text-sm italic t-body">.. {result.fortune}</p>
             </div>
           </div>
 
           <div className="card-classic p-4">
-            <p className="text-xs text-stone-500 text-center mb-3 font-medium uppercase tracking-wide">{t("sharePrompt")}</p>
+            <p className="text-xs t-muted text-center mb-3 font-medium uppercase tracking-wide">{t("sharePrompt")}</p>
             <div className="flex items-center justify-center gap-3 flex-wrap">
               {SHARE_PLATFORMS.map((platform) => (
                 <button key={platform.name} onClick={() => shareTo(platform)}
-                  className={"inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-stone-300 text-stone-600 transition-all " + platform.color}>
+                  className={"inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-chip t-body transition-all " + platform.color}>
                   <span className="font-bold">{platform.icon}</span>
                   <span className="hidden sm:inline">{platform.name}</span>
                 </button>
               ))}
               <button onClick={copyToClipboard}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-stone-300 text-stone-600 hover:bg-stone-100 transition-all">
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-chip t-body hover:bg-chip transition-all">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
@@ -169,8 +169,8 @@ export default function DreamAiPage() {
 
           <div className="text-center pb-8">
             <div className="card-classic p-5 border-2 border-amber-300 bg-amber-50/50">
-              <p className="text-sm font-semibold text-stone-800 mb-2">{t("upsellTitle")}</p>
-              <p className="text-xs text-stone-500 mb-4">{t("upsellDesc")}</p>
+              <p className="text-sm font-semibold t-pri mb-2">{t("upsellTitle")}</p>
+              <p className="text-xs t-muted mb-4">{t("upsellDesc")}</p>
               <Link href="/dream-interpretation" onClick={() => trackClick("dream_ai_upsell_click")}
                 className="inline-block px-6 py-2.5 rounded-xl text-sm font-medium btn-primary">
                 {t("upsellCta")}
@@ -180,7 +180,7 @@ export default function DreamAiPage() {
 
           <div className="text-center pb-4">
             <button onClick={() => { setResult(null); setDreamText(""); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-              className="text-xs text-stone-400 hover:text-stone-600 underline">
+              className="text-xs t-muted hover:t-body underline">
               {t("tryAnother")}
             </button>
           </div>

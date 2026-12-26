@@ -45,34 +45,34 @@ export default function AboutPage({ params }: Props) {
       </h1>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-800 mb-3">{t("whoWeAre.heading")}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed">{t("whoWeAre.body")}</p>
+        <h2 className="text-lg font-semibold t-pri mb-3">{t("whoWeAre.heading")}</h2>
+        <p className="text-sm t-body leading-relaxed">{t("whoWeAre.body")}</p>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-800 mb-3">{t("sources.heading")}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed mb-3">{t("sources.body1")}</p>
-        <p className="text-sm text-stone-600 leading-relaxed">{t("sources.body2")}</p>
+        <h2 className="text-lg font-semibold t-pri mb-3">{t("sources.heading")}</h2>
+        <p className="text-sm t-body leading-relaxed mb-3">{t("sources.body1")}</p>
+        <p className="text-sm t-body leading-relaxed">{t("sources.body2")}</p>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-800 mb-3">{t("expertise.heading")}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed">{t("expertise.body")}</p>
+        <h2 className="text-lg font-semibold t-pri mb-3">{t("expertise.heading")}</h2>
+        <p className="text-sm t-body leading-relaxed">{t("expertise.body")}</p>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-800 mb-3">{t("languages.heading")}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed">{t("languages.body")}</p>
+        <h2 className="text-lg font-semibold t-pri mb-3">{t("languages.heading")}</h2>
+        <p className="text-sm t-body leading-relaxed">{t("languages.body")}</p>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-800 mb-3">{t("technology.heading")}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed">{t("technology.body")}</p>
+        <h2 className="text-lg font-semibold t-pri mb-3">{t("technology.heading")}</h2>
+        <p className="text-sm t-body leading-relaxed">{t("technology.body")}</p>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-800 mb-3">{t("contact.heading")}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed">{t("contact.body")}</p>
+        <h2 className="text-lg font-semibold t-pri mb-3">{t("contact.heading")}</h2>
+        <p className="text-sm t-body leading-relaxed">{t("contact.body")}</p>
       </section>
     </div>
   );

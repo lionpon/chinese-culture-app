@@ -173,14 +173,14 @@ function SuccessContent() {
   };
 
   if (!purchaseId) {
-    return <div className="text-center py-16 text-red-600">{t("missingId")}</div>;
+    return <div className="text-center py-16 t-danger">{t("missingId")}</div>;
   }
 
   if (state === "loading") {
     return (
       <div>
         <LoadingSpinner text={isFree ? t("preparing") : t("paidPreparing")} />
-        <p className="text-center text-xs text-stone-400 -mt-12">
+        <p className="text-center text-xs t-muted -mt-12">
           {isFree ? t("freeReady") : t("waitSubtitle")}
         </p>
       </div>
@@ -191,20 +191,20 @@ function SuccessContent() {
     return (
       <div className="text-center py-16 max-w-md mx-auto">
         <p className="text-amber-600 font-medium text-lg mb-2">{t("timeoutTitle")}</p>
-        <p className="text-stone-500 text-sm mb-2">{t("timeoutBody")}</p>
-        <p className="text-stone-400 text-xs mb-6">{t("timeoutDetail")}</p>
-        <div className="bg-stone-50 rounded-lg p-4 mb-6 text-left text-xs text-stone-500 font-mono break-all">
+        <p className="t-muted text-sm mb-2">{t("timeoutBody")}</p>
+        <p className="t-muted text-xs mb-6">{t("timeoutDetail")}</p>
+        <div className="bg-chip rounded-lg p-4 mb-6 text-left text-xs t-muted font-mono break-all">
           {t("reference", { id: purchaseId })}
         </div>
         <div className="flex gap-3 justify-center">
           <button onClick={retry} className="px-5 py-2.5 rounded-xl text-sm font-medium btn-primary">
             {t("checkAgain")}
           </button>
-          <Link href="/" className="px-5 py-2.5 rounded-xl text-sm border border-stone-300 text-stone-500 hover:bg-stone-50 transition-colors">
+          <Link href="/" className="px-5 py-2.5 rounded-xl text-sm border border-chip t-muted hover:bg-chip transition-colors">
             {t("backHome")}
           </Link>
         </div>
-        <p className="text-xs text-stone-400 mt-6">{t("timeoutFooter")}</p>
+        <p className="text-xs t-muted mt-6">{t("timeoutFooter")}</p>
       </div>
     );
   }
@@ -213,7 +213,7 @@ function SuccessContent() {
     return (
       <div className="text-center py-16 max-w-md mx-auto">
         <p className="text-amber-600 font-medium text-lg mb-2">{t("abandonedTitle")}</p>
-        <p className="text-stone-500 text-sm mb-6">{t("abandonedBody")}</p>
+        <p className="t-muted text-sm mb-6">{t("abandonedBody")}</p>
         <div className="flex gap-3 justify-center">
           {unlockFrom && (
             <Link
@@ -223,7 +223,7 @@ function SuccessContent() {
               {t("backToFreeResult")}
             </Link>
           )}
-          <Link href="/" className="px-5 py-2.5 rounded-xl text-sm border border-stone-300 text-stone-500 hover:bg-stone-50 transition-colors">
+          <Link href="/" className="px-5 py-2.5 rounded-xl text-sm border border-chip t-muted hover:bg-chip transition-colors">
             {t("backHome")}
           </Link>
         </div>
@@ -234,9 +234,9 @@ function SuccessContent() {
   if (state === "failed") {
     return (
       <div className="text-center py-16">
-        <p className="text-red-600 font-medium">{t("failedTitle")}</p>
-        <p className="text-stone-500 text-sm mt-2">{error || t("failedBody")}</p>
-        <Link href="/" className="inline-block mt-4 text-stone-600 underline text-sm hover:text-stone-800">{t("returnHome")}</Link>
+        <p className="t-danger font-medium">{t("failedTitle")}</p>
+        <p className="t-muted text-sm mt-2">{error || t("failedBody")}</p>
+        <Link href="/" className="inline-block mt-4 t-body underline text-sm hover:t-pri">{t("returnHome")}</Link>
       </div>
     );
   }
@@ -254,7 +254,7 @@ function SuccessContent() {
       {isFree && (
         <div className="mt-8 text-center">
           {serviceLink && (
-            <Link href={serviceLink.href} className="inline-block px-5 py-2.5 rounded-xl text-sm border border-stone-300 text-stone-500 hover:bg-stone-50 transition-colors">
+            <Link href={serviceLink.href} className="inline-block px-5 py-2.5 rounded-xl text-sm border border-chip t-muted hover:bg-chip transition-colors">
               {serviceLink.label}
             </Link>
           )}

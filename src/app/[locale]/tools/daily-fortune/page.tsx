@@ -73,14 +73,14 @@ export default function DailyFortunePage() {
     <div className="max-w-lg mx-auto">
       <div className="text-center mb-8">
         <h1 className="text-2xl sm:text-3xl font-bold text-accent">{t("title")}</h1>
-        <p className="text-stone-500 mt-2 text-sm">{t("subtitle")}</p>
+        <p className="t-muted mt-2 text-sm">{t("subtitle")}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="card-classic p-4 sm:p-6 space-y-4 mb-8">
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-2">{t("label")}</label>
+          <label className="block text-sm font-medium t-body mb-2">{t("label")}</label>
           <select value={sign} onChange={e => setSign(e.target.value)}
-            className="w-full border border-stone-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300" disabled={loading}>
+            className="w-full border border-chip rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300" disabled={loading}>
             <option value="">{t("selectSign")}</option>
             {ZODIAC.map(z => <option key={z.key} value={z.key}>{z.emoji} {z.key}</option>)}
           </select>
@@ -89,63 +89,63 @@ export default function DailyFortunePage() {
           className="w-full py-3 rounded-xl text-sm font-medium btn-primary disabled:opacity-50 disabled:cursor-not-allowed">
           {loading ? <span className="inline-flex items-center gap-2"><span className="animate-spin">🔮</span>{t("generating")}</span> : t("submit")}
         </button>
-        {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+        {error && <p className="t-danger text-sm text-center">{error}</p>}
       </form>
 
       {result && (
         <div className="space-y-6">
           <div className="relative overflow-hidden rounded-2xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 via-indigo-50 to-blue-50 p-6 shadow-lg text-center">
             <div className="text-5xl mb-3">{result.emoji}</div>
-            <div className="inline-flex items-center gap-2 bg-purple-100 rounded-full px-3 py-1 mb-3">
-              <span className="text-xs text-purple-700 font-medium">{ZODIAC.find(z=>z.key===result.sign)?.emoji} {result.sign} · {result.date}</span>
+            <div className="inline-flex items-center gap-2 bg-chip rounded-full px-3 py-1 mb-3">
+              <span className="text-xs t-gold font-medium">{ZODIAC.find(z=>z.key===result.sign)?.emoji} {result.sign} · {result.date}</span>
             </div>
-            <h2 className="text-xl font-bold text-stone-800 mb-4">{result.title}</h2>
-            <p className="text-sm text-stone-700 mb-4 leading-relaxed">{result.fortune}</p>
+            <h2 className="text-xl font-bold t-pri mb-4">{result.title}</h2>
+            <p className="text-sm t-body mb-4 leading-relaxed">{result.fortune}</p>
             <p className="text-sm mb-2"><Link href={"/goat-2027/" + result.sign} className="underline" style={{ color: "var(--gold)" }}>{t("goatLink")}</Link></p>
             <div className="inline-flex items-center gap-2 bg-white/80 rounded-full px-4 py-1.5 mb-4">
-              <span className="text-xs text-stone-500">📖 I Ching:</span>
-              <span className="text-xs font-semibold text-purple-700">{result.hexagram} (#{result.hexagramNum})</span>
+              <span className="text-xs t-muted">📖 I Ching:</span>
+              <span className="text-xs font-semibold t-gold">{result.hexagram} (#{result.hexagramNum})</span>
             </div>
             <div className="grid grid-cols-3 gap-2 mb-4">
               <div className="bg-white/70 rounded-xl p-3">
-                <p className="text-xs text-stone-400 mb-1">{t("luckyColor")}</p>
+                <p className="text-xs t-muted mb-1">{t("luckyColor")}</p>
                 <div className="flex items-center justify-center gap-2">
-                  <span className="w-4 h-4 rounded-full border border-stone-300" style={{ backgroundColor: COLOR_MAP[result.luckyColor] || result.luckyColor }} />
-                  <span className="text-sm font-semibold text-stone-700">{result.luckyColor}</span>
+                  <span className="w-4 h-4 rounded-full border border-chip" style={{ backgroundColor: COLOR_MAP[result.luckyColor] || result.luckyColor }} />
+                  <span className="text-sm font-semibold t-body">{result.luckyColor}</span>
                 </div>
               </div>
               <div className="bg-white/70 rounded-xl p-3">
-                <p className="text-xs text-stone-400 mb-1">{t("luckyNumber")}</p>
-                <span className="text-2xl font-black text-purple-600">{result.luckyNumber}</span>
+                <p className="text-xs t-muted mb-1">{t("luckyNumber")}</p>
+                <span className="text-2xl font-black t-gold">{result.luckyNumber}</span>
               </div>
               <div className="bg-white/70 rounded-xl p-3">
-                <p className="text-xs text-stone-400 mb-1">{t("mood")}</p>
-                <span className="text-sm font-semibold text-stone-700">{result.mood}</span>
+                <p className="text-xs t-muted mb-1">{t("mood")}</p>
+                <span className="text-sm font-semibold t-body">{result.mood}</span>
               </div>
             </div>
             <div className="bg-white/80 rounded-xl p-4">
-              <p className="text-xs text-stone-500 mb-1">{t("advice")}</p>
-              <p className="text-sm text-stone-700 italic">{result.advice}</p>
+              <p className="text-xs t-muted mb-1">{t("advice")}</p>
+              <p className="text-sm t-body italic">{result.advice}</p>
             </div>
           </div>
 
           <div className="card-classic p-4">
-            <p className="text-xs text-stone-500 text-center mb-3 font-medium uppercase tracking-wide">{t("sharePrompt")}</p>
+            <p className="text-xs t-muted text-center mb-3 font-medium uppercase tracking-wide">{t("sharePrompt")}</p>
             <div className="flex items-center justify-center gap-3 flex-wrap">
               <button onClick={() => {
                 trackClick("daily_fortune_share_twitter");
                 window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`, "_blank");
-              }} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-stone-300 text-stone-600 hover:bg-black hover:text-white transition-all">
+              }} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-chip t-body hover:bg-black hover:text-white transition-all">
                 <span className="font-bold">X</span><span className="hidden sm:inline">Twitter</span>
               </button>
               <button onClick={() => {
                 trackClick("daily_fortune_share_wa");
                 window.open(`https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`, "_blank");
-              }} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-stone-300 text-stone-600 hover:bg-[#25D366] hover:text-white transition-all">
+              }} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-chip t-body hover:bg-[#25D366] hover:text-white transition-all">
                 <span className="font-bold">WA</span><span className="hidden sm:inline">WhatsApp</span>
               </button>
               <button onClick={copyToClipboard}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-stone-300 text-stone-600 hover:bg-stone-100 transition-all">
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-chip t-body hover:bg-chip transition-all">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
@@ -156,8 +156,8 @@ export default function DailyFortunePage() {
 
           <div className="text-center pb-8">
             <div className="card-classic p-5 border-2 border-amber-300 bg-amber-50/50">
-              <p className="text-sm font-semibold text-stone-800 mb-2">{t("upsellTitle")}</p>
-              <p className="text-xs text-stone-500 mb-4">{t("upsellDesc")}</p>
+              <p className="text-sm font-semibold t-pri mb-2">{t("upsellTitle")}</p>
+              <p className="text-xs t-muted mb-4">{t("upsellDesc")}</p>
               <Link href="/divination" onClick={() => trackClick("daily_fortune_upsell")}
                 className="inline-block px-6 py-2.5 rounded-xl text-sm font-medium btn-primary">
                 {t("upsellCta")}
@@ -167,7 +167,7 @@ export default function DailyFortunePage() {
 
           <div className="text-center pb-4">
             <button onClick={() => { setResult(null); setSign(""); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-              className="text-xs text-stone-400 hover:text-stone-600 underline">{t("tryAnother")}</button>
+              className="text-xs t-muted hover:t-body underline">{t("tryAnother")}</button>
           </div>
         </div>
       )}

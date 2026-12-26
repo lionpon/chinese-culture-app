@@ -169,8 +169,8 @@ export default function FiveElementsGuide({ params: { locale } }: Props) {
   return (
     <article className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-10 prose prose-stone">
       <h1 className="text-2xl sm:text-3xl font-bold">{c.heading}</h1>
-      <p className="text-stone-500 text-sm">{c.subtitle}</p>
-      <hr className="my-6 border-stone-200" />
+      <p className="t-muted text-sm">{c.subtitle}</p>
+      <hr className="my-6 border-chip" />
 
       <h2>{c.whatTitle}</h2>
       <p dangerouslySetInnerHTML={{ __html: c.whatBody }} />
@@ -185,7 +185,7 @@ export default function FiveElementsGuide({ params: { locale } }: Props) {
       <div className="not-prose overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="bg-stone-100">
+            <tr className="bg-chip">
               <th className="p-2 text-left">{c.elH}</th>
               <th className="p-2 text-left">{c.zhH}</th>
               <th className="p-2 text-left">{c.dirH}</th>
@@ -197,7 +197,7 @@ export default function FiveElementsGuide({ params: { locale } }: Props) {
           </thead>
           <tbody>
             {elements.map((el) => (
-              <tr key={el.name} className="border-t border-stone-200">
+              <tr key={el.name} className="border-t border-chip">
                 <td className="p-2 font-medium">{el.name}</td>
                 <td className="p-2">{el.zh}</td>
                 <td className="p-2">{el.direction}</td>
@@ -229,8 +229,8 @@ export default function FiveElementsGuide({ params: { locale } }: Props) {
         <Link href="/naming" className="inline-block px-6 py-3 rounded-xl text-white font-medium" style={{ backgroundColor: "var(--accent)" }}>{c.cta}</Link>
       </div>
 
-      <hr className="my-6 border-stone-200" />
-      <p className="text-xs text-stone-400">{c.disclaimer}</p>
+      <hr className="my-6 border-chip" />
+      <p className="text-xs t-muted">{c.disclaimer}</p>
     </article>
   );
 }
