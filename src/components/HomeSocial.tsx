@@ -9,11 +9,10 @@ export function StatsBar({ labels }: { labels: { visitors: string; countries: st
     fetch("/api/stats").then(r => r.json()).then(d => setStats(d)).catch(() => setStats(null));
   }, []);
   if (!stats || !stats.visitors) return <div className="h-6" />;
-  const v = Math.floor(stats.visitors / 1000);
   const cells = [
-    { n: (v * 1000).toLocaleString() + "+", l: labels.visitors },
+    { n: (stats.visitors ?? 0).toLocaleString(), l: labels.visitors },
     { n: String(stats.countries ?? 0), l: labels.countries },
-    { n: String(stats.readings ?? 0) + "+", l: labels.readings },
+    { n: String(stats.readings ?? 0), l: labels.readings },
   ];
   return (
     <div className="max-w-lg mx-auto my-6 px-4">
