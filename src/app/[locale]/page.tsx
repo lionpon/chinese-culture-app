@@ -7,6 +7,7 @@ import DailyHexagram from "@/components/DailyHexagram";
 import FreeTierBadge from "@/components/FreeTierBadge";
 import FeatureCard from "@/components/FeatureCard";
 import ContactForm from "@/components/ContactForm";
+import { StatsBar, LatestArticles } from "@/components/HomeSocial";
 import { Link } from "@/navigation";
 import { trackClick } from "@/lib/track";
 import { testimonials } from "@/data/testimonials";
@@ -216,6 +217,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <StatsBar labels={{ visitors: t("stats.visitors"), countries: t("stats.countries"), since: t("stats.since") }} />
+
       {/* Hero CTA — primary conversion driver */}
       <div className="max-w-md mx-auto mb-8 px-4">
         <div className="rounded-2xl p-6 text-center relative overflow-hidden" style={{
@@ -330,6 +333,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <LatestArticles labels={{ title: t("latest.title"), hint: t("latest.hint") }} />
 
       {/* Testimonials */}
       <TestimonialSection items={testimonials} heading={t("testimonials.heading")} />

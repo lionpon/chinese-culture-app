@@ -231,7 +231,16 @@
         }
       ]
     },
-    "purposeStatement": "Chinese Culture Studio is a collection of free tools and personalized readings — Chinese naming, auspicious dates, I Ching divination, palm and dream interpretation — grounded in classical Chinese texts, for entertainment and cultural education. All readings are text-based: no images are generated, and uploaded photos are analyzed transiently and never stored."
+    "purposeStatement": "Chinese Culture Studio is a collection of free tools and personalized readings — Chinese naming, auspicious dates, I Ching divination, palm and dream interpretation — grounded in classical Chinese texts, for entertainment and cultural education. All readings are text-based: no images are generated, and uploaded photos are analyzed transiently and never stored.",
+    "stats": {
+      "visitors": "visitors served",
+      "countries": "countries",
+      "since": "since 2026"
+    },
+    "latest": {
+      "title": "Latest Readings & Guides",
+      "hint": "Fresh from our daily almanac — updated every day."
+    }
   },
   "naming": {
     "title": "Create a Chinese Name",
