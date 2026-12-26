@@ -16,7 +16,7 @@ export async function sendGoatMonthlyFortunes(): Promise<Record<string, unknown>
   const perSign: Record<string, number> = {};
 
   for (const [zodiacKey, f] of Object.entries(goatFortunes)) {
-    const subs = await prisma.subscriber.findMany({ where: { zodiac: zodiacKey } });
+    const subs = await prisma.subscriber.findMany({ where: { zodiac: zodiacKey, active: true } });
     if (subs.length === 0) continue;
     const m = monthIdx >= 0 && monthIdx < 12 ? f.months[monthIdx].en : null;
     const text = m

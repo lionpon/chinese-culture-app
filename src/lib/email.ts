@@ -68,7 +68,7 @@ export async function sendDailyHexagramEmail(): Promise<boolean> {
     // Query all subscribers
     let subscribers: { email: string }[] = [];
     try {
-      subscribers = await prisma.subscriber.findMany({ select: { email: true } });
+      subscribers = await prisma.subscriber.findMany({ select: { email: true }, where: { active: true } });
     } catch (dbErr) {
       console.error("[email] DB query failed:", String(dbErr));
       subscribers = [];

@@ -17,10 +17,23 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { email, source, zodiac } = body as { email?: string; source?: string; zodiac?: string };
+    const { email, source, zodiac, action } = body as { email?: string; source?: string; zodiac?: string; action?: string };
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "invalid_email" }, { status: 400 });
+    }
+
+    // 订阅管理: 退订 / GDPR 删除(12/26 P1)
+    if (action === "unsubscribe" || action === "delete") {
+      if (!email || !/^[^s@]+@[^s@]+.[^s@]+$/.test(email)) {
+        return NextResponse.json({ error: "invalid_email" }, { status: 400 });
+      }
+      if (action === "delete") {
+        await prisma.subscriber.deleteMany({ where: { email } });
+        return NextResponse.json({ success: true, note: "deleted" });
+      }
+      await prisma.subscriber.updateMany({ where: { email }, data: { active: false } });
+      return NextResponse.json({ success: true, note: "unsubscribed" });
     }
 
     const validSources = ["zodiac-calculator", "five-elements-test", "divination", "naming", "calendar", "homepage", "dream-interpretation", "dream-ai", "zodiac-match", "daily-fortune", "name-preview", "quick-oracle", "goat-2027"];
