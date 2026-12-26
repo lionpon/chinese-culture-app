@@ -5,12 +5,10 @@
       "name": "命名",
       "dates": "吉日",
       "iching": "易経",
-      "palmReading": "手相",
       "dreamInterpretation": "夢占い",
       "createName": "中国名を作る",
       "dateSelection": "吉日選択",
       "ichingDivination": "易経占い",
-      "palmMenu": "手相鑑定",
       "dreamMenu": "夢占い",
       "daily": "毎日",
       "freeTools": "無料ツール",
@@ -113,10 +111,6 @@
       "divination": {
         "title": "易経占い",
         "desc": "どんな質問でもどうぞ。易経は直接の答えを返します — イエス、ノー、まだその時ではない — 3000年の記録された知恵に基づいて。"
-      },
-      "palm": {
-        "title": "手相鑑定",
-        "desc": "あなたの手は、口にできないことを語ります。隠れた強み一つ、盲点一つ — 一枚の写真から解読。麻衣神相、古代の古典。"
       },
       "dream": {
         "title": "夢占い",
@@ -422,52 +416,6 @@
       "ogSub": "易経に問いかける"
     }
   },
-  "palm": {
-    "title": "手相鑑定",
-    "subtitle": "一枚の写真。三本の線。キャリア、愛、健康 — 生まれた日からあなたの手に書かれています。",
-    "badge": "$5.99",
-    "form": {
-      "photo": "手のひらの写真 *",
-      "uploadText": "クリックまたはドラッグで写真をここに",
-      "uploading": "アップロード中...",
-      "helperLines": "手のひらの線がはっきり見えるようにしてください",
-      "helperHand": "伝統的に：男性は左手（男左）、女性は右手（女右）を差し出します",
-      "whichHand": "どちらの手ですか？ *",
-      "handPlaceholder": "選択...",
-      "leftHand": "左手 · 左手（先天手 · 男左）",
-      "rightHand": "右手 · 右手（先天手 · 女右）",
-      "handHelper": "古典手相術では、利き手が先天の運命を反映します：男性は左手（男左）、女性は右手（女右）を見ます。もう一方の手は後天的な変化を示します。",
-      "gender": "性別（任意）",
-      "preferNot": "答えたくない",
-      "male": "男性",
-      "female": "女性",
-      "age": "年齢層（任意）",
-      "under18": "18歳未満",
-      "age18_30": "18〜30歳",
-      "age30_50": "30〜50歳",
-      "age50plus": "50歳以上",
-      "question": "何を知りたいですか？（任意）",
-      "questionPlaceholder": "例: 私のキャリア線は何を語っていますか？",
-      "consent": "手のひらの写真がこの鑑定のために処理され、直ちに削除されることを理解しました。画像はディスクに保存されたり第三者と共有されたりすることはありません。",
-      "consentLink": "プライバシーポリシー",
-      "submit": "手相を鑑定",
-      "processing": "処理中..."
-    },
-    "errors": {
-      "noImage": "画像ファイルを選択してください。",
-      "tooBig": "画像は8MB以下にしてください。",
-      "uploadFailed": "アップロードに失敗しました。もう一度お試しください。"
-    },
-    "meta": {
-      "title": "手相鑑定 | Chinese Culture Studio",
-      "description": "手のひらの写真をアップロードして古典中国手相術に基づくAI分析を受けましょう。画像はメモリ内で処理され保存されません。お好きな金額で（$5.99から）。",
-      "ogTitle": "手相鑑定 | Chinese Culture Studio",
-      "ogDescription": "古典中国手相術に基づくAI手相鑑定。プライバシー最優先 — 画像は保存されません。お好きな金額で。",
-      "twitterTitle": "手相鑑定 | Chinese Culture Studio",
-      "twitterDescription": "古典テキストからのAI手相鑑定。ゼロ保存、完全プライバシー。お好きな金額で。",
-      "ogSub": "古典中国手相術 + AI"
-    }
-  },
   "dream": {
     "title": "夢占い",
     "subtitle": "その夢には意味がある。周公は3000年前に知っていました。フロイトが残りを解明。あなたの夢を解読しましょう。",
@@ -552,34 +500,6 @@
       "changedHexagram": "変卦",
       "mutualHexagram": "互卦",
       "changingLine": "動爻 — 位置 {n}"
-    },
-    "palm": {
-      "handType": "手型 · 五行手型",
-      "threeLines": "三才紋 · 三才紋",
-      "lifeLine": "生命線 · 地紋",
-      "headLine": "頭脳線 · 人紋",
-      "heartLine": "感情線 · 天紋",
-      "health": "健康と活力",
-      "wisdom": "知恵とキャリア",
-      "emotion": "感情と地位",
-      "excellent": "非常に良い 上吉",
-      "good": "良い 吉",
-      "fair": "普通 平",
-      "weak": "弱い 弱",
-      "auxiliary": "補助線 · 補助紋",
-      "fateLine": "運命線 · 玉柱紋",
-      "careerPath": "キャリアパス",
-      "marriageLine": "結婚線 · 婚姻線",
-      "relationships": "人間関係",
-      "sunLine": "太陽線 · 太陽線",
-      "successFame": "成功と名声",
-      "healthLine": "健康線 · 健康線",
-      "wellness": "健康状態",
-      "ninePalaces": "掌中九宮 · 掌中九宮",
-      "overall": "総合判断 · 綜合判断",
-      "career": "キャリア · 事業",
-      "love": "愛情 · 感情",
-      "healthTitle": "健康 · 健康"
     }
   },
   "guide": {
@@ -644,11 +564,6 @@
         "desc": "一つの問いに、一つの答え — 直接的で古来の知恵。何を問いかけますか？",
         "cta": "易経に問いかける"
       },
-      "palm": {
-        "title": "手相を読む",
-        "desc": "あなたの手は秘密を抱えています。写真1枚、線3本。読み解きましょう。",
-        "cta": "手相を読んでもらう"
-      },
       "dream": {
         "title": "夢を解釈する",
         "desc": "周公は3000年前に名付け、フロイトは1世紀前に分析しました。あなたの夢は？",
@@ -681,7 +596,6 @@
     "anotherName": "別の名前を取得",
     "anotherDate": "別の日付を検索",
     "anotherHexagram": "別の卦を立てる",
-    "anotherPalm": "別の手相を鑑定",
     "anotherDream": "別の夢を解釈",
     "unlockTitle": "プレビュー完了。最も重要な部分はこの先に。",
     "unlockHeading": "答えは始まりにすぎません",
@@ -785,14 +699,12 @@
     "detail7": "7日間サマリー詳細",
     "naming": "命名",
     "calendar": "日付選択",
-    "divination": "占い",
-    "palm": "手相"
+    "divination": "占い"
   },
   "payment": {
     "name": "中国名リーディング — Chinese Culture Studio",
     "date": "吉日選択 — Chinese Culture Studio",
     "iching": "易経リーディング — Chinese Culture Studio",
-    "palm": "手相鑑定 — Chinese Culture Studio",
     "dream": "夢占い — Chinese Culture Studio",
     "error": "問題が発生しました",
     "failed": "失敗しました。もう一度お試しください。",

@@ -5,12 +5,10 @@
       "name": "이름",
       "dates": "길일",
       "iching": "주역",
-      "palmReading": "수상",
       "dreamInterpretation": "꿈 해몽",
       "createName": "중국식 이름 짓기",
       "dateSelection": "길일 선택",
       "ichingDivination": "주역 점술",
-      "palmMenu": "수상 보기",
       "dreamMenu": "꿈 해몽",
       "daily": "매일",
       "freeTools": "무료 도구",
@@ -112,10 +110,6 @@
       "divination": {
         "title": "주역 점술",
         "desc": "무엇이든 물어보세요. 주역은 직접 답합니다 — 예, 아니오, 아직 때가 아님 — 3,000년의 지혜를 바탕으로."
-      },
-      "palm": {
-        "title": "수상 보기",
-        "desc": "당신의 손은 말하지 못한 것을 드러냅니다. 숨겨진 강점 하나, 맹점 하나 — 사진 한 장으로 해독. 마의신상, 고대의 고전."
       },
       "dream": {
         "title": "꿈 해몽",
@@ -409,52 +403,6 @@
       "ogSub": "변화의 책에 질문하세요"
     }
   },
-  "palm": {
-    "title": "수상 보기",
-    "subtitle": "사진 한 장. 세 개의 선. 당신의 경력, 사랑, 건강 — 태어난 날부터 손에 쓰여 있습니다.",
-    "badge": "$5.99",
-    "form": {
-      "photo": "손바닥 사진 *",
-      "uploadText": "여기를 클릭하거나 사진을 드래그하세요",
-      "uploading": "업로드 중...",
-      "helperLines": "손금이 선명하게 보이도록 해주세요",
-      "helperHand": "전통적으로: 남성은 왼손(男左), 여성은 오른손(女右)을 제공합니다",
-      "whichHand": "어느 쪽 손인가요? *",
-      "handPlaceholder": "선택...",
-      "leftHand": "왼손 · 左手 (선천수 · 男左)",
-      "rightHand": "오른손 · 右手 (선천수 · 女右)",
-      "handHelper": "고전 수상학에서 주로 사용하는 손은 타고난 운명을 반영합니다: 남성은 왼손(男左), 여성은 오른손(女右)을 읽습니다. 다른 쪽 손은 후천적 변화를 보여줍니다.",
-      "gender": "성별 (선택 사항)",
-      "preferNot": "밝히지 않음",
-      "male": "남성",
-      "female": "여성",
-      "age": "연령대 (선택 사항)",
-      "under18": "18세 미만",
-      "age18_30": "18-30세",
-      "age30_50": "30-50세",
-      "age50plus": "50세 이상",
-      "question": "무엇을 알고 싶으신가요? (선택 사항)",
-      "questionPlaceholder": "예: 제 직업선은 무엇을 말해주나요?",
-      "consent": "본인은 손바닥 사진이 분석을 위해 처리되며 처리 후 즉시 삭제됨을 이해합니다. 이미지는 디스크에 저장되거나 제3자와 공유되지 않습니다.",
-      "consentLink": "개인정보처리방침",
-      "submit": "수상 분석하기",
-      "processing": "처리 중..."
-    },
-    "errors": {
-      "noImage": "이미지 파일을 선택해 주세요.",
-      "tooBig": "이미지는 8MB 이하여야 합니다.",
-      "uploadFailed": "업로드에 실패했습니다. 다시 시도해 주세요."
-    },
-    "meta": {
-      "title": "수상 보기 | Chinese Culture Studio",
-      "description": "손바닥 사진을 업로드하고 고전 중국 수상학에 기반한 AI 분석을 받아보세요. 이미지는 메모리에서만 처리되며 저장되지 않습니다. $5.99부터.",
-      "ogTitle": "수상 보기 | Chinese Culture Studio",
-      "ogDescription": "고전 중국 수상학 기반 AI 수상 분석. 개인정보 보호 우선 — 이미지 저장 없음. 원하는 가격으로.",
-      "twitterTitle": "수상 보기 | Chinese Culture Studio",
-      "twitterDescription": "중국 고전 문헌 기반 AI 수상. 제로 저장, 완전한 개인정보 보호. 원하는 가격으로.",
-      "ogSub": "고전 중국 수상학 + AI"
-    }
-  },
   "dream": {
     "title": "꿈 해몽",
     "subtitle": "그 꿈에는 의미가 있습니다. 주공은 3,000년 전에 알았습니다. 프로이트가 나머지를 밝혀냈죠. 당신의 꿈을 해독합시다.",
@@ -539,34 +487,6 @@
       "changedHexagram": "변괘 (变卦)",
       "mutualHexagram": "호괘 (互卦)",
       "changingLine": "동효 (动爻) — {n}번째 효"
-    },
-    "palm": {
-      "handType": "손 유형 · 五行手型",
-      "threeLines": "삼재문 · 三才纹",
-      "lifeLine": "생명선 · 地纹",
-      "headLine": "두뇌선 · 人纹",
-      "heartLine": "감정선 · 天纹",
-      "health": "건강 및 활력",
-      "wisdom": "지혜 및 직업",
-      "emotion": "감정 및 상태",
-      "excellent": "매우 좋음 上吉",
-      "good": "좋음 吉",
-      "fair": "보통 平",
-      "weak": "약함 弱",
-      "auxiliary": "보조선 · 辅助纹",
-      "fateLine": "운명선 · 玉柱纹",
-      "careerPath": "직업 경로",
-      "marriageLine": "결혼선 · 婚姻线",
-      "relationships": "인간관계",
-      "sunLine": "태양선 · 太阳线",
-      "successFame": "성공 및 명성",
-      "healthLine": "건강선 · 健康线",
-      "wellness": "웰니스",
-      "ninePalaces": "구궁 · 掌中九宫",
-      "overall": "종합 판단 · 综合判断",
-      "career": "직업 · 事业",
-      "love": "연애 · 感情",
-      "healthTitle": "건강 · 健康"
     }
   },
   "guide": {
@@ -631,11 +551,6 @@
         "desc": "하나의 질문, 하나의 답 — 오래된 지혜에 직접 묻습니다.",
         "cta": "주역에 묻기"
       },
-      "palm": {
-        "title": "손금 읽기",
-        "desc": "당신의 손은 비밀을 간직해 왔습니다. 사진 한 장, 선 세 줄. 읽어드립니다.",
-        "cta": "손금 읽기"
-      },
       "dream": {
         "title": "꿈 해몽하기",
         "desc": "주공은 3,000년 전에 이름 붙였고, 프로이트는 100년 전에 분석했습니다. 당신의 꿈은요?",
@@ -668,7 +583,6 @@
     "anotherName": "다른 이름 만들기",
     "anotherDate": "다른 날짜 찾기",
     "anotherHexagram": "다른 괘 뽑기",
-    "anotherPalm": "다른 손 보기",
     "anotherDream": "다른 꿈 해석하기",
     "unlockTitle": "미리보기가 완료되었습니다. 가장 중요한 부분이 앞에 있습니다.",
     "unlockHeading": "당신의 답은 시작에 불과합니다",
@@ -760,14 +674,12 @@
     "detail7": "7일 요약 상세",
     "naming": "작명",
     "calendar": "길일 선택",
-    "divination": "점술",
-    "palm": "수상"
+    "divination": "점술"
   },
   "payment": {
     "name": "중국식 작명 — Chinese Culture Studio",
     "date": "길일 선택 — Chinese Culture Studio",
     "iching": "주역 해석 — Chinese Culture Studio",
-    "palm": "수상 분석 — Chinese Culture Studio",
     "dream": "꿈 해몽 — Chinese Culture Studio",
     "error": "문제가 발생했습니다",
     "failed": "실패했습니다. 다시 시도해 주세요.",

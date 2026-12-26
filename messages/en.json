@@ -5,12 +5,10 @@
       "name": "Name",
       "dates": "Dates",
       "iching": "I Ching",
-      "palmReading": "Palm Reading",
       "dreamInterpretation": "Dream Interpretation",
       "createName": "Create a Chinese Name",
       "dateSelection": "Auspicious Date Selection",
       "ichingDivination": "I Ching Divination",
-      "palmMenu": "Palm Reading",
       "dreamMenu": "Dream Interpretation",
       "daily": "Daily",
       "freeTools": "Free Tools",
@@ -113,10 +111,6 @@
       "divination": {
         "title": "I Ching Divination",
         "desc": "Ask any question. The I Ching returns a direct answer — yes, no, or not yet — backed by 3,000 years of recorded wisdom."
-      },
-      "palm": {
-        "title": "Palm Reading",
-        "desc": "Your hand reveals what you don't say. One hidden strength, one blind spot — decoded from a single photo. Ma Yi Shen Xiang, the ancient classic."
       },
       "dream": {
         "title": "Dream Interpretation",
@@ -422,52 +416,6 @@
       "ogSub": "Consult the Book of Changes"
     }
   },
-  "palm": {
-    "title": "Palm Reading",
-    "subtitle": "One photo. Three lines. Your career, love, and health — written in your hand since the day you were born.",
-    "badge": "$5.99",
-    "form": {
-      "photo": "Palm Photo *",
-      "uploadText": "Click or drag a photo here",
-      "uploading": "Uploading...",
-      "helperLines": "Make sure your palm lines are clearly visible",
-      "helperHand": "Traditionally: gentlemen offer the left palm (男左), ladies the right (女右)",
-      "whichHand": "Which hand is this? *",
-      "handPlaceholder": "Select...",
-      "leftHand": "Left Hand · 左手 (先天手 · 男左)",
-      "rightHand": "Right Hand · 右手 (先天手 · 女右)",
-      "handHelper": "In classical palmistry, the dominant hand reflects your innate fate: gentlemen read the left palm (男左), ladies read the right palm (女右). The other hand shows acquired changes.",
-      "gender": "Gender (optional)",
-      "preferNot": "Prefer not to say",
-      "male": "Male",
-      "female": "Female",
-      "age": "Age Range (optional)",
-      "under18": "Under 18",
-      "age18_30": "18-30",
-      "age30_50": "30-50",
-      "age50plus": "50+",
-      "question": "What would you like to know? (optional)",
-      "questionPlaceholder": "e.g. What does my career line say?",
-      "consent": "I understand that my palm photo will be processed to generate this reading and will be immediately deleted afterward. The image is never stored on disk or shared with third parties.",
-      "consentLink": "Privacy Policy",
-      "submit": "Read My Palm",
-      "processing": "Processing..."
-    },
-    "errors": {
-      "noImage": "Please select an image file.",
-      "tooBig": "Image must be under 8MB.",
-      "uploadFailed": "Upload failed. Please try again."
-    },
-    "meta": {
-      "title": "Palm Reading | Chinese Culture Studio",
-      "description": "Upload a photo of your palm and receive an AI-powered analysis based on classical Chinese palmistry. Your image is processed in memory and never stored. Pay what you want (from $5.99).",
-      "ogTitle": "Palm Reading | Chinese Culture Studio",
-      "ogDescription": "AI-powered palm reading based on classical Chinese palmistry. Privacy-first — images never stored. Pay what you want.",
-      "twitterTitle": "Palm Reading | Chinese Culture Studio",
-      "twitterDescription": "AI palm reading from classical Chinese texts. Zero persistence, full privacy. Pay what you want.",
-      "ogSub": "Classical Chinese Palmistry + AI"
-    }
-  },
   "dream": {
     "title": "Dream Interpretation",
     "subtitle": "That dream means something. Zhou Gong knew it 3,000 years ago. Freud figured out the rest. Let's decode yours.",
@@ -552,34 +500,6 @@
       "changedHexagram": "Changed Hexagram (变卦)",
       "mutualHexagram": "Mutual Hexagram (互卦)",
       "changingLine": "Changing Line (动爻) — Position {n}"
-    },
-    "palm": {
-      "handType": "Hand Type · 五行手型",
-      "threeLines": "Three Talent Lines · 三才纹",
-      "lifeLine": "Life Line · 地纹",
-      "headLine": "Head Line · 人纹",
-      "heartLine": "Heart Line · 天纹",
-      "health": "Health & Vitality",
-      "wisdom": "Wisdom & Career",
-      "emotion": "Emotion & Status",
-      "excellent": "Excellent 上吉",
-      "good": "Good 吉",
-      "fair": "Fair 平",
-      "weak": "Weak 弱",
-      "auxiliary": "Auxiliary Lines · 辅助纹",
-      "fateLine": "Fate Line · 玉柱纹",
-      "careerPath": "Career Path",
-      "marriageLine": "Marriage Line · 婚姻线",
-      "relationships": "Relationships",
-      "sunLine": "Sun Line · 太阳线",
-      "successFame": "Success & Fame",
-      "healthLine": "Health Line · 健康线",
-      "wellness": "Wellness",
-      "ninePalaces": "Nine Palaces · 掌中九宫",
-      "overall": "Overall Judgment · 综合判断",
-      "career": "Career · 事业",
-      "love": "Love · 感情",
-      "healthTitle": "Health · 健康"
     }
   },
   "guide": {
@@ -644,11 +564,6 @@
         "desc": "One question, one answer — direct and ancient. What's on your mind?",
         "cta": "Consult the I Ching"
       },
-      "palm": {
-        "title": "Read Your Palm",
-        "desc": "Your hand has been keeping secrets. One photo. Three lines. Let's read them.",
-        "cta": "Read My Palm"
-      },
       "dream": {
         "title": "Interpret Your Dream",
         "desc": "Zhou Gong named it 3,000 years ago. Freud analyzed it a century ago. What about yours?",
@@ -681,7 +596,6 @@
     "anotherName": "Get Another Name",
     "anotherDate": "Find Another Date",
     "anotherHexagram": "Cast Another Hexagram",
-    "anotherPalm": "Read Another Palm",
     "anotherDream": "Interpret Another Dream",
     "unlockTitle": "Your preview is complete. The best part is just ahead.",
     "unlockHeading": "Your Answer Is Just the Beginning",
@@ -785,14 +699,12 @@
     "detail7": "7-Day Summary Detail",
     "naming": "Naming",
     "calendar": "Date Selection",
-    "divination": "Divination",
-    "palm": "Palm Reading"
+    "divination": "Divination"
   },
   "payment": {
     "name": "Chinese Name Reading — Chinese Culture Studio",
     "date": "Auspicious Date Selection — Chinese Culture Studio",
     "iching": "I Ching Reading — Chinese Culture Studio",
-    "palm": "Palm Reading — Chinese Culture Studio",
     "dream": "Dream Interpretation — Chinese Culture Studio",
     "error": "Something went wrong",
     "failed": "Failed. Please try again.",
