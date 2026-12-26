@@ -54,3 +54,21 @@ export async function onIntent(intent, slots, deviceLang) {
   return j.reply; // 纯文本 → 转 SSML 朗读
 }
 ```
+
+## 五、托管接入(用户不想自建后端时)
+
+如果不想自建 webhook,可直接使用站方托管 API(路径 A):
+
+1. 联系站方申请租户账号与专属 token(免费 100 次/天;商用 $9.9/月,日限 2000)
+2. 你的技能后端只需一行转发:
+
+```js
+fetch("https://www.culture-of-china.com/api/command", {
+  method: "POST",
+  headers: { "Content-Type": "application/json", Authorization: "Bearer " + YOUR_TOKEN },
+  body: JSON.stringify({ capability: "daily_hexagram", lang: "en" }),
+});
+```
+
+3. 超限返回 429 daily_limit;token 只签发一次,遗失需找站方重新签发
+4. 技能端合规(平台政策、AI 披露)由技能所有者负责;API 端由站方负责
