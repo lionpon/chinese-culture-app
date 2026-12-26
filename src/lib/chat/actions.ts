@@ -76,6 +76,7 @@ function buildHexagramText(r: ReturnType<typeof performDivination>, lang: "zh" |
     labels.love + ": " + love.slice(0, 120),
     labels.decide + ": " + A.slice(0, 120),
     withQuestion ? "\n" + hook : hook,
+    (lang === "zh" ? "每天早上想直接收到一卦?把邮箱发我,我帮你订。" : lang === "ru" ? "Хотите гексаграмму дня на почту? Просто пришлите email — подпишу." : lang === "ja" ? "毎朝の卦をメールで?アドレスを送ってください。登録します。" : "Want the daily hexagram in your inbox? Send me your email and I'll set it up."),
   ].filter(Boolean).join("\n");
 }
 
