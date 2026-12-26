@@ -18,6 +18,8 @@ export default function BotWidget() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [typing, setTyping] = useState(false);
+  const [listening, setListening] = useState(false);
+  const recRef = useRef<{ stop: () => void } | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const locale = typeof window !== "undefined" ? (window.location.pathname.split("/")[1] || "en") : "en";
   const u = UI[locale] || UI.en;
@@ -25,6 +27,28 @@ export default function BotWidget() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [msgs, typing]);
+
+  function startVoice() {
+    const w = window as unknown as { webkitSpeechRecognition?: new () => { lang: string; interimResults: boolean; onresult: (e: { results: { [i: number]: { [j: number]: { transcript: string } } } }) => void; onend: () => void; start: () => void; stop: () => void } };
+    if (!w.webkitSpeechRecognition) { setInput(u.placeholder + " (语音仅 Chrome/Edge 支持)"); return; }
+    const rec = new w.webkitSpeechRecognition();
+    const localeMap: Record<string, string> = { en: "en-US", ru: "ru-RU", ja: "ja-JP", uk: "uk-UA" };
+    rec.lang = localeMap[locale] || "en-US";
+    rec.interimResults = false;
+    rec.onresult = (e) => {
+      const text = e.results[0][0].transcript;
+      setInput(text);
+      setMsgs(m => [...m, { role: "user", text }]);
+      setInput("");
+      sendWith(text);
+    };
+    rec.onend = () => setListening(false);
+    rec.start();
+    setListening(true);
+    recRef.current = rec;
+  }
+
+  function stopVoice() { recRef.current?.stop(); setListening(false); }
 
   function renderText(text: string) {
     const parts = text.split(/(https?:\/\/\S+)/g);
@@ -40,8 +64,9 @@ export default function BotWidget() {
     });
   }
 
-  async function send() {
-    const text = input.trim();
+  async function send() { await sendWith(input.trim()); }
+
+  async function sendWith(text: string) {
     if (!text || busy) return;
     setInput("");
     trackClick("bot_message_sent");
@@ -92,9 +117,12 @@ export default function BotWidget() {
 
           <div className="h-80 overflow-y-auto px-3 py-3 space-y-2" style={{ backgroundColor: "var(--bg-deep)" }}>
             {msgs.length === 0 && (
-              <p className="text-xs text-center mt-10 px-4" style={{ color: "var(--text-muted)" }}>
-                试试:「我的生肖运势」「2027-06-15 适合结婚吗」「今天一卦」
-              </p>
+              <div className="text-xs text-center mt-6 px-2 space-y-2">
+                <p className="text-[10px]" style={{ color: "var(--text-dim)" }}>try:</p>
+                {["我的生肖运势", "2027-06-15 适合结婚吗", "今天一卦", "给我起个中文名"].map(q => (
+                  <button key={q} onClick={() => sendWith(q)} className="block w-full text-left px-3 py-2 rounded-lg text-xs transition-opacity hover:opacity-80" style={{ backgroundColor: "var(--bg-surface-hover)", color: "var(--text-body)", border: "1px solid var(--border-subtle)", minHeight: "2.5rem" }}>{q}</button>
+                ))}
+              </div>
             )}
             {msgs.map((m, i) => (
               <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
@@ -123,6 +151,16 @@ export default function BotWidget() {
               className="flex-1 rounded-lg px-3 py-2 text-sm input-dark"
               style={{ minHeight: "2.5rem" }}
             />
+            <button
+              onPointerDown={startVoice}
+              onPointerUp={stopVoice}
+              onPointerLeave={() => { if (listening) stopVoice(); }}
+              aria-label="voice"
+              className="px-3 rounded-lg text-sm font-semibold"
+              style={{ minHeight: "2.5rem", minWidth: "2.5rem", backgroundColor: listening ? "var(--vermilion)" : "var(--gold-subtle)", color: listening ? "#fff" : "var(--gold)", border: "1px solid var(--border-medium)" }}
+            >
+              🎤
+            </button>
             <button onClick={send} disabled={busy} className="btn-primary px-4 rounded-lg text-sm font-semibold" style={{ minHeight: "2.5rem" }}>
               {u.send}
             </button>
