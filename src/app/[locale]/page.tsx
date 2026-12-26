@@ -8,6 +8,7 @@ import FreeTierBadge from "@/components/FreeTierBadge";
 import FeatureCard from "@/components/FeatureCard";
 import ContactForm from "@/components/ContactForm";
 import { StatsBar, LatestArticles } from "@/components/HomeSocial";
+import BotWidget from "@/components/BotWidget";
 import { Link } from "@/navigation";
 import { trackClick } from "@/lib/track";
 import { testimonials } from "@/data/testimonials";
@@ -336,6 +337,8 @@ export default function HomePage() {
       <WeeklyFortuneSignup />
 
       <ContactForm />
+
+      <BotWidget />
 
       <section className="mt-12 sm:mt-20 text-center">
         <p className="text-xs max-w-md mx-auto leading-relaxed" style={{ color: "var(--text-dim)" }}>

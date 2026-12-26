@@ -1,0 +1,119 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+
+// 主页智能助手挂件 — promisteck 真人节奏:正在输入…随机 0.5-1.1s → 整段一次弹出(无打字机)
+type Msg = { role: "user" | "bot"; text: string };
+
+const UI: Record<string, { open: string; title: string; sub: string; placeholder: string; send: string; typing: string; disclaimer: string }> = {
+  en: { open: "Chat", title: "Chinese Culture Studio", sub: "Ask about your zodiac, a lucky date, or your name.", placeholder: "Type here…", send: "Send", typing: "typing…", disclaimer: "AI assistant · entertainment & cultural learning only" },
+  ru: { open: "Чат", title: "Chinese Culture Studio", sub: "Спросите про знак зодиака, удачную дату или имя.", placeholder: "Напишите…", send: "Отправить", typing: "печатает…", disclaimer: "ИИ-ассистент · только для развлечения и культурного просвещения" },
+  ja: { open: "チャット", title: "Chinese Culture Studio", sub: "干支や吉日、名前について聞いてください。", placeholder: "入力…", send: "送信", typing: "入力中…", disclaimer: "AIアシスタント · 娯楽・文化学習目的" },
+  uk: { open: "Чат", title: "Chinese Culture Studio", sub: "Запитайте про знак зодіаку, вдалу дату чи ім'я.", placeholder: "Введіть…", send: "Надіслати", typing: "друкує…", disclaimer: "AI-асистент · лише для розваги та культурного навчання" },
+};
+
+export default function BotWidget() {
+  const [open, setOpen] = useState(false);
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [typing, setTyping] = useState(false);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const locale = typeof window !== "undefined" ? (window.location.pathname.split("/")[1] || "en") : "en";
+  const u = UI[locale] || UI.en;
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [msgs, typing]);
+
+  async function send() {
+    const text = input.trim();
+    if (!text || busy) return;
+    setInput("");
+    setMsgs(m => [...m, { role: "user", text }]);
+    setBusy(true);
+    setTyping(true);
+    const delay = 500 + Math.random() * 600; // 真人节奏
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: [...msgs.map(m => ({ role: m.role, content: m.text })), { role: "user", content: text }] }),
+      });
+      const data = await res.json();
+      const reply = data.reply || data.error || "…";
+      setTimeout(() => {
+        setTyping(false);
+        setMsgs(m => [...m, { role: "bot", text: String(reply) }]);
+        setBusy(false);
+      }, delay);
+    } catch {
+      setTimeout(() => {
+        setTyping(false);
+        setMsgs(m => [...m, { role: "bot", text: "网络有点抖,再试一次?" }]);
+        setBusy(false);
+      }, delay);
+    }
+  }
+
+  return (
+    <>
+      <button
+        onClick={() => setOpen(o => !o)}
+        aria-label={u.open}
+        className="fixed bottom-4 right-4 z-50 w-14 h-14 rounded-full text-2xl shadow-lg btn-primary"
+        style={{ boxShadow: "0 4px 20px rgba(201,169,110,0.4)" }}
+      >
+        💬
+      </button>
+
+      {open && (
+        <div className="fixed bottom-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border overflow-hidden"
+          style={{ borderColor: "var(--border-medium)", backgroundColor: "var(--bg-surface)", boxShadow: "0 12px 40px rgba(0,0,0,0.5)" }}>
+          <div className="px-4 py-3" style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+            <p className="text-sm font-bold" style={{ color: "var(--gold)" }}>✦ {u.title}</p>
+            <p className="text-[10px]" style={{ color: "var(--text-muted)" }}>{u.sub}</p>
+          </div>
+
+          <div className="h-80 overflow-y-auto px-3 py-3 space-y-2" style={{ backgroundColor: "var(--bg-deep)" }}>
+            {msgs.length === 0 && (
+              <p className="text-xs text-center mt-10 px-4" style={{ color: "var(--text-muted)" }}>
+                试试:「我的生肖运势」「2027-06-15 适合结婚吗」「今天一卦」
+              </p>
+            )}
+            {msgs.map((m, i) => (
+              <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+                <div className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap ${m.role === "user" ? "btn-primary" : ""}`}
+                  style={m.role === "user" ? {} : { backgroundColor: "var(--bg-surface-hover)", color: "var(--text-primary)", border: "1px solid var(--border-subtle)" }}>
+                  {m.text}
+                </div>
+              </div>
+            ))}
+            {typing && (
+              <div className="flex justify-start">
+                <div className="rounded-2xl px-3 py-2 text-xs" style={{ backgroundColor: "var(--bg-surface-hover)", color: "var(--text-muted)", border: "1px solid var(--border-subtle)" }}>
+                  {u.typing}
+                </div>
+              </div>
+            )}
+            <div ref={bottomRef} />
+          </div>
+
+          <div className="px-3 py-2 flex gap-2" style={{ borderTop: "1px solid var(--border-subtle)" }}>
+            <input
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              onKeyDown={e => { if (e.key === "Enter") send(); }}
+              placeholder={u.placeholder}
+              className="flex-1 rounded-lg px-3 py-2 text-sm input-dark"
+              style={{ minHeight: "2.5rem" }}
+            />
+            <button onClick={send} disabled={busy} className="btn-primary px-4 rounded-lg text-sm font-semibold" style={{ minHeight: "2.5rem" }}>
+              {u.send}
+            </button>
+          </div>
+          <p className="text-center text-[9px] py-1" style={{ color: "var(--text-dim)" }}>{u.disclaimer}</p>
+        </div>
+      )}
+    </>
+  );
+}
