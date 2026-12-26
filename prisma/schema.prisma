@@ -9,11 +9,11 @@ datasource db {
 }
 
 model Purchase {
-  id        String   @id @default(cuid())
-  checkoutId String  @unique
-  type      String
-  input     String   @db.Text
-  result    String?  @db.Text
+  id          String   @id @default(cuid())
+  checkoutId  String   @unique
+  type        String
+  input       String
+  result      String?
   status      String   @default("pending")
   paid        Boolean  @default(false)
   fingerprint String?
@@ -21,14 +21,14 @@ model Purchase {
 }
 
 model Visit {
-  id            String   @id @default(cuid())
-  page          String
-  country       String   @default("Unknown")
-  city          String   @default("")
-  region        String   @default("")
-  referrer      String   @default("")
-  isDatacenter  Boolean  @default(false)
-  createdAt     DateTime @default(now())
+  id           String   @id @default(cuid())
+  page         String
+  country      String   @default("Unknown")
+  city         String   @default("")
+  region       String   @default("")
+  referrer     String   @default("")
+  isDatacenter Boolean  @default(false)
+  createdAt    DateTime @default(now())
 }
 
 model DailyReport {
@@ -37,26 +37,21 @@ model DailyReport {
   visits          Int      @default(0)
   uniqueCountries Int      @default(0)
   revenue         Float    @default(0)
-  details         String   @default("{}") @db.Text
+  details         String   @default("{}")
   createdAt       DateTime @default(now())
 }
 
 model Subscriber {
+  zodiac    String?
   id        String   @id @default(cuid())
   email     String   @unique
   source    String
-  zodiac    String?
   createdAt DateTime @default(now())
-}
-
-model GoatMailLog {
-  monthKey String   @id
-  sentAt   DateTime @default(now())
 }
 
 model ProgrammaticArticle {
   id        String   @id
-  slug      String
+  slug      String   @unique
   type      String
   title     String
   metaDesc  String
@@ -64,6 +59,40 @@ model ProgrammaticArticle {
   sections  String
   faqs      String
   source    String
-  status    String
-  createdAt DateTime @default(now())
+  status    String   @default("published")
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model DailyEmailLog {
+  date   String   @id
+  sentAt DateTime @default(now()) @db.Timestamp(6)
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model GscPerformance {
+  id          String   @id
+  date        String
+  dimType     String
+  dimKey      String
+  clicks      Float    @default(0)
+  impressions Float    @default(0)
+  ctr         Float    @default(0)
+  position    Float    @default(0)
+  fetchedAt   DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([date, dimType, dimKey])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model NflResult {
+  id        String   @id
+  homeScore Int
+  awayScore Int
+  updatedAt DateTime @default(now()) @db.Timestamp(6)
+}
+
+model GoatMailLog {
+  monthKey String   @id
+  sentAt   DateTime @default(now()) @db.Timestamptz(6)
 }

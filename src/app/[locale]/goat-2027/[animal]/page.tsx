@@ -4,6 +4,7 @@ import { Link } from "@/navigation";
 import { goatYear, goatFortunes, zodiacAnimals, type Lang } from "@/data/goat-2027";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import GuideCTA from "@/components/GuideCTA";
+import GoatSubscribeForm from "@/components/GoatSubscribeForm";
 
 const names: Record<Lang, Record<string, string>> = {
   en: { rat: "Rat", ox: "Ox", tiger: "Tiger", rabbit: "Rabbit", dragon: "Dragon", snake: "Snake", horse: "Horse", goat: "Goat", monkey: "Monkey", rooster: "Rooster", dog: "Dog", pig: "Pig" },
@@ -24,6 +25,13 @@ const labels: Record<Lang, Record<string, string>> = {
   ru: { career: "Карьера", love: "Любовь", wealth: "Богатство", health: "Здоровье", luckyColor: "Счастливые цвета", luckyNumber: "Счастливые числа", compatible: "Совместимость", avoid: "Осторожно", summary: "2027 одной строкой", luckyMonths: "Удачные месяцы", taisuiTitle: "Предупреждение Тай-Суй", monthly: "Прогноз по месяцам", back: "← Все 12 знаков", rank: "из 12 · Общий рейтинг", titleSuffix: "Год Козы 2027: прогноз по месяцам", disclaimer: "Для развлечения и знакомства с культурой." },
   ja: { career: "仕事運", love: "恋愛運", wealth: "金運", health: "健康運", luckyColor: "ラッキーカラー", luckyNumber: "ラッキーナンバー", compatible: "相性の良い干支", avoid: "注意すべき干支", summary: "2027年を一言で", luckyMonths: "ラッキー月", taisuiTitle: "太歳のお知らせ", monthly: "月ごとの運勢", back: "← 十二支一覧へ", rank: "位 / 12 · 総合ランキング", titleSuffix: "2027年未年 月ごとの運勢", disclaimer: "娯楽および文化紹介を目的としています。" },
   uk: { career: "Кар'єра", love: "Кохання", wealth: "Статки", health: "Здоров'я", luckyColor: "Щасливі кольори", luckyNumber: "Щасливі числа", compatible: "Найкраща сумісність", avoid: "Обережно", summary: "2027 одним рядком", luckyMonths: "Вдалі місяці", taisuiTitle: "Попередження Тай-Суй", monthly: "Прогноз по місяцях", back: "← Усі 12 знаків", rank: "із 12 · Загальний рейтинг", titleSuffix: "Рік Кози 2027: прогноз по місяцях", disclaimer: "Для розваги та культурного ознайомлення." },
+};
+
+const subUi: Record<Lang, { title: string; sub: string; placeholder: string; button: string; success: string; error: string }> = {
+  en: { title: "Get Your Monthly Fortune", sub: "One email on the 1st of each month with your sign's fortune for that month. Free, no spam.", placeholder: "you@example.com", button: "Subscribe", success: "You are in! Your first monthly fortune arrives on the 1st.", error: "Please enter a valid email." },
+  ru: { title: "Получайте прогноз на месяц", sub: "Одно письмо 1-го числа каждого месяца с прогнозом для вашего знака. Бесплатно, без спама.", placeholder: "you@example.com", button: "Подписаться", success: "Готово! Первый прогноз придёт 1-го числа.", error: "Введите корректный email." },
+  ja: { title: "毎月の運勢を受け取る", sub: "毎月1日にあなたの干支の月運を1通お届けします。無料・スパムなし。", placeholder: "you@example.com", button: "登録する", success: "登録完了!最初の月運は1日にお届けします。", error: "正しいメールアドレスを入力してください。" },
+  uk: { title: "Отримуйте прогноз на місяць", sub: "Один лист 1-го числа щомісяця з прогнозом для вашого знака. Безкоштовно, без спаму.", placeholder: "you@example.com", button: "Підписатися", success: "Готово! Перший прогноз прийде 1-го числа.", error: "Введіть коректний email." },
 };
 
 const fallback = (entry: { en: { career: string; love: string; wealth: string; health: string } } & Partial<Record<Lang, { career: string; love: string; wealth: string; health: string }>>, l: Lang) => entry[l] ?? entry.en;
@@ -95,6 +103,8 @@ export default async function AnimalPage({ params }: Props) {
           );
         })}
       </div>
+
+      <GoatSubscribeForm zodiac={animal} ui={subUi[l]} />
 
       <p className="text-center text-[10px] mb-8" style={{ color: "var(--text-muted)" }}>{lb.disclaimer}</p>
       <GuideCTA href="/naming" service="naming" />

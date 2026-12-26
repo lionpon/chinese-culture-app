@@ -17,21 +17,27 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { email, source } = body as { email?: string; source?: string };
+    const { email, source, zodiac } = body as { email?: string; source?: string; zodiac?: string };
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "invalid_email" }, { status: 400 });
     }
 
-    const validSources = ["zodiac-calculator", "five-elements-test", "divination", "naming", "calendar", "palm-reading", "homepage", "dream-interpretation", "dream-ai", "zodiac-match", "daily-fortune", "name-preview", "quick-oracle"];
+    const validSources = ["zodiac-calculator", "five-elements-test", "divination", "naming", "calendar", "palm-reading", "homepage", "dream-interpretation", "dream-ai", "zodiac-match", "daily-fortune", "name-preview", "quick-oracle", "goat-2027"];
     if (!source || !validSources.includes(source)) {
       return NextResponse.json({ error: "invalid_source" }, { status: 400 });
     }
 
+    // 月运订阅（goat-2027）：zodiac 必填且必须是 12 生肖 key
+    const zodiacKeys = ["rat", "ox", "tiger", "rabbit", "dragon", "snake", "horse", "goat", "monkey", "rooster", "dog", "pig"];
+    if (source === "goat-2027" && (!zodiac || !zodiacKeys.includes(zodiac))) {
+      return NextResponse.json({ error: "invalid_zodiac" }, { status: 400 });
+    }
+
     await prisma.subscriber.upsert({
       where: { email },
-      update: { source },
-      create: { email, source },
+      update: { source, zodiac: source === "goat-2027" ? zodiac : null },
+      create: { email, source, zodiac: source === "goat-2027" ? zodiac : null },
     });
 
     const resendApiKey = process.env.RESEND_API_KEY;

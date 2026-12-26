@@ -4,6 +4,7 @@ import { pingSitemaps } from "@/lib/sitemap-ping";
 import { sendDailyHexagramEmail } from "@/lib/email";
 import { runPurchaseRecovery } from "@/lib/purchase-recovery";
 import { syncNflResultsFromEspn } from "@/lib/nfl-espn";
+import { sendGoatMonthlyFortunes } from "@/lib/goat-monthly-mail";
 import { BASE_URL } from "@/lib/config";
 
 export const runtime = "nodejs";
@@ -202,6 +203,13 @@ export async function GET(req: NextRequest) {
     results.nflSync = await syncNflResultsFromEspn();
   } catch (err) {
     results.nflSync = { error: String(err) };
+  }
+
+  // 8. 月运订阅推送（每月 1 日按生肖发送；GoatMailLog 幂等去重）
+  try {
+    results.goatMonthly = await sendGoatMonthlyFortunes();
+  } catch (err) {
+    results.goatMonthly = { error: String(err) };
   }
 
   return NextResponse.json(results);
