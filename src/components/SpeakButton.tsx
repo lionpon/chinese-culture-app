@@ -17,7 +17,7 @@ export default function SpeakButton({ text }: { text: string }) {
   return (
     <button
       onClick={speak}
-      className="inline-flex items-center gap-1 text-xs text-stone-500 hover:text-stone-700 transition-colors"
+      className="inline-flex items-center gap-1 text-xs t-muted hover:t-body transition-colors"
       title={t("speak.tooltip")}
     >
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

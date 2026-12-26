@@ -135,8 +135,8 @@ export default function ChineseZodiacGuide({ params: { locale } }: Props) {
   return (
     <article className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-10 prose prose-stone">
       <h1 className="text-2xl sm:text-3xl font-bold">{c.heading}</h1>
-      <p className="text-stone-500 text-sm">{c.subtitle}</p>
-      <hr className="my-6 border-stone-200" />
+      <p className="t-muted text-sm">{c.subtitle}</p>
+      <hr className="my-6 border-chip" />
 
       <h2>{c.howItWorks}</h2>
       <p>{c.howBody}</p>
@@ -146,14 +146,14 @@ export default function ChineseZodiacGuide({ params: { locale } }: Props) {
         {signs.map((s) => (
           <div key={s.name} className="card-classic p-3 text-sm">
             <p className="font-bold text-accent">{s.zh} {s.name}</p>
-            <p className="text-xs text-stone-500">{c.yearsLabel}: {s.years}</p>
-            <p className="text-xs text-stone-600 mt-1">{s.traits}</p>
-            <p className="text-xs text-stone-400">{c.elementLabel}: {s.element}</p>
+            <p className="text-xs t-muted">{c.yearsLabel}: {s.years}</p>
+            <p className="text-xs t-body mt-1">{s.traits}</p>
+            <p className="text-xs t-muted">{c.elementLabel}: {s.element}</p>
           </div>
         ))}
       </div>
 
-      <p className="text-xs text-stone-400">{c.note}</p>
+      <p className="text-xs t-muted">{c.note}</p>
 
       <GuideFaq lang={locale} faqs={c.faqs} />
 
@@ -165,8 +165,8 @@ export default function ChineseZodiacGuide({ params: { locale } }: Props) {
         </Link>
       </div>
 
-      <hr className="my-6 border-stone-200" />
-      <p className="text-xs text-stone-400">{c.disclaimer}</p>
+      <hr className="my-6 border-chip" />
+      <p className="text-xs t-muted">{c.disclaimer}</p>
     </article>
   );
 }

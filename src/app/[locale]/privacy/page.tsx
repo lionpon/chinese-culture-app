@@ -7,7 +7,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
   return (
     <div className="max-w-2xl mx-auto prose prose-sm prose-stone">
       <h1 className="text-2xl font-bold text-accent">Privacy Policy</h1>
-      <p className="text-xs text-stone-400">Last updated: 25 July 2026</p>
+      <p className="text-xs t-muted">Last updated: 25 July 2026</p>
 
       <h2>1. Who We Are</h2>
       <p>
@@ -224,7 +224,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         <strong>Email:</strong> contact@culture-of-china.com<br />
         <strong>Response time:</strong> Within 10 days for users in Korea (PIPA), 2 weeks for users in Japan (APPI), 30 days for all other users (GDPR).
       </p>
-      <p className="text-xs text-stone-400 mt-6 border-t border-stone-200 pt-4">
+      <p className="text-xs t-muted mt-6 border-t border-chip pt-4">
         Chinese Culture Studio — Data Controller. Hosted on Render (Oregon, US) with Supabase PostgreSQL (US-East).
       </p>
     </div>

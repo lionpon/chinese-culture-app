@@ -7,7 +7,7 @@ export default function TermsPage({ params }: { params: { locale: string } }) {
   return (
     <div className="max-w-2xl mx-auto prose prose-sm prose-stone">
       <h1 className="text-2xl font-bold text-accent">Terms of Service</h1>
-      <p className="text-xs text-stone-400">Last updated: 25 July 2026</p>
+      <p className="text-xs t-muted">Last updated: 25 July 2026</p>
 
       <h2>1. Nature of Service</h2>
       <p>

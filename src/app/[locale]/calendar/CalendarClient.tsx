@@ -200,7 +200,7 @@ export default function CalendarClient({
 
  {previewLoading && !preview && (
   <div className="card-classic p-4 mb-6 animate-pulse">
-   <div className="h-4 bg-stone-200 rounded w-3/4 mb-3" />
+   <div className="h-4 bg-chip rounded w-3/4 mb-3" />
    <div className="h-2 bg-chip rounded w-full mb-2" />
    <div className="h-2 bg-chip rounded w-2/3" />
   </div>

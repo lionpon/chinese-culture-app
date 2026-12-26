@@ -89,13 +89,13 @@ export default function PalmReadingPage() {
  <div className="max-w-lg mx-auto">
  <div className="text-center mb-8">
  <h1 className="text-2xl sm:text-3xl font-bold text-accent">{t("title")}</h1>
- <p className="text-stone-500 mt-2">{t("subtitle")}</p>
+ <p className="t-muted mt-2">{t("subtitle")}</p>
  <p className="text-xs mt-1 inline-block px-3 py-1 rounded badge-accent">{t("badge")}</p>
  </div>
 
  <form onSubmit={handleSubmit} className="space-y-5 card-classic p-4 sm:p-6">
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-2">
+ <label className="block text-sm font-medium t-body mb-2">
  {t("form.photo")} <span className="text-red-400">*</span>
  </label>
  <div
@@ -104,18 +104,18 @@ export default function PalmReadingPage() {
  onClick={() => fileRef.current?.click()}
  className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${
  image
- ? "border-stone-300 bg-stone-50"
- : "border-stone-300 hover:border-stone-400 hover:bg-stone-50"
+ ? "border-chip bg-chip"
+ : "border-chip hover:border-stone-400 hover:bg-chip"
  }`}
  >
  {image ? (
  <Image src={image} alt="Palm preview" width={300} height={200} className="max-h-48 mx-auto rounded-lg object-contain" unoptimized />
  ) : (
  <div>
- <p className="text-sm text-stone-500 mb-1">
+ <p className="text-sm t-muted mb-1">
  {uploading ? t("form.uploading") : t("form.uploadText")}
  </p>
- <p className="text-xs text-stone-400">{t("form.helperLines")}</p>
+ <p className="text-xs t-muted">{t("form.helperLines")}</p>
  <p className="text-xs text-accent mt-1">{t("form.helperHand")}</p>
  </div>
  )}
@@ -136,23 +136,23 @@ export default function PalmReadingPage() {
  </div>
 
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-1">
+ <label className="block text-sm font-medium t-body mb-1">
  {t("form.whichHand")} <span className="text-red-400">*</span>
  </label>
  <select name="handSide" required
  onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.selectRequired"))}
  onInput={(e) => e.currentTarget.setCustomValidity("")}
- className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
+ className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
  <option value="">{t("form.handPlaceholder")}</option>
  <option value="left">{t("form.leftHand")}</option>
  <option value="right">{t("form.rightHand")}</option>
  </select>
- <p className="text-xs text-stone-400 mt-1">{t("form.handHelper")}</p>
+ <p className="text-xs t-muted mt-1">{t("form.handHelper")}</p>
  </div>
 
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-1">{t("form.gender")}</label>
- <select name="gender" className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
+ <label className="block text-sm font-medium t-body mb-1">{t("form.gender")}</label>
+ <select name="gender" className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
  <option value="">{t("form.preferNot")}</option>
  <option value="male">{t("form.male")}</option>
  <option value="female">{t("form.female")}</option>
@@ -160,8 +160,8 @@ export default function PalmReadingPage() {
  </div>
 
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-1">{t("form.age")}</label>
- <select name="ageRange" className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
+ <label className="block text-sm font-medium t-body mb-1">{t("form.age")}</label>
+ <select name="ageRange" className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300">
  <option value="">{t("form.preferNot")}</option>
  <option value="under 18">{t("form.under18")}</option>
  <option value="18-30">{t("form.age18_30")}</option>
@@ -171,11 +171,11 @@ export default function PalmReadingPage() {
  </div>
 
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-1">{t("form.question")}</label>
+ <label className="block text-sm font-medium t-body mb-1">{t("form.question")}</label>
  <input
  name="question"
  placeholder={t("form.questionPlaceholder")}
- className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300"
+ className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300"
  />
  </div>
 
@@ -188,9 +188,9 @@ export default function PalmReadingPage() {
  className="mt-0.5"
  required
  />
- <label htmlFor="consent" className="text-xs text-stone-500 leading-relaxed">
+ <label htmlFor="consent" className="text-xs t-muted leading-relaxed">
  {t("form.consent")}{" "}
- <Link href="/privacy" className="underline hover:text-stone-700">{t("form.consentLink")}</Link>
+ <Link href="/privacy" className="underline hover:t-body">{t("form.consentLink")}</Link>
  </label>
  </div>
 

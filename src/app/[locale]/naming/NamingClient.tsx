@@ -303,7 +303,7 @@ export default function NamingClient({ initialHasFree, initialGender, initialBir
       {/* Preview loading skeleton */}
       {previewLoading && !preview && !previewLimit && (
         <div className="card-classic p-4 mb-6 animate-pulse">
-          <div className="h-4 bg-stone-200 rounded w-3/4 mb-3" />
+          <div className="h-4 bg-chip rounded w-3/4 mb-3" />
           <div className="space-y-2">
             {[1, 2, 3, 4, 5].map(i => (
               <div key={i} className="h-2 bg-chip rounded w-full" />

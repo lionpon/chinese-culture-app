@@ -306,9 +306,9 @@ function DreamSearchTool() {
 
   const typeStyle: Record<string, {border:string;bg:string;label:string}> = {
     auspicious: {border:"border-l-green-400",bg:"bg-green-50/10",label:"🟢 Auspicious"},
-    mixed: {border:"border-l-purple-400",bg:"bg-purple-50/10",label:"🟣 Mixed"},
+    mixed: {border:"border-l-purple-400",bg:"bg-chip/10",label:"🟣 Mixed"},
     warning: {border:"border-l-orange-400",bg:"bg-orange-50/10",label:"🟠 Warning"},
-    neutral: {border:"border-l-stone-300",bg:"bg-stone-50/10",label:"⚪ Neutral"},
+    neutral: {border:"border-l-stone-300",bg:"bg-chip/10",label:"⚪ Neutral"},
   };
 
   return (

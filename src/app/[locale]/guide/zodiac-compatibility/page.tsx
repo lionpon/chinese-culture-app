@@ -170,8 +170,8 @@ export default function ZodiacCompatibilityGuide({ params: { locale } }: Props) 
   return (
     <article className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-10 prose prose-stone">
       <h1 className="text-2xl sm:text-3xl font-bold">{c.heading}</h1>
-      <p className="text-stone-500 text-sm">{c.subtitle}</p>
-      <hr className="my-6 border-stone-200" />
+      <p className="t-muted text-sm">{c.subtitle}</p>
+      <hr className="my-6 border-chip" />
 
       <h2>{c.howItWorks}</h2>
       <p>{c.howBody}</p>
@@ -181,17 +181,17 @@ export default function ZodiacCompatibilityGuide({ params: { locale } }: Props) 
         {matches.map((m) => (
           <div key={m.sign} className="card-classic p-3 text-sm">
             <p className="font-bold text-accent">{m.zh} {m.sign}</p>
-            <p className="text-xs text-stone-500 mt-1">
+            <p className="text-xs t-muted mt-1">
               <span className="font-medium" style={{ color: "var(--jade)" }}>{c.bestLabel}:</span> {m.best}
             </p>
-            <p className="text-xs text-stone-400">
+            <p className="text-xs t-muted">
               <span className="font-medium">{c.avoidLabel}:</span> {m.avoid}
             </p>
           </div>
         ))}
       </div>
 
-      <p className="text-xs text-stone-400">{c.note}</p>
+      <p className="text-xs t-muted">{c.note}</p>
 
       <GuideFaq lang={locale} faqs={c.faqs} />
 
@@ -203,8 +203,8 @@ export default function ZodiacCompatibilityGuide({ params: { locale } }: Props) 
         </Link>
       </div>
 
-      <hr className="my-6 border-stone-200" />
-      <p className="text-xs text-stone-400">{c.disclaimer}</p>
+      <hr className="my-6 border-chip" />
+      <p className="text-xs t-muted">{c.disclaimer}</p>
     </article>
   );
 }

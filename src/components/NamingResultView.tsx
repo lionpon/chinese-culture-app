@@ -26,7 +26,7 @@ function ResultCard({ opt, i, recommended, isFree, showNarrative, teaser }: { op
             </p>
           )}
         </div>
-        <p className="text-center text-xs text-stone-400">
+        <p className="text-center text-xs t-muted">
           🔒 {t("naming.freeLocked")}
         </p>
       </div>
@@ -45,18 +45,18 @@ function ResultCard({ opt, i, recommended, isFree, showNarrative, teaser }: { op
       <div className="text-center mb-3">
         <p className="text-3xl font-bold text-accent">{opt.characters}</p>
         <div className="flex items-center justify-center gap-2 mt-1">
-          <p className="text-lg text-stone-500">{opt.pinyin}</p>
+          <p className="text-lg t-muted">{opt.pinyin}</p>
           <SpeakButton text={opt.characters} />
         </div>
       </div>
       <div className="space-y-2 text-sm">
-        <p><span className="text-stone-400">{t("naming.meaning")}:</span> {opt.meaning}</p>
-        {opt.wuxing && <p><span className="text-stone-400">{t("naming.elements")}:</span> {opt.wuxing}</p>}
-        {opt.source && <p><span className="text-stone-400">{t("naming.source")}:</span> {opt.source}</p>}
-        {opt.sourceText && <p className="text-stone-500 italic">{opt.sourceText}</p>}
+        <p><span className="t-muted">{t("naming.meaning")}:</span> {opt.meaning}</p>
+        {opt.wuxing && <p><span className="t-muted">{t("naming.elements")}:</span> {opt.wuxing}</p>}
+        {opt.source && <p><span className="t-muted">{t("naming.source")}:</span> {opt.source}</p>}
+        {opt.sourceText && <p className="t-muted italic">{opt.sourceText}</p>}
       </div>
       {!isFree && recommended && (
-        <div className="mt-4 pt-4 border-t border-stone-100 text-xs text-stone-400">
+        <div className="mt-4 pt-4 border-t border-stone-100 text-xs t-muted">
           {t("naming.recommended")}
         </div>
       )}
@@ -98,13 +98,13 @@ export default function NamingResultView({
           <div className="text-center mb-3">
             <p className="text-3xl font-bold text-accent">{a.characters}</p>
             <div className="flex items-center justify-center gap-2 mt-1">
-              <p className="text-lg text-stone-500">{a.pinyin}</p>
+              <p className="text-lg t-muted">{a.pinyin}</p>
               <SpeakButton text={a.characters} />
             </div>
           </div>
 
           <div className="space-y-2 text-sm">
-            <p><span className="text-stone-400">{t("analyze.score")}:</span> <strong>{a.score}% — {matchLabels[a.baziCompatibility.match]}</strong></p>
+            <p><span className="t-muted">{t("analyze.score")}:</span> <strong>{a.score}% — {matchLabels[a.baziCompatibility.match]}</strong></p>
             {a.baziCompatibility.analysisEn && (
               <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>{a.baziCompatibility.analysisEn}</p>
             )}
@@ -121,21 +121,21 @@ export default function NamingResultView({
           <>
             <div className="card-classic p-4 sm:p-6 mb-4">
               <div className="space-y-2 text-sm">
-                <p><span className="text-stone-400">{t("analyze.favorableElements")}:</span> {a.baziCompatibility.favorableElements.join(", ")}</p>
-                <p><span className="text-stone-400">{t("analyze.surnameElement")}:</span> {a.elementBreakdown.surnameElement}</p>
-                <p><span className="text-stone-400">{t("analyze.givenNameElements")}:</span> {a.elementBreakdown.givenNameElements.join(", ")}</p>
+                <p><span className="t-muted">{t("analyze.favorableElements")}:</span> {a.baziCompatibility.favorableElements.join(", ")}</p>
+                <p><span className="t-muted">{t("analyze.surnameElement")}:</span> {a.elementBreakdown.surnameElement}</p>
+                <p><span className="t-muted">{t("analyze.givenNameElements")}:</span> {a.elementBreakdown.givenNameElements.join(", ")}</p>
               </div>
             </div>
 
             {a.suggestion && (
               <div className="card-classic p-4 sm:p-6 mb-4" style={{ borderColor: "var(--border-strong)" }}>
-                <p className="text-sm font-medium text-stone-600 mb-3">{t("analyze.suggestion")}</p>
+                <p className="text-sm font-medium t-body mb-3">{t("analyze.suggestion")}</p>
                 <ResultCard opt={a.suggestion} i={0} recommended={false} />
-                <p className="text-xs text-stone-400 mt-3 text-center">{t("analyze.suggestionNote")}</p>
+                <p className="text-xs t-muted mt-3 text-center">{t("analyze.suggestionNote")}</p>
               </div>
             )}
 
-            <div className="mt-4 bg-stone-100 rounded-lg p-4 text-xs text-stone-500">
+            <div className="mt-4 bg-chip rounded-lg p-4 text-xs t-muted">
               <p className="font-medium mb-1">{t("naming.baziAnalysis")}</p>
               <p>{a.baziAnalysis.analysis}</p>
               <p className="mt-1">{a.baziAnalysis.analysisEn}</p>
@@ -193,7 +193,7 @@ export default function NamingResultView({
             {r.options.slice(1).map((opt, i) => (
               <ResultCard key={i + 1} opt={opt} i={i + 1} recommended={false} />
             ))}
-            <div className="mt-6 bg-stone-100 rounded-lg p-4 text-xs text-stone-500">
+            <div className="mt-6 bg-chip rounded-lg p-4 text-xs t-muted">
               <p className="font-medium mb-1">{t("naming.baziAnalysis")}</p>
               <p>{r.baziAnalysis.analysis}</p>
               <p className="mt-1">{r.baziAnalysis.analysisEn}</p>

@@ -153,27 +153,27 @@ export default function FaceReadingPage({ params }: Props) {
       <h1 className="text-2xl sm:text-3xl font-bold mb-3 text-center" style={{ color: "var(--accent)" }}>
         {c.heading}
       </h1>
-      <p className="text-sm text-stone-500 text-center mb-8">{c.subtitle}</p>
+      <p className="text-sm t-muted text-center mb-8">{c.subtitle}</p>
       <div className="not-prose max-w-2xl mx-auto mb-6 p-3 rounded-lg" style={{ backgroundColor: "var(--gold-subtle)", borderLeft: "3px solid var(--gold)" }}>
         <p className="text-sm leading-relaxed text-left" style={{ color: "var(--text-body)" }}>{c.directAnswer}</p>
       </div>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-700 mb-3">{c.whatTitle}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed">{c.whatBody}</p>
+        <h2 className="text-lg font-semibold t-body mb-3">{c.whatTitle}</h2>
+        <p className="text-sm t-body leading-relaxed">{c.whatBody}</p>
       </section>
 
       <GuideCTA href="/palm-reading" service="palm-reading" variant="inline" />
 
       <section className="mb-6">
-        <h2 className="text-lg font-semibold text-stone-700 mb-4">{c.featuresTitle}</h2>
+        <h2 className="text-lg font-semibold t-body mb-4">{c.featuresTitle}</h2>
         <div className="space-y-3">
           {features.map((f) => (
             <div key={f.feature} className="card-classic p-3 sm:p-4 flex gap-4">
               <div className="text-xl sm:text-2xl w-10 text-center flex-shrink-0">{f.feature.split(" ")[1] || "◉"}</div>
               <div>
-                <div className="text-sm font-medium text-stone-700">{f.feature}</div>
-                <p className="text-xs text-stone-500 mt-0.5">{f.meaning}</p>
+                <div className="text-sm font-medium t-body">{f.feature}</div>
+                <p className="text-xs t-muted mt-0.5">{f.meaning}</p>
               </div>
             </div>
           ))}
@@ -182,7 +182,7 @@ export default function FaceReadingPage({ params }: Props) {
 
 
       <section className="card-classic p-4 sm:p-6 mb-8 text-center">
-        <p className="text-sm text-stone-600 mb-4">Face reading and palm reading are complementary arts.</p>
+        <p className="text-sm t-body mb-4">Face reading and palm reading are complementary arts.</p>
         <GuideCTA href="/palm-reading" service="palm-reading" />
       </section>
 

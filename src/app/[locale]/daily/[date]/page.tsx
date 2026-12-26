@@ -132,14 +132,14 @@ export default async function DailyHexagramPage({ params }: Props) {
           { name: params.locale === "ru" ? "И-Цзин дня" : params.locale === "ja" ? "今日の易経" : params.locale === "ko" ? "오늘의 주역" : "Daily I Ching", url: pageUrl },
         ]}
       />
-      <p className="text-center text-xs text-stone-400 mb-2">
+      <p className="text-center text-xs t-muted mb-2">
         {formatter.format(new Date(params.date + "T00:00:00Z"))}
       </p>
       <h1 className="text-2xl sm:text-3xl font-bold text-center mb-2" style={{ color: "var(--accent)" }}>
         {h.nameZh}
       </h1>
       <div className="flex items-center justify-center gap-2 mb-6">
-        <p className="text-sm text-stone-500">
+        <p className="text-sm t-muted">
           {h.pinyin} — {mainName}
         </p>
         <SpeakButton text={h.nameZh} />
@@ -147,55 +147,55 @@ export default async function DailyHexagramPage({ params }: Props) {
 
       {/* Judgment */}
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-sm font-semibold text-stone-600 mb-2">
+        <h2 className="text-sm font-semibold t-body mb-2">
           {params.locale === "ru" ? "Суждение" : params.locale === "ja" ? "卦辞" : params.locale === "ko" ? "괘사" : "Judgment"}
         </h2>
-        <p className="text-stone-700 leading-relaxed">{judgmentText}</p>
+        <p className="t-body leading-relaxed">{judgmentText}</p>
         {h.judgment && h.judgment !== judgmentText && (
-          <p className="text-stone-500 text-sm mt-2 italic">{h.judgment}</p>
+          <p className="t-muted text-sm mt-2 italic">{h.judgment}</p>
         )}
       </section>
 
       {/* Advice */}
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-sm font-semibold text-stone-600 mb-2">
+        <h2 className="text-sm font-semibold t-body mb-2">
           {params.locale === "ru" ? "Совет" : params.locale === "ja" ? "助言" : params.locale === "ko" ? "조언" : "Advice"}
         </h2>
-        <p className="text-stone-700 leading-relaxed">{adviceText}</p>
+        <p className="t-body leading-relaxed">{adviceText}</p>
       </section>
 
       {/* Changing Line */}
       {cl && cl.textEn && (
         <section className="card-classic p-4 sm:p-6 mb-6">
-          <h2 className="text-sm font-semibold text-stone-600 mb-2">
+          <h2 className="text-sm font-semibold t-body mb-2">
             {params.locale === "ru" ? "Меняющаяся линия" : params.locale === "ja" ? "変爻" : params.locale === "ko" ? "변효" : "Changing Line"} #{cl.position}
           </h2>
-          <p className="text-stone-700 leading-relaxed">{cl.textEn}</p>
+          <p className="t-body leading-relaxed">{cl.textEn}</p>
         </section>
       )}
 
       {/* Changed Hexagram */}
       {ch && ch.id !== h.id && (
         <section className="card-classic p-4 sm:p-6 mb-6">
-          <h2 className="text-sm font-semibold text-stone-600 mb-3">
+          <h2 className="text-sm font-semibold t-body mb-3">
             {params.locale === "ru" ? "Развитие ситуации" : params.locale === "ja" ? "展開" : params.locale === "ko" ? "전개 방향" : "Where This Is Heading"}
           </h2>
           <p className="text-xl font-bold mb-1" style={{ color: "var(--accent)" }}>{ch.nameZh}</p>
           <div className="flex items-center gap-2 mb-3">
-            <p className="text-sm text-stone-500">{ch.pinyin} — {changedName}</p>
+            <p className="text-sm t-muted">{ch.pinyin} — {changedName}</p>
             <SpeakButton text={ch.nameZh} />
           </div>
-          <p className="text-stone-700 leading-relaxed">{changedJudgment}</p>
+          <p className="t-body leading-relaxed">{changedJudgment}</p>
         </section>
       )}
 
       {/* Article */}
       <section className="card-classic p-4 sm:p-6 mb-6 prose prose-sm max-w-none">
-        <h2 className="text-lg font-semibold text-stone-700 mb-4">
+        <h2 className="text-lg font-semibold t-body mb-4">
           {params.locale === "ru" ? "Толкование дня" : params.locale === "ja" ? "今日の解釈" : params.locale === "ko" ? "오늘의 주역 해석" : "Today's I Ching Interpretation"}
         </h2>
         {generateHexagramArticle(result, params.locale).split("\n\n").map((p, i) => (
-          <p key={i} className="text-stone-600 leading-relaxed mb-3 text-sm">{p}</p>
+          <p key={i} className="t-body leading-relaxed mb-3 text-sm">{p}</p>
         ))}
       </section>
 
@@ -210,8 +210,8 @@ export default async function DailyHexagramPage({ params }: Props) {
       </div>
 
       {/* Link back to today */}
-      <p className="text-center text-xs text-stone-400">
-        <Link href="/" className="hover:text-stone-600 underline">
+      <p className="text-center text-xs t-muted">
+        <Link href="/" className="hover:t-body underline">
           {params.locale === "ru" ? "← Сегодняшняя гексаграмма" : params.locale === "ja" ? "← 今日の卦" : params.locale === "ko" ? "← 오늘의 괘" : "← Today's hexagram"}
         </Link>
       </p>

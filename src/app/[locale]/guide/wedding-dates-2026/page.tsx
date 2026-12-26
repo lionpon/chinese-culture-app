@@ -114,8 +114,8 @@ export default function WeddingDatesGuide({ params: { locale } }: Props) {
   return (
     <article className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-10 prose prose-stone">
       <h1 className="text-2xl sm:text-3xl font-bold">{c.heading}</h1>
-      <p className="text-stone-500 text-sm">{c.subtitle}</p>
-      <hr className="my-6 border-stone-200" />
+      <p className="t-muted text-sm">{c.subtitle}</p>
+      <hr className="my-6 border-chip" />
       <h2>{c.introTitle}</h2><p>{c.introBody}</p>
 
       <GuideToolEmbed tool="dateCheck" eventType="wedding" />
@@ -127,12 +127,12 @@ export default function WeddingDatesGuide({ params: { locale } }: Props) {
       {months.map((m) => (
         <div key={m.name} className="not-prose my-3 card-classic p-3">
           <h3 className="text-sm font-bold text-accent m-0">{m.name}</h3>
-          <ul className="text-sm text-stone-600 mt-2 mb-0">{m.days.map((d) => <li key={d}>{d}</li>)}</ul>
+          <ul className="text-sm t-body mt-2 mb-0">{m.days.map((d) => <li key={d}>{d}</li>)}</ul>
         </div>
       ))}
       <GuideFaq lang={locale} faqs={c.faqs} />
       <GuideCTA href="/calendar" service="calendar" />
-      <hr className="my-6 border-stone-200" /><p className="text-xs text-stone-400">{c.disclaimer}</p>
+      <hr className="my-6 border-chip" /><p className="text-xs t-muted">{c.disclaimer}</p>
 
       <GuideCTA href="/calendar" service="calendar" variant="sticky" />
     </article>

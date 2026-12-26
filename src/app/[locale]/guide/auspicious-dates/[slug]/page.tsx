@@ -113,8 +113,8 @@ export default function AuspiciousDateMonthPage({ params }: { params: { locale: 
       <h1 className="text-2xl sm:text-3xl font-bold">
         {ev.emoji} {fill(ev.title, { month: m.name, year: YEAR })}
       </h1>
-      <p className="text-stone-500 text-sm">{fill(ev.desc, { month: m.name, year: YEAR }).split(" — ")[0]}.</p>
-      <hr className="my-6 border-stone-200" />
+      <p className="t-muted text-sm">{fill(ev.desc, { month: m.name, year: YEAR }).split(" — ")[0]}.</p>
+      <hr className="my-6 border-chip" />
 
       <h2>{ev.introTitle}</h2>
       {ev.intro.map((p, i) => (
@@ -130,7 +130,7 @@ export default function AuspiciousDateMonthPage({ params }: { params: { locale: 
         <p>No especially favorable days this month — the almanac is quiet for {ev.name.toLowerCase()}. Try a neighboring month.</p>
       ) : (
         <>
-          <p className="text-sm text-stone-500">
+          <p className="text-sm t-muted">
             {days.length} days in {m.name} score above the almanac&apos;s baseline for {ev.name.toLowerCase()}.
             Each is rated on its jianchu star, its day-branch, and the lucky gods in charge.
           </p>
@@ -170,7 +170,7 @@ export default function AuspiciousDateMonthPage({ params }: { params: { locale: 
               )}
             </div>
           ))}
-          <p className="text-sm text-stone-500 not-prose">
+          <p className="text-sm t-muted not-prose">
             Your full reading covers all 13 event types, hour-by-hour luck windows, and personal zodiac-clash checks for these dates.
           </p>
         </>
@@ -233,8 +233,8 @@ export default function AuspiciousDateMonthPage({ params }: { params: { locale: 
       }))} />
 
       <GuideCTA href="/calendar" service="calendar" />
-      <hr className="my-6 border-stone-200" />
-      <p className="text-xs text-stone-400">
+      <hr className="my-6 border-chip" />
+      <p className="text-xs t-muted">
         Dates are computed from the traditional Chinese almanac (tongshu). For entertainment purposes only — not professional advice.
       </p>
 

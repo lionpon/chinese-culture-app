@@ -29,11 +29,11 @@ const ELEMENT_COLORS: Record<string, string> = {
 
 function LineCard({ title, titleEn, line }: { title: string; titleEn: string; line: LineAnalysis }) {
   return (
-    <div className="bg-white border border-stone-200 rounded-xl p-4">
+    <div className="bg-white border border-chip rounded-xl p-4">
       <div className="flex items-center justify-between mb-2">
         <div>
-          <h4 className="font-semibold text-stone-800 text-sm">{title}</h4>
-          <p className="text-xs text-stone-400">{titleEn}</p>
+          <h4 className="font-semibold t-pri text-sm">{title}</h4>
+          <p className="text-xs t-muted">{titleEn}</p>
         </div>
         <span
           className="text-xs font-medium px-2 py-0.5 rounded-full"
@@ -42,8 +42,8 @@ function LineCard({ title, titleEn, line }: { title: string; titleEn: string; li
           {QUALITY_LABELS[line.quality]}
         </span>
       </div>
-      <p className="text-sm text-stone-700 mb-1">{line.description}</p>
-      <p className="text-xs text-stone-500">{line.descriptionEn}</p>
+      <p className="text-sm t-body mb-1">{line.description}</p>
+      <p className="text-xs t-muted">{line.descriptionEn}</p>
       {line.classicalRef && (
         <p className="mt-2 text-xs text-accent italic">{line.classicalRef}</p>
       )}
@@ -53,14 +53,14 @@ function LineCard({ title, titleEn, line }: { title: string; titleEn: string; li
 
 function MountBadge({ mount }: { mount: MountAnalysis }) {
   return (
-    <div className="bg-white border border-stone-200 rounded-lg p-3">
+    <div className="bg-white border border-chip rounded-lg p-3">
       <div className="flex items-center justify-between mb-1">
-        <h5 className="text-xs font-semibold text-stone-700">{mount.name}</h5>
+        <h5 className="text-xs font-semibold t-body">{mount.name}</h5>
       </div>
-      <p className="text-xs text-stone-400 mb-1">{mount.nameEn}</p>
-      <span className="text-xs text-stone-500 bg-stone-50 px-2 py-0.5 rounded">{mount.condition}</span>
-      <p className="text-xs text-stone-600 mt-1.5">{mount.meaning}</p>
-      <p className="text-xs text-stone-400">{mount.meaningEn}</p>
+      <p className="text-xs t-muted mb-1">{mount.nameEn}</p>
+      <span className="text-xs t-muted bg-chip px-2 py-0.5 rounded">{mount.condition}</span>
+      <p className="text-xs t-body mt-1.5">{mount.meaning}</p>
+      <p className="text-xs t-muted">{mount.meaningEn}</p>
     </div>
   );
 }
@@ -89,11 +89,11 @@ export default function PalmReadingResultView({ result, isFree: _isFree, purchas
       <div ref={resultRef}>
       {/* 1: Hand Type Banner */}
       <div className="rounded-2xl p-5 text-center" style={{ backgroundColor: bg, border: "1px solid rgba(0,0,0,0.06)" }}>
-        <p className="text-xs text-stone-500 uppercase tracking-wide mb-1">Hand Type · 五行手型</p>
-        <h3 className="text-xl font-bold text-stone-800 mb-1">
-          {h.elementEn} Type <span className="text-base font-normal text-stone-500">({h.element}形手)</span>
+        <p className="text-xs t-muted uppercase tracking-wide mb-1">Hand Type · 五行手型</p>
+        <h3 className="text-xl font-bold t-pri mb-1">
+          {h.elementEn} Type <span className="text-base font-normal t-muted">({h.element}形手)</span>
         </h3>
-        <p className="text-sm text-stone-600">{h.descriptionEn}</p>
+        <p className="text-sm t-body">{h.descriptionEn}</p>
       </div>
 
       {/* 2: Your Story — the narrative synthesis */}
@@ -117,7 +117,7 @@ export default function PalmReadingResultView({ result, isFree: _isFree, purchas
 
       {/* 3: Three Lines — collapsible */}
       <details className="card-classic p-4 cursor-pointer group" open>
-        <summary className="text-sm font-medium text-stone-600 select-none">
+        <summary className="text-sm font-medium t-body select-none">
           ✋ Your Three Main Lines
         </summary>
         <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -142,7 +142,7 @@ export default function PalmReadingResultView({ result, isFree: _isFree, purchas
       {/* 4: Auxiliary Lines — collapsible */}
       {Object.keys(result.auxiliaryLines).length > 0 && (
         <details className="card-classic p-4 cursor-pointer group">
-          <summary className="text-sm font-medium text-stone-600 select-none">
+          <summary className="text-sm font-medium t-body select-none">
             🔍 Deeper Markings
           </summary>
           <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -164,7 +164,7 @@ export default function PalmReadingResultView({ result, isFree: _isFree, purchas
 
       {/* 5: Mounts — collapsible */}
       <details className="card-classic p-4 cursor-pointer group">
-        <summary className="text-sm font-medium text-stone-600 select-none">
+        <summary className="text-sm font-medium t-body select-none">
           🏔️ Nine Palaces · 掌中九宫
         </summary>
         <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -179,11 +179,11 @@ export default function PalmReadingResultView({ result, isFree: _isFree, purchas
         {(["career", "love", "health"] as const).map((key) => {
           const enKey = `${key}En` as keyof typeof result.advice;
           return (
-            <div key={key} className="bg-white border border-stone-200 rounded-xl p-4">
-              <h4 className="text-xs font-semibold text-stone-500 uppercase mb-2">
+            <div key={key} className="bg-white border border-chip rounded-xl p-4">
+              <h4 className="text-xs font-semibold t-muted uppercase mb-2">
                 {key === "career" ? "Career · 事业" : key === "love" ? "Love · 感情" : "Health · 健康"}
               </h4>
-              <p className="text-sm text-stone-700">{result.advice[enKey]}</p>
+              <p className="text-sm t-body">{result.advice[enKey]}</p>
             </div>
           );
         })}

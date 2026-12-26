@@ -34,7 +34,7 @@ function LunarConverterIntro() {
   return (
     <div className="text-center mb-6">
       <h1 className="text-2xl sm:text-3xl font-bold mb-2">🌙 {t("lunarConverter.title")}</h1>
-      <p className="text-stone-500 text-sm leading-relaxed max-w-xl mx-auto">
+      <p className="t-muted text-sm leading-relaxed max-w-xl mx-auto">
         {t("lunarConverter.pageIntro")}
       </p>
     </div>

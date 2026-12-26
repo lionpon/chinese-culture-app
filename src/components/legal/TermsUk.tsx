@@ -3,7 +3,7 @@ export default function TermsUk() {
   return (
     <div className="max-w-2xl mx-auto prose prose-sm prose-stone">
       <h1 className="text-2xl font-bold text-accent">Умови надання послуг</h1>
-      <p className="text-xs text-stone-400">Останнє оновлення: 25 липня 2026 р.</p>
+      <p className="text-xs t-muted">Останнє оновлення: 25 липня 2026 р.</p>
 
       <h2>1. Суть послуги</h2>
       <p>

@@ -30,12 +30,12 @@ export default function GuideFaq({ faqs, lang }: { faqs: { q: string; a: string 
         }}
       />
       <section className="card-classic p-4 sm:p-6 mt-8">
-        <h2 className="text-xl font-semibold text-stone-800 mb-4">{heading}</h2>
+        <h2 className="text-xl font-semibold t-pri mb-4">{heading}</h2>
         <dl className="space-y-4">
           {faqs.map((faq, i) => (
             <div key={i}>
-              <dt className="text-sm font-medium text-stone-700 mb-1">{faq.q}</dt>
-              <dd className="text-sm text-stone-500 leading-relaxed">{faq.a}</dd>
+              <dt className="text-sm font-medium t-body mb-1">{faq.q}</dt>
+              <dd className="text-sm t-muted leading-relaxed">{faq.a}</dd>
             </div>
           ))}
         </dl>

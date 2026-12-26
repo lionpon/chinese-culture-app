@@ -50,7 +50,7 @@ export default function DreamClient({ initialHasFree }: { initialHasFree: boolea
  <h1 className="text-2xl sm:text-3xl font-bold text-accent">
  {t("title")}
  </h1>
- <p className="text-stone-500 mt-2">{t("subtitle")}</p>
+ <p className="t-muted mt-2">{t("subtitle")}</p>
  <p className="text-xs mt-1 inline-block px-3 py-1 rounded badge-accent">
  {t("badge")}
  </p>
@@ -62,7 +62,7 @@ export default function DreamClient({ initialHasFree }: { initialHasFree: boolea
  >
  {/* Dream text area */}
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-2">
+ <label className="block text-sm font-medium t-body mb-2">
  {t("form.dreamLabel")} <span className="text-red-400">*</span>
  </label>
  <textarea
@@ -74,22 +74,22 @@ export default function DreamClient({ initialHasFree }: { initialHasFree: boolea
  placeholder={t("form.dreamPlaceholder")}
  onInvalid={(e) => e.currentTarget.setCustomValidity(tc("validation.inputRequired"))}
  onInput={(e) => e.currentTarget.setCustomValidity("")}
- className="w-full border border-stone-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300 resize-y"
+ className="w-full border border-chip rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300 resize-y"
  onChange={(e) => setCharCount(e.target.value.length)}
  />
- <p className="text-xs text-stone-400 mt-1 text-right">
+ <p className="text-xs t-muted mt-1 text-right">
  {charCount}/2000
  </p>
  </div>
 
  {/* Dream type */}
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-1">
+ <label className="block text-sm font-medium t-body mb-1">
  {t("form.dreamTypeLabel")}
  </label>
  <select
  name="dreamType"
- className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300"
+ className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300"
  >
  <option value="">{t("form.dreamTypeDefault")}</option>
  <option value="normal">{t("form.normal")}</option>
@@ -101,18 +101,18 @@ export default function DreamClient({ initialHasFree }: { initialHasFree: boolea
 
  {/* Focus preference */}
  <div>
- <label className="block text-sm font-medium text-stone-700 mb-1">
+ <label className="block text-sm font-medium t-body mb-1">
  {t("form.focusLabel")}
  </label>
  <select
  name="interpretFocus"
- className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300"
+ className="w-full border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300"
  >
  <option value="both">{t("form.focusBoth")}</option>
  <option value="chinese">{t("form.focusChinese")}</option>
  <option value="freudian">{t("form.focusFreudian")}</option>
  </select>
- <p className="text-xs text-stone-400 mt-1">{t("form.focusHelper")}</p>
+ <p className="text-xs t-muted mt-1">{t("form.focusHelper")}</p>
  </div>
 
  {/* Consent */}
@@ -127,12 +127,12 @@ export default function DreamClient({ initialHasFree }: { initialHasFree: boolea
  />
  <label
  htmlFor="consent"
- className="text-xs text-stone-500 leading-relaxed"
+ className="text-xs t-muted leading-relaxed"
  >
  {t("form.consent")}{" "}
  <Link
  href="/privacy"
- className="underline hover:text-stone-700"
+ className="underline hover:t-body"
  >
  {t("form.consentLink")}
  </Link>
@@ -156,7 +156,7 @@ export default function DreamClient({ initialHasFree }: { initialHasFree: boolea
  <div className="text-center mt-6">
  <Link
  href="/guide/dream-meaning"
- className="text-xs text-stone-400 hover:text-stone-600 underline"
+ className="text-xs t-muted hover:t-body underline"
  >
  {t("learnMore")}
  </Link>

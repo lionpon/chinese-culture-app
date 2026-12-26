@@ -63,7 +63,7 @@ export default async function InsightArticlePage({ params }: Props) {
       {/* GEO 直接回答段：AI 引擎摘引用用，首屏可见 */}
       <div className="space-y-3 mb-6">
         {introParas.map((p, i) => (
-          <p key={i} className="text-[15px] sm:text-base leading-relaxed text-stone-700">{p}</p>
+          <p key={i} className="text-[15px] sm:text-base leading-relaxed t-body">{p}</p>
         ))}
       </div>
 
@@ -71,7 +71,7 @@ export default async function InsightArticlePage({ params }: Props) {
         <section key={i} className="mb-6">
           <h2 className="text-lg sm:text-xl font-semibold mb-2">{s.h}</h2>
           {s.p.map((p, j) => (
-            <p key={j} className="text-[15px] sm:text-base leading-relaxed text-stone-700 mb-2">{p}</p>
+            <p key={j} className="text-[15px] sm:text-base leading-relaxed t-body mb-2">{p}</p>
           ))}
         </section>
       ))}
@@ -102,7 +102,7 @@ export default async function InsightArticlePage({ params }: Props) {
           {faqs.map((f, i) => (
             <div key={i}>
               <p className="text-sm font-medium">{f.q}</p>
-              <p className="text-sm text-stone-600 leading-relaxed">{f.a}</p>
+              <p className="text-sm t-body leading-relaxed">{f.a}</p>
             </div>
           ))}
         </div>
@@ -117,7 +117,7 @@ export default async function InsightArticlePage({ params }: Props) {
 
       <GuideCTA href="/calendar" service="calendar" />
 
-      <p className="text-xs text-stone-400 mt-6">For entertainment purposes only. Dates and readings are computed from the traditional Chinese almanac and zodiac tradition.</p>
+      <p className="text-xs t-muted mt-6">For entertainment purposes only. Dates and readings are computed from the traditional Chinese almanac and zodiac tradition.</p>
       <FAQSchema questions={faqs.map(f => ({ question: f.q, answer: f.a }))} />
     </article>
   );

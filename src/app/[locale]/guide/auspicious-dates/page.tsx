@@ -173,11 +173,11 @@ export default function AuspiciousDatesGuide({ params: { locale } }: Props) {
   return (
     <article className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-10 prose prose-stone">
       <h1 className="text-2xl sm:text-3xl font-bold">{c.heading}</h1>
-      <p className="text-stone-500 text-sm">{c.subtitle}</p>
+      <p className="t-muted text-sm">{c.subtitle}</p>
       <div className="not-prose my-4 p-3 rounded-lg" style={{ backgroundColor: "var(--gold-subtle)", borderLeft: "3px solid var(--gold)" }}>
         <p className="text-sm leading-relaxed" style={{ color: "var(--text-body)" }}>{c.directAnswer}</p>
       </div>
-      <hr className="my-6 border-stone-200" />
+      <hr className="my-6 border-chip" />
 
       <h2>{c.whyTitle}</h2>
       <p>{c.whyBody1}</p>
@@ -211,7 +211,7 @@ export default function AuspiciousDatesGuide({ params: { locale } }: Props) {
       {locale === "en" && (
         <>
           <h2>2027 Date Guides, Month by Month</h2>
-          <p className="text-sm text-stone-500">
+          <p className="text-sm t-muted">
             Complete guides for every month of {YEAR}, computed day by day from the traditional almanac — 13 event types, from weddings to business openings.
           </p>
           <p className="text-xs font-medium not-prose mb-2" style={{ color: "var(--gold)" }}>💍 Wedding — every month:</p>
@@ -250,8 +250,8 @@ export default function AuspiciousDatesGuide({ params: { locale } }: Props) {
         <Link href="/calendar" className="inline-block px-6 py-3 rounded-xl text-white font-medium" style={{ backgroundColor: "var(--accent)" }}>{c.cta}</Link>
       </div>
 
-      <hr className="my-6 border-stone-200" />
-      <p className="text-xs text-stone-400">{c.disclaimer}</p>
+      <hr className="my-6 border-chip" />
+      <p className="text-xs t-muted">{c.disclaimer}</p>
 
       <GuideCTA href="/calendar" service="calendar" variant="sticky" />
     </article>

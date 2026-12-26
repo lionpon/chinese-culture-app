@@ -162,8 +162,8 @@ export default function IChingGuide({ params: { locale } }: Props) {
   return (
     <article className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-10 prose prose-stone">
       <h1 className="text-2xl sm:text-3xl font-bold">{c.heading}</h1>
-      <p className="text-stone-500 text-sm">{c.subtitle}</p>
-      <hr className="my-6 border-stone-200" />
+      <p className="t-muted text-sm">{c.subtitle}</p>
+      <hr className="my-6 border-chip" />
 
       <h2>{c.whatTitle}</h2>
       <p>{c.whatBody1}</p>
@@ -182,7 +182,7 @@ export default function IChingGuide({ params: { locale } }: Props) {
 
       <h2>{c.baguaTitle}</h2>
       <table className="w-full text-sm border-collapse not-prose my-4">
-        <thead><tr className="border-b border-stone-200"><th className="text-left py-2 pr-4">{c.baguaNameH}</th><th className="text-left py-2 pr-4">{c.baguaChinese}</th><th className="text-left py-2 pr-4">{c.baguaNatureH}</th><th className="text-left py-2">{c.baguaSymbolH}</th></tr></thead>
+        <thead><tr className="border-b border-chip"><th className="text-left py-2 pr-4">{c.baguaNameH}</th><th className="text-left py-2 pr-4">{c.baguaChinese}</th><th className="text-left py-2 pr-4">{c.baguaNatureH}</th><th className="text-left py-2">{c.baguaSymbolH}</th></tr></thead>
         <tbody>
           {c.baguaNames.map((name, i) => (
             <tr key={name} className="border-b border-stone-100">
@@ -213,8 +213,8 @@ export default function IChingGuide({ params: { locale } }: Props) {
         </Link>
       </div>
 
-      <hr className="my-6 border-stone-200" />
-      <p className="text-xs text-stone-400">{c.disclaimer}</p>
+      <hr className="my-6 border-chip" />
+      <p className="text-xs t-muted">{c.disclaimer}</p>
     </article>
   );
 }

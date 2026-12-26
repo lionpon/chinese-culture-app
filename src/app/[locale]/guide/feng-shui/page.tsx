@@ -138,30 +138,30 @@ export default function FengShuiPage({ params }: Props) {
       <h1 className="text-2xl sm:text-3xl font-bold mb-3 text-center" style={{ color: "var(--accent)" }}>
         {c.heading}
       </h1>
-      <p className="text-sm text-stone-500 text-center mb-8">{c.subtitle}</p>
+      <p className="text-sm t-muted text-center mb-8">{c.subtitle}</p>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-700 mb-3">{c.whatTitle}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed">{c.whatBody}</p>
+        <h2 className="text-lg font-semibold t-body mb-3">{c.whatTitle}</h2>
+        <p className="text-sm t-body leading-relaxed">{c.whatBody}</p>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-700 mb-3">{c.baguaTitle}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed">{c.baguaBody}</p>
+        <h2 className="text-lg font-semibold t-body mb-3">{c.baguaTitle}</h2>
+        <p className="text-sm t-body leading-relaxed">{c.baguaBody}</p>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-700 mb-3">{c.homeTitle}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed whitespace-pre-line">{c.homeBody}</p>
+        <h2 className="text-lg font-semibold t-body mb-3">{c.homeTitle}</h2>
+        <p className="text-sm t-body leading-relaxed whitespace-pre-line">{c.homeBody}</p>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-700 mb-3">{c.officeTitle}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed">{c.officeBody}</p>
+        <h2 className="text-lg font-semibold t-body mb-3">{c.officeTitle}</h2>
+        <p className="text-sm t-body leading-relaxed">{c.officeBody}</p>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-8 text-center">
-        <p className="text-sm text-stone-600 mb-4">Apply Feng Shui principles starting with the right timing.</p>
+        <p className="text-sm t-body mb-4">Apply Feng Shui principles starting with the right timing.</p>
         <Link href={c.ctaLink} className="inline-block px-5 py-2.5 rounded-xl text-sm font-medium btn-primary">
           {c.cta} →
         </Link>

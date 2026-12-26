@@ -129,48 +129,48 @@ export default function LuckyNumbersPage({ params }: Props) {
       <h1 className="text-2xl sm:text-3xl font-bold mb-3 text-center" style={{ color: "var(--accent)" }}>
         {c.heading}
       </h1>
-      <p className="text-sm text-stone-500 text-center mb-8">{c.subtitle}</p>
+      <p className="text-sm t-muted text-center mb-8">{c.subtitle}</p>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-700 mb-3">{c.whyTitle}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed">{c.whyBody}</p>
+        <h2 className="text-lg font-semibold t-body mb-3">{c.whyTitle}</h2>
+        <p className="text-sm t-body leading-relaxed">{c.whyBody}</p>
       </section>
 
       <section className="mb-6">
-        <h2 className="text-lg font-semibold text-stone-700 mb-4">{c.luckyTitle}</h2>
+        <h2 className="text-lg font-semibold t-body mb-4">{c.luckyTitle}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
           {lucky.map((n) => (
             <div key={n.num} className="card-classic p-4 text-center">
               <div className="text-3xl font-bold mb-1" style={{ color: "var(--accent)" }}>{n.num}</div>
-              <div className="text-sm font-medium text-stone-700">{n.zh} ({n.pinyin})</div>
-              <div className="text-xs text-stone-400 mt-1">→ {n.soundsLike}</div>
-              <p className="text-xs text-stone-500 mt-2 leading-relaxed">{n.meaning}</p>
+              <div className="text-sm font-medium t-body">{n.zh} ({n.pinyin})</div>
+              <div className="text-xs t-muted mt-1">→ {n.soundsLike}</div>
+              <p className="text-xs t-muted mt-2 leading-relaxed">{n.meaning}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-700 mb-3">{c.unluckyTitle}</h2>
+        <h2 className="text-lg font-semibold t-body mb-3">{c.unluckyTitle}</h2>
         {unlucky.map((n) => (
           <div key={n.num} className="flex items-start gap-3">
             <div className="text-2xl font-bold text-red-500">{n.num}</div>
             <div>
-              <div className="text-sm font-medium text-stone-700">{n.zh} ({n.pinyin}) → {n.soundsLike}</div>
-              <p className="text-xs text-stone-500">{n.meaning}</p>
+              <div className="text-sm font-medium t-body">{n.zh} ({n.pinyin}) → {n.soundsLike}</div>
+              <p className="text-xs t-muted">{n.meaning}</p>
             </div>
           </div>
         ))}
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
-        <h2 className="text-lg font-semibold text-stone-700 mb-3">{c.comboTitle}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed">{c.comboBody}</p>
+        <h2 className="text-lg font-semibold t-body mb-3">{c.comboTitle}</h2>
+        <p className="text-sm t-body leading-relaxed">{c.comboBody}</p>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-8">
-        <h2 className="text-lg font-semibold text-stone-700 mb-3">{c.findTitle}</h2>
-        <p className="text-sm text-stone-600 leading-relaxed mb-4">{c.findBody}</p>
+        <h2 className="text-lg font-semibold t-body mb-3">{c.findTitle}</h2>
+        <p className="text-sm t-body leading-relaxed mb-4">{c.findBody}</p>
         <Link href="/naming" className="inline-block px-5 py-2.5 rounded-xl text-sm font-medium btn-primary">
           {c.cta} →
         </Link>

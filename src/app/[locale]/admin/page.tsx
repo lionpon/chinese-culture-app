@@ -128,7 +128,7 @@ function DailySocialPosts({ token }: { token: string }) {
                         )}
                         <button
                           onClick={() => copy(text, labelKey)}
-                          className="text-xs px-2 py-0.5 rounded bg-stone-200 hover:bg-stone-300 t-body transition-colors"
+                          className="text-xs px-2 py-0.5 rounded bg-chip hover:bg-chip-strong t-body transition-colors"
                         >
                           {copied === labelKey ? "Copied!" : "Copy"}
                         </button>
@@ -235,7 +235,7 @@ export default function AdminDashboard() {
             className={`px-3 py-1 text-sm rounded-lg transition-colors ${
               locale === val
                 ? "bg-amber-500 text-white"
-                : "bg-chip t-body hover:bg-stone-200"
+                : "bg-chip t-body hover:bg-chip-strong"
             }`}
           >
             {label}

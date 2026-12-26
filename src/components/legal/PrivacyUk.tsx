@@ -3,7 +3,7 @@ export default function PrivacyUk() {
   return (
     <div className="max-w-2xl mx-auto prose prose-sm prose-stone">
       <h1 className="text-2xl font-bold text-accent">Політика конфіденційності</h1>
-      <p className="text-xs text-stone-400">Останнє оновлення: 25 липня 2026 р.</p>
+      <p className="text-xs t-muted">Останнє оновлення: 25 липня 2026 р.</p>
 
       <h2>1. Хто ми</h2>
       <p>
@@ -219,7 +219,7 @@ export default function PrivacyUk() {
         <strong>Електронна пошта:</strong> contact@culture-of-china.com<br />
         <strong>Час відповіді:</strong> протягом 10 днів для користувачів у Кореї (PIPA), 2 тижнів для користувачів у Японії (APPI), 30 днів для всіх інших користувачів (GDPR).
       </p>
-      <p className="text-xs text-stone-400 mt-6 border-t border-stone-200 pt-4">
+      <p className="text-xs t-muted mt-6 border-t border-chip pt-4">
         Chinese Culture Studio — контролер даних. Хостинг Render (Орегон, США), база даних Supabase PostgreSQL (US-East).
       </p>
     </div>

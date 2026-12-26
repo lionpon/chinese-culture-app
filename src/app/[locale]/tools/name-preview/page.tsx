@@ -108,8 +108,8 @@ export default function NamePreviewPage() {
             <div className="mt-4 space-y-2">
               {[1, 2, 3, 4].map(i => (
                 <div key={i} className="bg-chip/80 rounded-xl p-4 border border-dashed border-chip flex items-center gap-3 opacity-50">
-                  <div className="w-16 h-8 bg-stone-200 rounded animate-pulse" />
-                  <div className="w-24 h-4 bg-stone-200 rounded animate-pulse" />
+                  <div className="w-16 h-8 bg-chip rounded animate-pulse" />
+                  <div className="w-24 h-4 bg-chip rounded animate-pulse" />
                   <span className="ml-auto text-xs t-muted">🔒</span>
                 </div>
               ))}

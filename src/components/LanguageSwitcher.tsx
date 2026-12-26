@@ -21,39 +21,39 @@ export default function LanguageSwitcher() {
     <span className="flex items-center gap-1 text-xs font-medium">
       <button
         onClick={() => switchTo("en")}
-        className={`hover:text-stone-800 transition-colors ${locale === "en" ? "text-stone-800 font-bold" : "text-stone-400"}`}
+        className={`hover:t-pri transition-colors ${locale === "en" ? "t-pri font-bold" : "t-muted"}`}
         aria-label="Switch to English"
       >
         EN
       </button>
-      <span className="text-stone-400">|</span>
+      <span className="t-muted">|</span>
       <button
         onClick={() => switchTo("ru")}
-        className={`hover:text-stone-800 transition-colors ${locale === "ru" ? "text-stone-800 font-bold" : "text-stone-400"}`}
+        className={`hover:t-pri transition-colors ${locale === "ru" ? "t-pri font-bold" : "t-muted"}`}
         aria-label="Переключить на русский"
       >
         RU
       </button>
-      <span className="text-stone-400">|</span>
+      <span className="t-muted">|</span>
       <button
         onClick={() => switchTo("ja")}
-        className={`hover:text-stone-800 transition-colors ${locale === "ja" ? "text-stone-800 font-bold" : "text-stone-400"}`}
+        className={`hover:t-pri transition-colors ${locale === "ja" ? "t-pri font-bold" : "t-muted"}`}
         aria-label="日本語に切り替え"
       >
         JA
       </button>
-      <span className="text-stone-400">|</span>
+      <span className="t-muted">|</span>
       <button
         onClick={() => switchTo("ko")}
-        className={`hover:text-stone-800 transition-colors ${locale === "ko" ? "text-stone-800 font-bold" : "text-stone-400"}`}
+        className={`hover:t-pri transition-colors ${locale === "ko" ? "t-pri font-bold" : "t-muted"}`}
         aria-label="한국어로 전환"
       >
         KO
       </button>
-      <span className="text-stone-400">|</span>
+      <span className="t-muted">|</span>
       <button
         onClick={() => switchTo("uk")}
-        className={`hover:text-stone-800 transition-colors ${locale === "uk" ? "text-stone-800 font-bold" : "text-stone-400"}`}
+        className={`hover:t-pri transition-colors ${locale === "uk" ? "t-pri font-bold" : "t-muted"}`}
         aria-label="Перемкнути на українську"
       >
         UA

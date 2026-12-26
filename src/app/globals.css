@@ -249,3 +249,4 @@ select:focus {
 .bg-chip { background: var(--bg-surface); border: 1px solid var(--border-subtle); }
 .border-chip { border-color: var(--border-medium); }
 .input-dark { background: var(--bg-deep); border: 1px solid var(--border-medium); color: var(--text-primary); }
+.bg-chip-strong { background: var(--bg-surface-hover); }

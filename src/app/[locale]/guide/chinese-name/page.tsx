@@ -151,8 +151,8 @@ export default function ChineseNameGuide({ params: { locale } }: Props) {
   return (
     <article className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-10 prose prose-stone">
       <h1 className="text-2xl sm:text-3xl font-bold">{c.heading}</h1>
-      <p className="text-stone-500 text-sm">{c.subtitle}</p>
-      <hr className="my-6 border-stone-200" />
+      <p className="t-muted text-sm">{c.subtitle}</p>
+      <hr className="my-6 border-chip" />
 
       <h2>{c.whyTitle}</h2>
       <p>{c.whyBody1}</p>
@@ -187,8 +187,8 @@ export default function ChineseNameGuide({ params: { locale } }: Props) {
         <Link href="/naming" className="inline-block px-6 py-3 rounded-xl text-white font-medium" style={{ backgroundColor: "var(--accent)" }}>{c.cta}</Link>
       </div>
 
-      <hr className="my-6 border-stone-200" />
-      <p className="text-xs text-stone-400">{c.disclaimer}</p>
+      <hr className="my-6 border-chip" />
+      <p className="text-xs t-muted">{c.disclaimer}</p>
     </article>
   );
 }

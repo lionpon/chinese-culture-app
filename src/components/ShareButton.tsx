@@ -31,7 +31,7 @@ export default function ShareButton() {
   return (
     <button
       onClick={handleShare}
-      className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-stone-500 hover:text-stone-800 transition-colors"
+      className="inline-flex items-center gap-1.5 text-xs sm:text-sm t-muted hover:t-pri transition-colors"
       title={t("share.tooltip")}
     >
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -156,8 +156,8 @@ export default function IChingBeginnerGuide({ params: { locale } }: Props) {
   return (
     <article className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-10 prose prose-stone">
       <h1 className="text-2xl sm:text-3xl font-bold">{c.heading}</h1>
-      <p className="text-stone-500 text-sm">{c.subtitle}</p>
-      <hr className="my-6 border-stone-200" />
+      <p className="t-muted text-sm">{c.subtitle}</p>
+      <hr className="my-6 border-chip" />
 
       <h2>{c.whatTitle}</h2>
       <p>{c.whatBody}</p>
@@ -195,8 +195,8 @@ export default function IChingBeginnerGuide({ params: { locale } }: Props) {
 
       <GuideCTA href="/divination" service="divination" />
 
-      <hr className="my-6 border-stone-200" />
-      <p className="text-xs text-stone-400">{c.disclaimer}</p>
+      <hr className="my-6 border-chip" />
+      <p className="text-xs t-muted">{c.disclaimer}</p>
 
       <GuideCTA href="/divination" service="divination" variant="sticky" />
     </article>

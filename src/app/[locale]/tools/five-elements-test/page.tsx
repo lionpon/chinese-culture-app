@@ -128,7 +128,7 @@ export default function FiveElementsTestPage() {
             <div
               key={i}
               className={`w-2 h-2 rounded-full transition-colors ${
-                i < currentQ ? "bg-green-400" : i === currentQ ? "bg-accent" : "bg-stone-200"
+                i < currentQ ? "bg-green-400" : i === currentQ ? "bg-accent" : "bg-chip"
               }`}
             />
           ))}

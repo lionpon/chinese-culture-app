@@ -118,15 +118,15 @@ function PredictionCard({ p, u, locale }: { p: MatchPrediction; u: typeof UI.en;
   return (
     <div className="card-classic p-4">
       <div className="flex items-center justify-between mb-2">
-        <div className="text-sm font-semibold text-stone-700">
-          {p.match.home} <span className="text-stone-400 text-xs">vs</span> {p.match.away}
+        <div className="text-sm font-semibold t-body">
+          {p.match.home} <span className="t-muted text-xs">vs</span> {p.match.away}
         </div>
         {hasResult ? (
-          <span className="text-xs font-bold text-stone-600">
+          <span className="text-xs font-bold t-body">
             {p.match.result!.home} - {p.match.result!.away}
           </span>
         ) : (
-          <span className="text-xs text-stone-400">{u.pendingLabel}</span>
+          <span className="text-xs t-muted">{u.pendingLabel}</span>
         )}
       </div>
 
@@ -136,7 +136,7 @@ function PredictionCard({ p, u, locale }: { p: MatchPrediction; u: typeof UI.en;
         </div>
         <div>
           <div className="text-sm font-medium" style={{ color: "var(--accent)" }}>{p.hexagram.nameEn}</div>
-          <div className="text-xs text-stone-400">{p.hexagram.nameZh} - {p.hexagram.pinyin}</div>
+          <div className="text-xs t-muted">{p.hexagram.nameZh} - {p.hexagram.pinyin}</div>
         </div>
       </div>
 
@@ -153,8 +153,8 @@ function PredictionCard({ p, u, locale }: { p: MatchPrediction; u: typeof UI.en;
         )}
       </div>
 
-      <p className="text-xs text-stone-500 italic mb-1">&ldquo;{p.hexagram.judgmentEn}&rdquo;</p>
-      <p className="text-xs text-stone-600">{p.footballInterpretation}</p>
+      <p className="text-xs t-muted italic mb-1">&ldquo;{p.hexagram.judgmentEn}&rdquo;</p>
+      <p className="text-xs t-body">{p.footballInterpretation}</p>
     </div>
   );
 }
@@ -196,24 +196,24 @@ export default function WorldCupPage({ params }: Props) {
       {/* Accuracy Stats */}
       {stats.total > 0 && (
         <div className="card-classic p-4 sm:p-5 mb-6">
-          <h2 className="text-sm font-semibold text-stone-700 mb-3 text-center">{u.accuracyTitle}</h2>
+          <h2 className="text-sm font-semibold t-body mb-3 text-center">{u.accuracyTitle}</h2>
           <div className="flex items-center justify-center gap-4 sm:gap-8 mb-3">
             <div className="text-center">
               <p className="text-2xl sm:text-3xl font-bold" style={{ color: stats.percentage >= 50 ? "var(--jade)" : "var(--accent)" }}>{stats.percentage}%</p>
-              <p className="text-xs text-stone-400">{stats.correct}/{stats.total}</p>
+              <p className="text-xs t-muted">{stats.correct}/{stats.total}</p>
             </div>
             <div className="flex gap-3 text-xs">
               <div className="text-center">
                 <p className="font-semibold" style={{ color: "var(--accent)" }}>{stats.byPrediction.home.correct}/{stats.byPrediction.home.total}</p>
-                <p className="text-stone-400">{u.homeWins}</p>
+                <p className="t-muted">{u.homeWins}</p>
               </div>
               <div className="text-center">
                 <p className="font-semibold text-blue-600">{stats.byPrediction.away.correct}/{stats.byPrediction.away.total}</p>
-                <p className="text-stone-400">{u.awayWins}</p>
+                <p className="t-muted">{u.awayWins}</p>
               </div>
               <div className="text-center">
-                <p className="font-semibold text-stone-500">{stats.byPrediction.draw.correct}/{stats.byPrediction.draw.total}</p>
-                <p className="text-stone-400">{u.drawLabel}</p>
+                <p className="font-semibold t-muted">{stats.byPrediction.draw.correct}/{stats.byPrediction.draw.total}</p>
+                <p className="t-muted">{u.drawLabel}</p>
               </div>
             </div>
           </div>
@@ -224,45 +224,45 @@ export default function WorldCupPage({ params }: Props) {
 
       <div className="text-center mb-8">
         <h1 className="text-2xl sm:text-4xl font-bold mb-3" style={{ color: "var(--accent)" }}>{u.hero}</h1>
-        <p className="text-sm sm:text-base text-stone-500 max-w-2xl mx-auto">{u.subtitle}</p>
-        <p className="text-xs text-stone-400 mt-4 max-w-xl mx-auto">{u.intro}</p>
+        <p className="text-sm sm:text-base t-muted max-w-2xl mx-auto">{u.subtitle}</p>
+        <p className="text-xs t-muted mt-4 max-w-xl mx-auto">{u.intro}</p>
       </div>
 
       <section className="mb-8">
-        <h2 className="text-lg font-semibold text-stone-700 mb-4">{u.todayLabel} — {today}</h2>
+        <h2 className="text-lg font-semibold t-body mb-4">{u.todayLabel} — {today}</h2>
         {todayPredictions.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {todayPredictions.map((p) => <PredictionCard key={p.match.id} p={p} u={u} locale={locale} />)}
           </div>
         ) : (
-          <div className="card-classic p-6 text-center text-sm text-stone-400">{u.noMatches}</div>
+          <div className="card-classic p-6 text-center text-sm t-muted">{u.noMatches}</div>
         )}
       </section>
 
       <section className="mb-8">
-        <h2 className="text-lg font-semibold text-stone-700 mb-4">{u.groupsLabel}</h2>
+        <h2 className="text-lg font-semibold t-body mb-4">{u.groupsLabel}</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
           {GROUPS.map((g) => (
             <div key={g.name} className="card-classic p-3">
-              <div className="text-sm font-semibold text-stone-700 mb-2">{u.groupLabel} {g.name}</div>
-              {g.teams.map((t) => <div key={t} className="text-xs text-stone-600">{t}</div>)}
+              <div className="text-sm font-semibold t-body mb-2">{u.groupLabel} {g.name}</div>
+              {g.teams.map((t) => <div key={t} className="text-xs t-body">{t}</div>)}
             </div>
           ))}
         </div>
       </section>
 
       <section className="mb-8">
-        <h2 className="text-lg font-semibold text-stone-700 mb-4">{u.upcomingLabel}</h2>
+        <h2 className="text-lg font-semibold t-body mb-4">{u.upcomingLabel}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {upcoming.map((m) => <PredictionCard key={m.id} p={predictMatch(m)} u={u} locale={locale} />)}
         </div>
       </section>
 
       <section className="mb-8">
-        <h2 className="text-lg font-semibold text-stone-700 mb-4">{u.fullScheduleLabel}</h2>
+        <h2 className="text-lg font-semibold t-body mb-4">{u.fullScheduleLabel}</h2>
         {dateEntries.map(([date, matches]) => (
           <div key={date} className="mb-6">
-            <h3 className="text-sm font-medium text-stone-500 mb-3 sticky top-14 bg-stone-50 py-1">{date}</h3>
+            <h3 className="text-sm font-medium t-muted mb-3 sticky top-14 bg-chip py-1">{date}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {matches.map((m) => <PredictionCard key={m.id} p={predictMatch(m)} u={u} locale={locale} />)}
             </div>
@@ -271,8 +271,8 @@ export default function WorldCupPage({ params }: Props) {
       </section>
 
       <section className="card-classic p-5 text-center mb-8">
-        <h2 className="text-lg font-semibold text-stone-700 mb-2">{u.cta}</h2>
-        <p className="text-sm text-stone-500 mb-4">{u.ctaText}</p>
+        <h2 className="text-lg font-semibold t-body mb-2">{u.cta}</h2>
+        <p className="text-sm t-muted mb-4">{u.ctaText}</p>
         <Link href="/divination" className="inline-block px-6 py-3 rounded-xl text-sm font-medium btn-primary">
           {u.cta} &rarr;
         </Link>
@@ -282,7 +282,7 @@ export default function WorldCupPage({ params }: Props) {
         <EmailCaptureForm source="divination" />
       </div>
 
-      <p className="text-center text-xs text-stone-400 mb-8">{u.disclaimer}</p>
+      <p className="text-center text-xs t-muted mb-8">{u.disclaimer}</p>
 
       <GuideCTA href="/divination" service="divination" variant="sticky" />
     </div>

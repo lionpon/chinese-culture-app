@@ -73,7 +73,7 @@ export default function BaziChartCard({ data }: { data: BaziChartData }) {
 
   return (
     <div className="mb-3">
-      <p className="text-xs font-medium text-stone-500 mb-2">{t("chart.title")}</p>
+      <p className="text-xs font-medium t-muted mb-2">{t("chart.title")}</p>
 
       {pillars.length === 4 && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">

@@ -26,15 +26,15 @@ function DayCard({ day, isLocked }: { day: CalendarResult["auspiciousDays"][0]; 
           </span>
         )}
       </div>
-      <p className="text-sm text-stone-500 mb-3">{day.lunarDate}</p>
+      <p className="text-sm t-muted mb-3">{day.lunarDate}</p>
       <div style={lockedStyle}>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 text-sm">
           <div>
-            <p className="text-stone-400 text-xs">Heavenly Stems & Branches</p>
+            <p className="t-muted text-xs">Heavenly Stems & Branches</p>
             <p>{day.ganzhi ? `${day.ganzhi.year} ${day.ganzhi.month} ${day.ganzhi.day}` : "—"}</p>
           </div>
           <div>
-            <p className="text-stone-400 text-xs">Jianchu / Constellation</p>
+            <p className="t-muted text-xs">Jianchu / Constellation</p>
             <p>{day.jianchu ? `${day.jianchu} / ${day.constellation}` : "—"}</p>
           </div>
         </div>
@@ -45,9 +45,9 @@ function DayCard({ day, isLocked }: { day: CalendarResult["auspiciousDays"][0]; 
             <p className="text-xs mt-0.5 opacity-60 text-accent">{day.suitableEn?.join(" / ") || ""}</p>
           </div>
           <div>
-            <p className="text-stone-500 text-xs font-medium">Unsuitable 忌</p>
-            <p className="text-stone-600">{day.unsuitable?.join("、") || "—"}</p>
-            <p className="text-stone-500/60 text-xs mt-0.5">{day.unsuitableEn?.join(" / ") || ""}</p>
+            <p className="t-muted text-xs font-medium">Unsuitable 忌</p>
+            <p className="t-body">{day.unsuitable?.join("、") || "—"}</p>
+            <p className="t-muted/60 text-xs mt-0.5">{day.unsuitableEn?.join(" / ") || ""}</p>
           </div>
         </div>
         <p className="mt-2 text-xs text-accent">
@@ -62,7 +62,7 @@ function DayCard({ day, isLocked }: { day: CalendarResult["auspiciousDays"][0]; 
                 title={`${h.label} (${h.labelEn}) — ${h.auspicious ? "Auspicious" : "Inauspicious"}`}>
                 {h.label} <span className="opacity-60">{h.time}</span>
               </span>
-            )) || <span className="text-xs text-stone-400">—</span>}
+            )) || <span className="text-xs t-muted">—</span>}
           </div>
         </div>
       </div>

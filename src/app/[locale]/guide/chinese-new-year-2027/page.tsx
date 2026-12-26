@@ -194,8 +194,8 @@ export default function ChineseNewYear2027Guide({ params: { locale } }: Props) {
   return (
     <article className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-10 prose prose-stone">
       <h1 className="text-2xl sm:text-3xl font-bold">{c.heading}</h1>
-      <p className="text-stone-500 text-sm">{c.subtitle}</p>
-      <hr className="my-6 border-stone-200" />
+      <p className="t-muted text-sm">{c.subtitle}</p>
+      <hr className="my-6 border-chip" />
 
       <h2>{c.whenTitle}</h2>
       <p dangerouslySetInnerHTML={{ __html: c.whenBody1 }} />
@@ -227,7 +227,7 @@ export default function ChineseNewYear2027Guide({ params: { locale } }: Props) {
         {predictions.map((p) => (
           <div key={p.sign} className="card-classic p-3 text-sm">
             <p className="font-bold text-accent">{p.sign}</p>
-            <p className="text-xs text-stone-500 mt-1">{p.forecast}</p>
+            <p className="text-xs t-muted mt-1">{p.forecast}</p>
           </div>
         ))}
       </div>
@@ -249,8 +249,8 @@ export default function ChineseNewYear2027Guide({ params: { locale } }: Props) {
         <Link href="/divination" className="inline-block px-6 py-3 rounded-xl text-white font-medium" style={{ backgroundColor: "var(--accent)" }}>{c.cta}</Link>
       </div>
 
-      <hr className="my-6 border-stone-200" />
-      <p className="text-xs text-stone-400">{c.disclaimer}</p>
+      <hr className="my-6 border-chip" />
+      <p className="text-xs t-muted">{c.disclaimer}</p>
 
       <GuideCTA href="/divination" service="divination" variant="sticky" />
     </article>

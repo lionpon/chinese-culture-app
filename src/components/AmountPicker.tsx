@@ -32,7 +32,7 @@ export default function AmountPicker({ value, onChange }: Props) {
 
   return (
     <div>
-      <label className="block text-sm font-medium text-stone-700 mb-2">
+      <label className="block text-sm font-medium t-body mb-2">
         {t("amount.label")}
       </label>
       <div className="flex flex-wrap gap-2 mb-2">
@@ -44,7 +44,7 @@ export default function AmountPicker({ value, onChange }: Props) {
             className={`px-4 py-2 rounded-lg text-sm border transition-colors ${
               !customMode && value === amt
                 ? "border-accent bg-accent-muted text-accent font-medium"
-                : "border-stone-200 text-stone-600 hover:border-stone-300"
+                : "border-chip t-body hover:border-chip"
             }`}
           >
             ${amt}
@@ -56,7 +56,7 @@ export default function AmountPicker({ value, onChange }: Props) {
           className={`px-4 py-2 rounded-lg text-sm border transition-colors ${
             customMode
               ? "border-accent bg-accent-muted text-accent font-medium"
-              : "border-stone-200 text-stone-600 hover:border-stone-300"
+              : "border-chip t-body hover:border-chip"
           }`}
         >
           {t("amount.custom")}
@@ -69,7 +69,7 @@ export default function AmountPicker({ value, onChange }: Props) {
           max={100}
           value={value}
           onChange={(e) => onChange(Math.max(1, parseInt(e.target.value) || 1))}
-          className="w-24 border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300"
+          className="w-24 border border-chip rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-300"
           placeholder={t("amount.placeholder")}
         />
       )}

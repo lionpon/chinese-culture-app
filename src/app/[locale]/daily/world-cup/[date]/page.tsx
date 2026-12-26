@@ -71,23 +71,23 @@ function MatchCard({ p, locale }: { p: MatchPrediction; locale: string }) {
   return (
     <div className="card-classic p-4">
       <div className="flex items-center justify-between mb-2">
-        <div className="text-sm font-semibold text-stone-700">
-          {p.match.home} <span className="text-stone-400 text-xs">{u.vs}</span> {p.match.away}
+        <div className="text-sm font-semibold t-body">
+          {p.match.home} <span className="t-muted text-xs">{u.vs}</span> {p.match.away}
         </div>
-        <span className="text-xs text-stone-400">{getStageName(p.match.stage, locale)}</span>
+        <span className="text-xs t-muted">{getStageName(p.match.stage, locale)}</span>
       </div>
-      <div className="text-xs text-stone-500 mb-1">{u.groupLabel} {p.match.group} — {p.match.venue}</div>
+      <div className="text-xs t-muted mb-1">{u.groupLabel} {p.match.group} — {p.match.venue}</div>
       <div className="flex items-center gap-3 mb-2 pt-2 border-t border-stone-100">
         <div className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-white" style={{ backgroundColor: "var(--accent)" }}>
           {p.hexagram.id}
         </div>
         <div>
           <div className="text-sm font-medium" style={{ color: "var(--accent)" }}>{p.hexagram.nameEn}</div>
-          <div className="text-xs text-stone-400">{p.hexagram.nameZh} - {p.hexagram.pinyin}</div>
+          <div className="text-xs t-muted">{p.hexagram.nameZh} - {p.hexagram.pinyin}</div>
         </div>
       </div>
-      <p className="text-xs text-stone-500 italic mb-1">&ldquo;{p.hexagram.judgmentEn}&rdquo;</p>
-      <p className="text-xs text-stone-600">{p.footballInterpretation}</p>
+      <p className="text-xs t-muted italic mb-1">&ldquo;{p.hexagram.judgmentEn}&rdquo;</p>
+      <p className="text-xs t-body">{p.footballInterpretation}</p>
     </div>
   );
 }
@@ -118,18 +118,18 @@ export default function DailyWorldCupPage({ params }: Props) {
         ]}
       />
 
-      <p className="text-xs text-stone-400 mb-1">
-        <Link href="/world-cup" className="hover:text-stone-600 underline">{u.backLabel}</Link>
+      <p className="text-xs t-muted mb-1">
+        <Link href="/world-cup" className="hover:t-body underline">{u.backLabel}</Link>
       </p>
       <h1 className="text-2xl sm:text-3xl font-bold mb-1" style={{ color: "var(--accent)" }}>{u.heading}</h1>
-      <p className="text-sm text-stone-500 mb-6">{date}</p>
+      <p className="text-sm t-muted mb-6">{date}</p>
 
       {predictions.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
           {predictions.map((p) => <MatchCard key={p.match.id} p={p} locale={locale} />)}
         </div>
       ) : (
-        <div className="card-classic p-6 text-center text-sm text-stone-400 mb-8">
+        <div className="card-classic p-6 text-center text-sm t-muted mb-8">
           <p className="mb-2">{u.noMatches}</p>
           <Link href="/world-cup" className="text-accent underline text-xs">{u.ctaText}</Link>
         </div>

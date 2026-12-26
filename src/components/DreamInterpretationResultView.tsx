@@ -38,11 +38,11 @@ function SymbolCard({
       style={{ borderLeftColor: borderColor }}
     >
       <div className="flex items-center gap-2 mb-1">
-        <span className="text-lg font-bold text-stone-800">{symbol}</span>
-        <span className="text-xs text-stone-400">{symbolEn}</span>
+        <span className="text-lg font-bold t-pri">{symbol}</span>
+        <span className="text-xs t-muted">{symbolEn}</span>
       </div>
-      <p className="text-sm text-stone-700 mb-1">{meaning}</p>
-      <p className="text-xs text-stone-500">{meaningEn}</p>
+      <p className="text-sm t-body mb-1">{meaning}</p>
+      <p className="text-xs t-muted">{meaningEn}</p>
       {classicalRef && (
         <p className="mt-2 text-xs text-accent italic">{classicalRef}</p>
       )}
@@ -90,28 +90,28 @@ export default function DreamInterpretationResultView({
           border: "1px solid rgba(0,0,0,0.06)",
         }}
       >
-        <p className="text-xs text-stone-500 uppercase tracking-wide mb-1">
+        <p className="text-xs t-muted uppercase tracking-wide mb-1">
           {t("result.dreamType")}
         </p>
-        <h3 className="text-xl font-bold text-stone-800 mb-1">
+        <h3 className="text-xl font-bold t-pri mb-1">
           {dt.chineseCategoryEn}{" "}
-          <span className="text-base font-normal text-stone-500">
+          <span className="text-base font-normal t-muted">
             ({dt.chineseCategory})
           </span>
-          <span className="mx-2 text-stone-400">|</span>
-          <span className="text-base font-normal text-stone-500">
+          <span className="mx-2 t-muted">|</span>
+          <span className="text-base font-normal t-muted">
             {dt.freudianTypeEn}
           </span>
         </h3>
-        <p className="text-sm text-stone-600 mb-1">{dt.description}</p>
-        <p className="text-xs text-stone-500">{dt.descriptionEn}</p>
+        <p className="text-sm t-body mb-1">{dt.description}</p>
+        <p className="text-xs t-muted">{dt.descriptionEn}</p>
       </div>
 
       {/* 2: Overview — the verdict, moved to top */}
       <div className="card-classic p-5 text-center" style={{ borderColor: "var(--border-strong)" }}>
-        <p className="text-xs font-medium mb-2 uppercase tracking-wide text-stone-400">{t("result.overview")}</p>
+        <p className="text-xs font-medium mb-2 uppercase tracking-wide t-muted">{t("result.overview")}</p>
         <p className="text-sm font-semibold leading-relaxed mb-2" style={{ color: "var(--text-primary)" }}>{result.overview.textEn}</p>
-        <p className="text-xs text-stone-500 mb-3">{result.overview.text}</p>
+        <p className="text-xs t-muted mb-3">{result.overview.text}</p>
         {result.overview.classicalRef && (
           <div className="border-t border-stone-100 pt-3">
             <p className="text-xs text-accent italic">
@@ -128,10 +128,10 @@ export default function DreamInterpretationResultView({
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <span className="text-2xl">🏮</span>
-                <h3 className="text-lg font-semibold text-stone-800">
+                <h3 className="text-lg font-semibold t-pri">
                   {t("result.zhouGongTitle")}
                 </h3>
-                <span className="text-xs text-stone-400">
+                <span className="text-xs t-muted">
                   {t("result.zhouGongSubtitle")}
                 </span>
               </div>
@@ -146,10 +146,10 @@ export default function DreamInterpretationResultView({
               {(zg.overallInterpretation || zg.overallInterpretationEn) && (
                 <div className="card-classic p-4 mb-6">
                   {zg.overallInterpretation && (
-                    <p className="text-sm text-stone-700 mb-2">{zg.overallInterpretation}</p>
+                    <p className="text-sm t-body mb-2">{zg.overallInterpretation}</p>
                   )}
                   {zg.overallInterpretationEn && (
-                    <p className="text-xs text-stone-500">{zg.overallInterpretationEn}</p>
+                    <p className="text-xs t-muted">{zg.overallInterpretationEn}</p>
                   )}
                 </div>
               )}
@@ -210,16 +210,16 @@ export default function DreamInterpretationResultView({
             {/* Key Symbols — when relevant */}
             {zg.symbols.length > 0 && zg.symbols[0].symbol && (
               <details className="card-classic p-4 cursor-pointer group" open>
-                <summary className="text-sm font-medium text-stone-600 select-none">
+                <summary className="text-sm font-medium t-body select-none">
                   🏮 Dream Symbols Decoded ({zg.symbols.length})
                 </summary>
                 <div className="mt-3 space-y-2">
                   {zg.symbols.map((s, i) => (
-                    <div key={i} className="flex items-start gap-3 bg-stone-50 rounded-lg p-3">
+                    <div key={i} className="flex items-start gap-3 bg-chip rounded-lg p-3">
                       <span className="text-lg flex-shrink-0">{s.symbol}</span>
                       <div>
-                        <p className="text-xs font-medium text-stone-500 mb-0.5">{s.symbolEn}</p>
-                        <p className="text-sm text-stone-700">{s.meaningEn}</p>
+                        <p className="text-xs font-medium t-muted mb-0.5">{s.symbolEn}</p>
+                        <p className="text-sm t-body">{s.meaningEn}</p>
                         {s.classicalRef && (
                           <p className="text-xs text-accent italic mt-1">{s.classicalRef}</p>
                         )}
@@ -233,16 +233,16 @@ export default function DreamInterpretationResultView({
             {/* Freudian key symbols */}
             {fd.keySymbols.length > 0 && (
               <details className="card-classic p-4 cursor-pointer group">
-                <summary className="text-sm font-medium text-stone-600 select-none">
+                <summary className="text-sm font-medium t-body select-none">
                   🧠 Through a Psychological Lens
                 </summary>
                 <div className="mt-3 space-y-2">
                   {fd.keySymbols.map((s, i) => (
-                    <div key={i} className="bg-stone-50 rounded-lg p-3">
-                      <p className="text-xs font-medium text-stone-500 mb-1">
+                    <div key={i} className="bg-chip rounded-lg p-3">
+                      <p className="text-xs font-medium t-muted mb-1">
                         {s.symbolEn || s.symbol}
                       </p>
-                      <p className="text-sm text-stone-700">{s.analysisEn}</p>
+                      <p className="text-sm t-body">{s.analysisEn}</p>
                     </div>
                   ))}
                 </div>
@@ -252,9 +252,9 @@ export default function DreamInterpretationResultView({
             {/* Jungian archetypes */}
             {result.jungian?.archetypes && result.jungian.archetypes.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 px-1">
-                <span className="text-xs text-stone-400">Archetypes present:</span>
+                <span className="text-xs t-muted">Archetypes present:</span>
                 {result.jungian.archetypes.map((a, i) => (
-                  <span key={i} className="text-xs px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
+                  <span key={i} className="text-xs px-2.5 py-1 rounded-full bg-chip t-gold border border-purple-200">
                     {a}
                   </span>
                 ))}
@@ -264,19 +264,19 @@ export default function DreamInterpretationResultView({
             {/* Advice — separate, actionable */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {result.advice.practicalEn && (
-                <div className="bg-white border border-stone-200 rounded-xl p-4">
-                  <h4 className="text-xs font-semibold text-stone-500 uppercase mb-2">
+                <div className="bg-white border border-chip rounded-xl p-4">
+                  <h4 className="text-xs font-semibold t-muted uppercase mb-2">
                     {t("result.practicalAdvice")}
                   </h4>
-                  <p className="text-sm text-stone-700">{result.advice.practicalEn}</p>
+                  <p className="text-sm t-body">{result.advice.practicalEn}</p>
                 </div>
               )}
               {result.advice.psychologicalEn && (
-                <div className="bg-white border border-stone-200 rounded-xl p-4">
-                  <h4 className="text-xs font-semibold text-stone-500 uppercase mb-2">
+                <div className="bg-white border border-chip rounded-xl p-4">
+                  <h4 className="text-xs font-semibold t-muted uppercase mb-2">
                     {t("result.psychologicalAdvice")}
                   </h4>
-                  <p className="text-sm text-stone-700">{result.advice.psychologicalEn}</p>
+                  <p className="text-sm t-body">{result.advice.psychologicalEn}</p>
                 </div>
               )}
             </div>
