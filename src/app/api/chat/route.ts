@@ -69,6 +69,7 @@ export async function POST(req: NextRequest) {
     else if (/(祝福|greeting|拜年|happy new year|春节快乐)/i.test(t)) action = { kind: "greeting", relationship: t.match(/friend|family|colleague|partner/)?.[0] };
     else if (/(习俗|tradition|custom|lunar new year day|春节)/i.test(t)) action = { kind: "festival_info" };
     else if (/(在哪里|怎么用|where|how do i|导航|去哪)/i.test(t)) action = { kind: "site_help" };
+    else if (/(起名|取名|名字|中文名|name for|chinese name|baby name)/i.test(t)) action = { kind: "naming_hook" };
 
     const scriptLang = /[一-鿿]/.test(lastUser) ? "zh" : /[а-яА-Я]/.test(lastUser) ? "ru" : /[ぁ-んァ-ン]/.test(lastUser) ? "ja" : "en";
 

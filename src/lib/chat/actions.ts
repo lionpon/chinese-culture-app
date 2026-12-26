@@ -13,7 +13,8 @@ export type BotAction =
   | { kind: "auspicious_date"; date: string; event?: string }
   | { kind: "greeting"; relationship?: string }
   | { kind: "festival_info" }
-  | { kind: "site_help" };
+  | { kind: "site_help" }
+  | { kind: "naming_hook" };
 
 const EVENTS: Record<string, string> = {
   wedding: "wedding", engagement: "engagement", business: "business", travel: "travel",
@@ -79,6 +80,15 @@ ${lang === "zh" ? r.mainHexagram.judgment.slice(0, 200) : lang === "ru" ? (r.mai
     }
     case "site_help": {
       return "起名 /naming,择日 /calendar,占卜 /divination,解梦 /tools/dream-ai,生肖运势 /goat-2027。免费预览,满意再解锁(首单 $1.99)。";
+    }
+    case "naming_hook": {
+      const L = {
+        zh: "起名看这里:https://www.culture-of-china.com/naming — 输入出生信息,免费预览 5 个名字,满意再解锁完整版(首单 $1.99)。",
+        ru: "Подбор имени здесь: https://www.culture-of-china.com/ru/naming — бесплатный предпросмотр 5 имён, полная версия от $1.99 за первое чтение.",
+        ja: "名前はこちら: https://www.culture-of-china.com/ja/naming — 無料で5つの候補をプレビュー、初回 $1.99 でフル版を。",
+        en: "Names live here: https://www.culture-of-china.com/naming — free preview of 5 names, unlock the full story from $1.99 on your first reading.",
+      };
+      return L[lang] ?? L.en;
     }
     default:
       return "";

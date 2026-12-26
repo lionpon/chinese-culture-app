@@ -18,6 +18,7 @@ export const CAPABILITIES: Capability[] = [
   { id: "greeting", label: "春节祝福", args: ["relationship"], sample: "给朋友的新年祝福" },
   { id: "festival_info", label: "节日习俗", args: [], sample: "春节习俗" },
   { id: "site_help", label: "站内导航", args: [], sample: "起名在哪" },
+  { id: "naming_hook", label: "起名入口", args: [], sample: "给我起个中文名" },
 ];
 
 export function executeCapability(id: string, args: Record<string, string>, lang: "zh" | "ru" | "ja" | "en" = "en"): string | null {
@@ -30,6 +31,7 @@ export function executeCapability(id: string, args: Record<string, string>, lang
     case "greeting": return runBotAction({ kind: "greeting", relationship: args.relationship }, lang);
     case "festival_info": return runBotAction({ kind: "festival_info" }, lang);
     case "site_help": return runBotAction({ kind: "site_help" }, lang);
+    case "naming_hook": return runBotAction({ kind: "naming_hook" }, lang);
     default: return null;
   }
 }
