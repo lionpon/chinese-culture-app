@@ -25,13 +25,14 @@ const EVENTS: Record<string, string> = {
 
 
 function buildHexagramText(r: ReturnType<typeof performDivination>, lang: "zh" | "ru" | "ja" | "en", withQuestion: boolean): string {
+  const QP = "https://www.culture-of-china.com/quick-pay/divination";
   const h = r.mainHexagram;
   const J = lang === "zh" ? h.judgment : lang === "ru" ? (h.judgmentRu ?? h.judgmentEn) : lang === "ja" ? (h.judgmentJa ?? h.judgmentEn) : h.judgmentEn;
   const D = lang === "zh" ? h.description : lang === "ru" ? (h.descriptionRu ?? h.descriptionEn) : lang === "ja" ? (h.descriptionJa ?? h.descriptionEn) : h.descriptionEn;
   const A = lang === "zh" ? h.advice : lang === "ru" ? (h.adviceRu ?? h.descriptionRu ?? h.descriptionEn) : lang === "ja" ? (h.adviceJa ?? h.descriptionJa ?? h.descriptionEn) : (h.descriptionEn);
   const cit = getCitation(h.id);
   if (lang === "zh" && cit) {
-    const hooks = ["想听这卦对你眼下处境的完整解读?到 /divination 起一卦,完整版首单 $1.99。", "这卦对你具体问题的完整答案在 /divination,首单 $1.99 一次解锁。", "拿去对照你自己的事?/divination 免费起卦,满意再解锁完整版(首单 $1.99)。"];
+    const hooks = ["想听完整解读?点这里直达解锁页,付完立刻显示: " + QP, "完整答案在这,一键解锁($1.99 首单): " + QP, "对照自己的事看完整版?直接解锁: " + QP];
     return [
       "卦象: " + h.nameZh + " " + h.nameEn,
       "卦辞: " + h.judgment.slice(0, 90),
@@ -41,7 +42,7 @@ function buildHexagramText(r: ReturnType<typeof performDivination>, lang: "zh" |
     ].join("\n");
   }
   if (lang === "en" && cit) {
-    const hooks = ["Want the full reading for your situation? /divination — first reading $1.99.", "The complete answer to your question lives on /divination — $1.99 for your first reading.", "Hold it up against your own life: /divination, unlock the full reading from $1.99."];
+    const hooks = ["Unlock the full reading here — pay and it appears instantly: " + QP, "Your complete answer, one tap away ($1.99 first reading): " + QP, "See the whole picture: unlock now — " + QP];
     return [
       "Hexagram: " + h.nameEn + " " + h.nameZh,
       "Judgment: " + h.judgmentEn.slice(0, 110),
@@ -63,9 +64,9 @@ function buildHexagramText(r: ReturnType<typeof performDivination>, lang: "zh" |
   const hooks = lang === "zh"
     ? ["想听这卦对你眼下处境的完整解读?到 /divination 起一卦,完整版首单 $1.99。", "这卦对你具体问题的完整答案在 /divination,首单 $1.99 一次解锁。", "拿去对照你自己的事?/divination 免费起卦,满意再解锁完整版(首单 $1.99)。"]
     : lang === "ru"
-    ? ["Хотите полное толкование для вашей ситуации? /divination — первое чтение $1.99.", "Полный разбор под ваш вопрос — на /divination, первое чтение $1.99.", "Сверьте со своей ситуацией: /divination, полная версия от $1.99 за первое чтение."]
+    ? ["Полное толкование — оплатите и читайте сразу: " + QP, "Полный разбор в один клик (первое чтение $1.99): " + QP, "Вся картина сразу: разблокировать — " + QP]
     : lang === "ja"
-    ? ["この卦の詳しい読み解きは /divination で。初回 $1.99。", "あなたの状況に合わせた完全な解釈は /divination、初回 $1.99。", "自分のことに照らして読みたいなら /divination。初回 $1.99 でフル版を。"]
+    ? ["詳しい読み解きを今すぐ: 支払い後すぐ表示 — " + QP, "完全な解釈をワンタップで(初回 $1.99): " + QP, "全体像を見るならこちら: " + QP]
     : ["Want the full reading for your situation? /divination — first reading $1.99.", "The complete answer to your question lives on /divination — $1.99 for your first reading.", "Hold it up against your own life: /divination, unlock the full reading from $1.99."];
   const hook = hooks[Math.floor(Math.random() * hooks.length)];
   return [
