@@ -1,7 +1,7 @@
 // GSC 全链路自动化 — 数据取数层（2026-10-29）
 // 架构决策（用户授权 Claude 决定）: 取数跑在 Render（美国）直连 Google，不经过任何桥；
 // 一次性 OAuth 授权在本地浏览器完成（用户 VPN/代理），token 存 Render 环境变量。
-// 配额: Search Analytics ~100 请求/天/资源，本实现每日 2 请求（page + query 维度）。
+// 配额: Search Analytics ~100 请求/天/资源，本实现每日 3 请求（page + query + country 维度，12/26 加 country 供锁定美国 KPI）。
 import { prisma } from "@/lib/db";
 
 const SITE_URL = "https://www.culture-of-china.com/";
@@ -105,7 +105,7 @@ async function getAccessToken(): Promise<string> {
   return value;
 }
 
-async function queryGsc(dimension: "page" | "query" | "searchAppearance", startDate: string, endDate: string): Promise<GscRow[]> {
+async function queryGsc(dimension: "page" | "query" | "searchAppearance" | "country", startDate: string, endDate: string): Promise<GscRow[]> {
   const token = await getAccessToken();
   const res = await fetch(`${GSC_API}/${encodeURIComponent(SITE_URL)}/searchAnalytics/query`, {
     method: "POST",
@@ -150,7 +150,7 @@ export async function fetchGscDaily() {
       rtk: String(process.env.GOOGLE_REFRESH_TOKEN || "").length,
     },
   };
-  for (const dimType of ["page", "query", "searchAppearance"] as const) {
+  for (const dimType of ["page", "query", "searchAppearance", "country"] as const) {
     try {
       const rows = await queryGsc(dimType, day, day);
       for (const r of rows) {
