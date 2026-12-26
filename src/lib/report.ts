@@ -15,6 +15,7 @@ export interface ReportData {
   freeTrialsByType: Record<string, number>;
   subscribers: number;
   subscribersBySource: Record<string, number>;
+  us?: { visits: number; clicks: Record<string, number> };
 }
 
 export async function generateReport(date: string, locale?: string): Promise<ReportData> {
@@ -57,6 +58,18 @@ export async function generateReport(date: string, locale?: string): Promise<Rep
 
   // Exclude admin pages from all counts (all locales)
   filtered = filtered.filter(v => !v.page.includes("/admin"));
+
+  // US 分段(12/26 用户定案:锁定美国客户)—— 转化漏斗按国家过滤
+  const usClicks: Record<string, number> = {};
+  let usRealVisits = 0;
+  for (const v of filtered) {
+    if (v.country !== "US") continue;
+    if (v.page.startsWith("__click__:")) {
+      usClicks[v.page.slice(10)] = (usClicks[v.page.slice(10)] || 0) + 1;
+    } else if (!v.isDatacenter) {
+      usRealVisits++;
+    }
+  }
 
   // Separate click events from page views
   const clicks: Record<string, number> = {};
@@ -108,7 +121,7 @@ export async function generateReport(date: string, locale?: string): Promise<Rep
       visits: filtered.length,
       uniqueCountries: Object.keys(countries).length,
       revenue,
-      details: JSON.stringify({ countries, cities, pages, clicks, byType, freeTrials, freeTrialsByType, subscribers: subscribers.length, subscribersBySource, datacenterVisits }),
+      details: JSON.stringify({ countries, cities, pages, clicks, byType, freeTrials, freeTrialsByType, subscribers: subscribers.length, subscribersBySource, datacenterVisits, us: { visits: usRealVisits, clicks: usClicks } }),
     },
     create: {
       date,

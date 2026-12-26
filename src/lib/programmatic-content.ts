@@ -268,6 +268,21 @@ async function pingIndexNow(slugs: string[]): Promise<boolean> {
 /** A 线主流程：发现 → 分类 → 引擎生成 → 入库（ON CONFLICT 幂等）→ IndexNow */
 export async function runDailyContentPipeline() {
   const candidates = await discoverCandidates();
+  // US 定向选题队列(12/26 用户定案:锁定美国客户)——
+  // ①补齐 8 篇生肖 2027(US 搜索刚需, 与 /goat-2027 互链) ②美国婚礼/搬家高峰月择日长尾
+  const usQueue: Candidate[] = [
+    ...["ox", "tiger", "rabbit", "snake", "horse", "goat", "monkey", "rooster"].map(an => ({ type: "zodiac" as const, slug: an + "-2027-fortune", source: "us-curated", params: { animal: an } })),
+    ...["may", "june", "september", "october"].map(mo => ({ type: "dates" as const, slug: "wedding-" + mo + "-2027", source: "us-curated", params: { event: "wedding", month: mo, year: 2027 } })),
+    ...["june", "august"].map(mo => ({ type: "dates" as const, slug: "moving-" + mo + "-2027", source: "us-curated", params: { event: "moving", month: mo, year: 2027 } })),
+    { type: "dates" as const, slug: "engagement-december-2027", source: "us-curated", params: { event: "engagement", month: "december", year: 2027 } },
+    { type: "dates" as const, slug: "business-january-2028", source: "us-curated", params: { event: "business", month: "january", year: 2028 } },
+  ];
+  const seenUs = new Set<string>();
+  for (const c of [...usQueue, ...candidates]) {
+    if (!seenUs.has(c.slug)) { seenUs.add(c.slug); }
+  }
+  // US 队列排最前, 每天 2 篇限额内优先生成
+  candidates.unshift(...usQueue.filter(c => !candidates.some(x => x.slug === c.slug)));
   // GSC 自家查询词并入候选（去重靠 Map 同 slug 覆盖; 优先级低于竞品源）
   try {
     const gscTokens = await discoverGscQueryCandidates();
