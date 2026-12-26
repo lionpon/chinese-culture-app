@@ -5,11 +5,11 @@ import { trackClick } from "@/lib/track";
 // 主页智能助手挂件 — promisteck 真人节奏:正在输入…随机 0.5-1.1s → 整段一次弹出(无打字机)
 type Msg = { role: "user" | "bot"; text: string };
 
-const UI: Record<string, { open: string; title: string; sub: string; placeholder: string; send: string; typing: string; disclaimer: string; chips: string[] }> = {
-  en: { chips: ["My zodiac fortune", "Is 2027-06-15 good for a wedding?", "Today's hexagram", "Give me a Chinese name"], open: "Chat", title: "Chinese Culture Studio", sub: "Ask about your zodiac, a lucky date, or your name.", placeholder: "Type here…", send: "Send", typing: "typing…", disclaimer: "AI assistant · entertainment & cultural learning only" },
-  ru: { chips: ["Мой гороскоп на 2027", "2027-06-15 — удачный день для свадьбы?", "Гексаграмма дня", "Подберите мне китайское имя"], open: "Чат", title: "Chinese Culture Studio", sub: "Спросите про знак зодиака, удачную дату или имя.", placeholder: "Напишите…", send: "Отправить", typing: "печатает…", disclaimer: "ИИ-ассистент · только для развлечения и культурного просвещения" },
-  ja: { chips: ["私の2027年運勢", "2027年6月15日は結婚に吉?", "今日の卦", "中国名を作って"], open: "チャット", title: "Chinese Culture Studio", sub: "干支や吉日、名前について聞いてください。", placeholder: "入力…", send: "送信", typing: "入力中…", disclaimer: "AIアシスタント · 娯楽・文化学習目的" },
-  uk: { chips: ["Мій гороскоп на 2027", "2027-06-15 — вдалий день для весілля?", "Гексаграма дня", "Доберіть мені китайське ім'я"], open: "Чат", title: "Chinese Culture Studio", sub: "Запитайте про знак зодіаку, вдалу дату чи ім'я.", placeholder: "Введіть…", send: "Надіслати", typing: "друкує…", disclaimer: "AI-асистент · лише для розваги та культурного навчання" },
+const UI: Record<string, { open: string; teaser: string; title: string; sub: string; placeholder: string; send: string; typing: string; disclaimer: string; chips: string[] }> = {
+  en: { teaser: "Ask your 2027 fortune", chips: ["My zodiac fortune", "Is 2027-06-15 good for a wedding?", "Today's hexagram", "Give me a Chinese name"], open: "Chat", title: "Chinese Culture Studio", sub: "Ask about your zodiac, a lucky date, or your name.", placeholder: "Type here…", send: "Send", typing: "typing…", disclaimer: "AI assistant · entertainment & cultural learning only" },
+  ru: { teaser: "Спросите про 2027", chips: ["Мой гороскоп на 2027", "2027-06-15 — удачный день для свадьбы?", "Гексаграмма дня", "Подберите мне китайское имя"], open: "Чат", title: "Chinese Culture Studio", sub: "Спросите про знак зодиака, удачную дату или имя.", placeholder: "Напишите…", send: "Отправить", typing: "печатает…", disclaimer: "ИИ-ассистент · только для развлечения и культурного просвещения" },
+  ja: { teaser: "2027年の運勢を聞く", chips: ["私の2027年運勢", "2027年6月15日は結婚に吉?", "今日の卦", "中国名を作って"], open: "チャット", title: "Chinese Culture Studio", sub: "干支や吉日、名前について聞いてください。", placeholder: "入力…", send: "送信", typing: "入力中…", disclaimer: "AIアシスタント · 娯楽・文化学習目的" },
+  uk: { teaser: "Запитайте про 2027", chips: ["Мій гороскоп на 2027", "2027-06-15 — вдалий день для весілля?", "Гексаграма дня", "Доберіть мені китайське ім'я"], open: "Чат", title: "Chinese Culture Studio", sub: "Запитайте про знак зодіаку, вдалу дату чи ім'я.", placeholder: "Введіть…", send: "Надіслати", typing: "друкує…", disclaimer: "AI-асистент · лише для розваги та культурного навчання" },
 };
 
 export default function BotWidget() {
@@ -19,6 +19,8 @@ export default function BotWidget() {
   const [busy, setBusy] = useState(false);
   const [typing, setTyping] = useState(false);
   const [listening, setListening] = useState(false);
+  const [interacted, setInteracted] = useState(false);
+  const [teaser, setTeaser] = useState(true);
   const recRef = useRef<{ stop: () => void } | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const locale = typeof window !== "undefined" ? (window.location.pathname.split("/")[1] || "en") : "en";
@@ -27,6 +29,12 @@ export default function BotWidget() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [msgs, typing]);
+
+  // 首访引导气泡: 8 秒后自动消失; 用户点开即永久关闭
+  useEffect(() => {
+    const t = setTimeout(() => setTeaser(false), 8000);
+    return () => clearTimeout(t);
+  }, []);
 
   function startVoice() {
     const w = window as unknown as { webkitSpeechRecognition?: new () => { lang: string; interimResults: boolean; onresult: (e: { results: { [i: number]: { [j: number]: { transcript: string } } } }) => void; onend: () => void; start: () => void; stop: () => void } };
@@ -99,13 +107,26 @@ export default function BotWidget() {
   return (
     <>
       <button
-        onClick={() => { setOpen(o => { if (!o) trackClick("bot_open"); return !o; }); }}
+        onClick={() => { setOpen(o => { if (!o) trackClick("bot_open"); return !o; }); setInteracted(true); setTeaser(false); }}
         aria-label={u.open}
-        className="fixed bottom-4 right-4 z-[110] w-14 h-14 rounded-full text-2xl shadow-lg btn-primary"
-        style={{ boxShadow: "0 4px 20px rgba(201,169,110,0.4)" }}
+        title={u.title}
+        className={"fixed bottom-4 right-4 z-[110] rounded-full px-4 py-3 text-sm font-bold flex items-center gap-2 transition-transform hover:scale-105 " + (interacted ? "" : "bot-pulse")}
+        style={{ background: "linear-gradient(135deg, var(--gold), var(--gold-light))", color: "var(--bg-deep)", boxShadow: "0 4px 20px rgba(201,169,110,0.45)", minHeight: "2.5rem" }}
       >
-        💬
+        <span className="text-lg">💬</span>
+        <span>{u.open}</span>
       </button>
+
+      {/* 首访引导气泡 */}
+      {teaser && !open && (
+        <button
+          onClick={() => { setOpen(true); setInteracted(true); setTeaser(false); trackClick("bot_open"); }}
+          className="fixed bottom-20 right-4 z-[110] rounded-2xl px-4 py-2 text-xs font-medium"
+          style={{ backgroundColor: "var(--bg-surface)", color: "var(--gold)", border: "1px solid var(--gold)", boxShadow: "0 8px 24px rgba(0,0,0,0.4)", animation: "botPulse 2.6s ease-in-out infinite" }}
+        >
+          ✨ {u.teaser}
+        </button>
+      )}
 
       {open && (
         <div className="fixed bottom-20 right-4 z-[110] w-[calc(100vw-2rem)] max-w-sm rounded-2xl border overflow-hidden"
