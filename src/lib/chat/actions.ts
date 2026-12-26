@@ -4,6 +4,7 @@ import { selectAuspiciousDays } from "@/lib/calendar";
 import { goatFortunes, zodiacAnimals, zodiacKeyFromBirthDate } from "@/data/goat-2027";
 import { cnyGreetings } from "@/data/cny-greetings";
 import { cnyDays } from "@/data/cny-traditions";
+import { getCitation } from "@/data/hexagram-citations";
 
 export type BotAction =
   | { kind: "daily_hexagram" }
@@ -28,6 +29,27 @@ function buildHexagramText(r: ReturnType<typeof performDivination>, lang: "zh" |
   const J = lang === "zh" ? h.judgment : lang === "ru" ? (h.judgmentRu ?? h.judgmentEn) : lang === "ja" ? (h.judgmentJa ?? h.judgmentEn) : h.judgmentEn;
   const D = lang === "zh" ? h.description : lang === "ru" ? (h.descriptionRu ?? h.descriptionEn) : lang === "ja" ? (h.descriptionJa ?? h.descriptionEn) : h.descriptionEn;
   const A = lang === "zh" ? h.advice : lang === "ru" ? (h.adviceRu ?? h.descriptionRu ?? h.descriptionEn) : lang === "ja" ? (h.adviceJa ?? h.descriptionJa ?? h.descriptionEn) : (h.descriptionEn);
+  const cit = getCitation(h.id);
+  if (lang === "zh" && cit) {
+    const hooks = ["想听这卦对你眼下处境的完整解读?到 /divination 起一卦,完整版首单 $1.99。", "这卦对你具体问题的完整答案在 /divination,首单 $1.99 一次解锁。", "拿去对照你自己的事?/divination 免费起卦,满意再解锁完整版(首单 $1.99)。"];
+    return [
+      "卦象: " + h.nameZh + " " + h.nameEn,
+      "卦辞: " + h.judgment.slice(0, 90),
+      "彖传(大势): " + cit.tuanZhuan.slice(0, 110),
+      "象传(行事): " + cit.xiangZhuan.slice(0, 110),
+      hooks[Math.floor(Math.random() * hooks.length)],
+    ].join("\n");
+  }
+  if (lang === "en" && cit) {
+    const hooks = ["Want the full reading for your situation? /divination — first reading $1.99.", "The complete answer to your question lives on /divination — $1.99 for your first reading.", "Hold it up against your own life: /divination, unlock the full reading from $1.99."];
+    return [
+      "Hexagram: " + h.nameEn + " " + h.nameZh,
+      "Judgment: " + h.judgmentEn.slice(0, 110),
+      "Commentary: " + cit.tuanZhuanEn.slice(0, 140),
+      "Image: " + cit.xiangZhuanEn.slice(0, 140),
+      hooks[Math.floor(Math.random() * hooks.length)],
+    ].join("\n");
+  }
   const sent = D.split(/(?<=[。.!?])s*/).filter(x => x.trim());
   const work = sent[0] ?? "";
   const love = sent[1] ?? sent[0] ?? "";
