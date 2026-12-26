@@ -48,7 +48,7 @@ export default function NavMenu() {
             </Link>
             <div className="pt-2" style={{ borderTop: "1px solid var(--border-subtle)" }}>
               <p className="text-xs px-1 mb-2" style={{ color: "var(--text-dim)" }}>{t("nav.freeTools")}</p>
-              <Link href="/dream-interpretation" className="text-sm py-1 block" style={{ color: "var(--text-muted)" }} onClick={() => setOpen(false)}>
+              <Link href="/dream-interpretation" className="text-sm py-1 block menu-item" style={{ color: "var(--text-muted)" }} onClick={() => setOpen(false)}>
                 {t("nav.dreamMenu")}
               </Link>
               <Link href="/tools/zodiac-calculator" className="text-sm py-1 block" style={{ color: "var(--text-muted)" }} onClick={() => setOpen(false)}>

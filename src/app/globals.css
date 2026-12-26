@@ -250,3 +250,10 @@ select:focus {
 .border-chip { border-color: var(--border-medium); }
 .input-dark { background: var(--bg-deep); border: 1px solid var(--border-medium); color: var(--text-primary); }
 .bg-chip-strong { background: var(--bg-surface-hover); }
+
+/* ── 触控目标 ≥2.5rem(规范6, 12/26 全站统一) ── */
+.nav-link, .quick-link { display: inline-flex; align-items: center; min-height: 2.5rem; }
+@media (max-width: 640px) {
+  .footer-link { display: inline-flex; align-items: center; min-height: 2.5rem; }
+  .menu-item { min-height: 2.5rem; display: flex; align-items: center; }
+}
