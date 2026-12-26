@@ -41,6 +41,7 @@ function buildHexagramText(r: ReturnType<typeof performDivination>, lang: "zh" |
       "彖传(大势): " + cit.tuanZhuan.slice(0, 110),
       "象传(行事): " + cit.xiangZhuan.slice(0, 110),
       hooks[Math.floor(Math.random() * hooks.length)],
+      "每天早上想直接收到一卦?把邮箱发我,我帮你订。",
     ].join("\n");
   }
   if (lang === "en" && cit) {
@@ -51,6 +52,7 @@ function buildHexagramText(r: ReturnType<typeof performDivination>, lang: "zh" |
       "Commentary: " + cit.tuanZhuanEn.slice(0, 140),
       "Image: " + cit.xiangZhuanEn.slice(0, 140),
       hooks[Math.floor(Math.random() * hooks.length)],
+      "Want the daily hexagram in your inbox? Send me your email and I'll set it up.",
     ].join("\n");
   }
   const sent = D.split(/(?<=[。.!?])s*/).filter(x => x.trim());
