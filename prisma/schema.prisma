@@ -28,6 +28,7 @@ model Visit {
   region       String   @default("")
   referrer     String   @default("")
   isDatacenter Boolean  @default(false)
+  uaClass      String   @default("")
   createdAt    DateTime @default(now())
 }
 

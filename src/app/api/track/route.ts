@@ -2,6 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { isDatacenterIp, isDatacenterCity, isCountryRateSaturated, isHighRiskScraperCountry, COUNTRY_DAILY_MAX, COUNTRY_DAILY_WINDOW_MS } from "@/lib/bot-filter";
 
+// UA 大类归因(12/26 加: 定位脉冲流量来源,不存完整 UA——隐私合规)
+function classifyUA(ua: string): string {
+  if (!ua) return "";
+  const u = ua.toLowerCase();
+  if (/bot|crawler|spider|slurp|bingpreview|google-inspection|petalbot|bytespider|semrush|ahref|facebookexternalhit|telegrambot|whatsapp|twitterbot|headless|phantom/i.test(u)) return "bot";
+  if (/ipad|tablet/i.test(u)) return "tablet";
+  if (/mobile|iphone|android|ipod/i.test(u)) return "mobile";
+  if (/windows|macintosh|mac os x|linux|cros/i.test(u)) return "desktop";
+  return "other";
+}
+
 // Rate limiter: block IPs making > 5 requests in 10 seconds (crawler signature)
 const rateMap = new Map<string, number[]>();
 const RATE_WINDOW_MS = 10_000;
@@ -139,7 +150,7 @@ export async function POST(req: NextRequest) {
     }
 
     await prisma.visit.create({
-      data: { page: storedPage, country, city, region, referrer, isDatacenter: isDC },
+      data: { page: storedPage, country, city, region, referrer, isDatacenter: isDC, uaClass: classifyUA(req.headers.get("user-agent") || "") },
     });
 
     return NextResponse.json({ ok: true });
