@@ -5,11 +5,11 @@ import { trackClick } from "@/lib/track";
 // 主页智能助手挂件 — promisteck 真人节奏:正在输入…随机 0.5-1.1s → 整段一次弹出(无打字机)
 type Msg = { role: "user" | "bot"; text: string };
 
-const UI: Record<string, { open: string; title: string; sub: string; placeholder: string; send: string; typing: string; disclaimer: string }> = {
-  en: { open: "Chat", title: "Chinese Culture Studio", sub: "Ask about your zodiac, a lucky date, or your name.", placeholder: "Type here…", send: "Send", typing: "typing…", disclaimer: "AI assistant · entertainment & cultural learning only" },
-  ru: { open: "Чат", title: "Chinese Culture Studio", sub: "Спросите про знак зодиака, удачную дату или имя.", placeholder: "Напишите…", send: "Отправить", typing: "печатает…", disclaimer: "ИИ-ассистент · только для развлечения и культурного просвещения" },
-  ja: { open: "チャット", title: "Chinese Culture Studio", sub: "干支や吉日、名前について聞いてください。", placeholder: "入力…", send: "送信", typing: "入力中…", disclaimer: "AIアシスタント · 娯楽・文化学習目的" },
-  uk: { open: "Чат", title: "Chinese Culture Studio", sub: "Запитайте про знак зодіаку, вдалу дату чи ім'я.", placeholder: "Введіть…", send: "Надіслати", typing: "друкує…", disclaimer: "AI-асистент · лише для розваги та культурного навчання" },
+const UI: Record<string, { open: string; title: string; sub: string; placeholder: string; send: string; typing: string; disclaimer: string; chips: string[] }> = {
+  en: { chips: ["My zodiac fortune", "Is 2027-06-15 good for a wedding?", "Today's hexagram", "Give me a Chinese name"], open: "Chat", title: "Chinese Culture Studio", sub: "Ask about your zodiac, a lucky date, or your name.", placeholder: "Type here…", send: "Send", typing: "typing…", disclaimer: "AI assistant · entertainment & cultural learning only" },
+  ru: { chips: ["Мой гороскоп на 2027", "2027-06-15 — удачный день для свадьбы?", "Гексаграмма дня", "Подберите мне китайское имя"], open: "Чат", title: "Chinese Culture Studio", sub: "Спросите про знак зодиака, удачную дату или имя.", placeholder: "Напишите…", send: "Отправить", typing: "печатает…", disclaimer: "ИИ-ассистент · только для развлечения и культурного просвещения" },
+  ja: { chips: ["私の2027年運勢", "2027年6月15日は結婚に吉?", "今日の卦", "中国名を作って"], open: "チャット", title: "Chinese Culture Studio", sub: "干支や吉日、名前について聞いてください。", placeholder: "入力…", send: "送信", typing: "入力中…", disclaimer: "AIアシスタント · 娯楽・文化学習目的" },
+  uk: { chips: ["Мій гороскоп на 2027", "2027-06-15 — вдалий день для весілля?", "Гексаграма дня", "Доберіть мені китайське ім'я"], open: "Чат", title: "Chinese Culture Studio", sub: "Запитайте про знак зодіаку, вдалу дату чи ім'я.", placeholder: "Введіть…", send: "Надіслати", typing: "друкує…", disclaimer: "AI-асистент · лише для розваги та культурного навчання" },
 };
 
 export default function BotWidget() {
@@ -119,7 +119,7 @@ export default function BotWidget() {
             {msgs.length === 0 && (
               <div className="text-xs text-center mt-6 px-2 space-y-2">
                 <p className="text-[10px]" style={{ color: "var(--text-dim)" }}>try:</p>
-                {["我的生肖运势", "2027-06-15 适合结婚吗", "今天一卦", "给我起个中文名"].map(q => (
+                {(u.chips || []).map(q => (
                   <button key={q} onClick={() => sendWith(q)} className="block w-full text-left px-3 py-2 rounded-lg text-xs transition-opacity hover:opacity-80" style={{ backgroundColor: "var(--bg-surface-hover)", color: "var(--text-body)", border: "1px solid var(--border-subtle)", minHeight: "2.5rem" }}>{q}</button>
                 ))}
               </div>
