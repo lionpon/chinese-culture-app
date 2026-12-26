@@ -22,7 +22,6 @@ const PRODUCT_NAMES: Record<string, string> = {
   naming: "Support Chinese Culture Studio — Name Reading",
   calendar: "Support Chinese Culture Studio — Date Selection",
   divination: "Support Chinese Culture Studio — I Ching Reading",
-  "palm-reading": "Support Chinese Culture Studio — Palm Reading",
 };
 
 export async function createLemonCheckout(params: CreateCheckoutParams) {

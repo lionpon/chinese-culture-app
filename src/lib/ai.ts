@@ -17,16 +17,10 @@ const client = new OpenAI({
  * the next model instead of failing the whole purchase. qwen/deepseek
  * are CN-friendly, which also keeps local dev working from mainland China.
  */
+// 12/27 用户拍板:手相移除 → 视觉链整体退役;DeepSeek 单一托底 + qwen 静默备用(按量计费,不调用不花钱)
 export const TEXT_MODEL_CHAIN = [
-  "openai/gpt-4o-mini",
-  "qwen/qwen-2.5-72b-instruct",
   "deepseek/deepseek-chat",
-];
-
-export const VISION_MODEL_CHAIN = [
-  "qwen/qwen2.5-vl-72b-instruct",
-  "openai/gpt-4o-mini",
-  "google/gemini-2.0-flash-001",
+  "qwen/qwen-2.5-72b-instruct",
 ];
 
 type ChatMessage = { role: string; content: unknown };

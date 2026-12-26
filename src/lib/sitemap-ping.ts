@@ -37,7 +37,7 @@ const ENGINES: { name: string; url: string; method?: string; body?: string }[] =
 
 function buildIndexNowUrls(): string[] {
   const staticPaths = [
-    "", "/naming", "/calendar", "/divination", "/palm-reading",
+    "", "/naming", "/calendar", "/divination",
     "/guide/chinese-name", "/guide/chinese-name-boy", "/guide/chinese-name-girl",
     "/guide/iching", "/guide/iching-beginner", "/guide/auspicious-dates",
     "/guide/wedding-dates-2026", "/guide/chinese-zodiac", "/guide/five-elements",

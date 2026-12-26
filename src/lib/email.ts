@@ -197,7 +197,6 @@ const RECOVERY_PAGES: Record<string, string> = {
   naming: "/naming",
   calendar: "/calendar",
   divination: "/divination",
-  "palm-reading": "/palm-reading",
   "dream-interpretation": "/dream-interpretation",
 };
 

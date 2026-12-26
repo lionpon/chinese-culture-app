@@ -58,8 +58,6 @@ ${BASE_URL}/divination${utm}
 <b>📅 Auspicious Dates</b> — Find the best dates for important events
 ${BASE_URL}/calendar${utm}
 
-<b>✋ Palm Reading</b> — Classical palmistry analysis
-${BASE_URL}/palm-reading${utm}
 
 <i>Pay what you want (from $5.99). For cultural appreciation and entertainment purposes only.</i>`;
 }

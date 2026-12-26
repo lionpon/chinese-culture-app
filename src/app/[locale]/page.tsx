@@ -284,13 +284,7 @@ export default function HomePage() {
           desc={t("features.divination.desc")}
           onClick={() => trackClick("feature_divination")}
         />
-        <FeatureCard
-          href="/palm-reading"
-          title={t("features.palm.title")}
-          desc={t("features.palm.desc")}
-          hideFree
-          onClick={() => trackClick("feature_palm")}
-        />
+
         <FeatureCard
           href="/dream-interpretation"
           title={t("features.dream.title")}

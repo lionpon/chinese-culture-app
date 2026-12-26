@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "invalid_email" }, { status: 400 });
     }
 
-    const validSources = ["zodiac-calculator", "five-elements-test", "divination", "naming", "calendar", "palm-reading", "homepage", "dream-interpretation", "dream-ai", "zodiac-match", "daily-fortune", "name-preview", "quick-oracle", "goat-2027"];
+    const validSources = ["zodiac-calculator", "five-elements-test", "divination", "naming", "calendar", "homepage", "dream-interpretation", "dream-ai", "zodiac-match", "daily-fortune", "name-preview", "quick-oracle", "goat-2027"];
     if (!source || !validSources.includes(source)) {
       return NextResponse.json({ error: "invalid_source" }, { status: 400 });
     }
@@ -48,7 +48,6 @@ export async function POST(req: NextRequest) {
         "divination": "I Ching Divination",
         "naming": "Chinese Name",
         "calendar": "Auspicious Dates",
-        "palm-reading": "Palm Reading",
       };
       const sourceLabel = sourceLabels[source] || source;
       await fetch("https://api.resend.com/emails", {

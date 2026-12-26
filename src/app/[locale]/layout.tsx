@@ -25,10 +25,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const localeMeta: Record<string, { tagline: string; desc: string; ogDesc: string; twitterDesc: string; ogLocale: string }> = {
     en: {
-      tagline: "Chinese Name, Auspicious Dates, I Ching, Palm & Dream Reading",
-      desc: "Discover your authentic Chinese name, consult the I Ching oracle, find auspicious wedding dates, get AI palm reading & decode your dreams. 5 ancient wisdom tools grounded in classical Chinese texts. Free preview available.",
-      ogDesc: "5 ancient Chinese wisdom tools: Chinese naming, I Ching divination, auspicious dates, palm reading & dream interpretation. Grounded in classical texts. Free preview available.",
-      twitterDesc: "5 ancient Chinese wisdom tools — naming, I Ching, auspicious dates, palm reading, dream interpretation. Grounded in classical texts. Free preview available.",
+      tagline: "Chinese Name, Auspicious Dates, I Ching & Dream Reading",
+      desc: "Discover your authentic Chinese name, consult the I Ching oracle, find auspicious wedding dates & decode your dreams. 4 ancient wisdom tools grounded in classical Chinese texts. Free preview available.",
+      ogDesc: "4 ancient Chinese wisdom tools: Chinese naming, I Ching divination, auspicious dates & dream interpretation. Grounded in classical texts. Free preview available.",
+      twitterDesc: "4 ancient Chinese wisdom tools — naming, I Ching, auspicious dates, dream interpretation. Grounded in classical texts. Free preview available.",
       ogLocale: "en_US",
     },
     ru: {
@@ -68,12 +68,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${t("siteName")} — ${meta.tagline}`,
     description: meta.desc,
     keywords: {
-      en: ["Chinese name", "Chinese female names", "Chinese girl names", "Chinese boy names", "I Ching", "divination", "auspicious date", "wedding dates 2026", "palm reading", "palmistry", "Chinese zodiac", "five elements", "feng shui", "Chinese culture", "Book of Changes", "Chinese naming", "dream interpretation", "dream meaning"],
+      en: ["Chinese name", "Chinese female names", "Chinese girl names", "Chinese boy names", "I Ching", "divination", "auspicious date", "wedding dates 2026", "Chinese zodiac", "five elements", "feng shui", "Chinese culture", "Book of Changes", "Chinese naming", "dream interpretation", "dream meaning"],
       ru: ["И-Цзин", "Книга Перемен", "китайское имя", "гадание", "благоприятные даты", "хиромантия", "китайский календарь", "фэн-шуй", "китайская культура", "выбор дат"],
       ja: ["易経", "占い", "中国名", "吉日", "手相", "夢占い", "陰陽五行", "風水", "中国の知恵", "命名"],
       ko: ["주역", "점술", "중국식 이름", "길일", "수상", "꿈 해몽", "오행", "풍수", "중국 문화", "작명"],
       uk: ["китайське ім'я", "китайські жіночі імена", "І-Цзин", "Книга змін", "ворожіння", "сприятливі дати", "хіромантія", "китайський календар", "фен-шуй", "китайська культура", "тлумачення снів"],
-    }[locale] || ["Chinese name", "I Ching", "divination", "auspicious date", "palm reading", "palmistry", "Chinese zodiac", "five elements", "feng shui", "Chinese culture", "Book of Changes", "Chinese naming"],
+    }[locale] || ["Chinese name", "I Ching", "divination", "auspicious date", "Chinese zodiac", "five elements", "feng shui", "Chinese culture", "Book of Changes", "Chinese naming"],
     openGraph: {
       title: `Chinese Culture Studio — ${meta.tagline}`,
       description: meta.ogDesc,
@@ -158,8 +158,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                       <svg className="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                     </button>
                     <div className="absolute top-full right-0 mt-1 py-2 w-48 rounded-xl border opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50" style={{ backgroundColor: "var(--bg-card)", borderColor: "var(--border-medium)", boxShadow: "0 8px 30px rgba(0,0,0,0.4)" }}>
-                      <a href={`${pathname}/palm-reading`} className="block px-4 py-2 text-sm hover:bg-white/5 transition-colors">{t("nav.palmMenu")}</a>
-                      <a href={`${pathname}/dream-interpretation`} className="block px-4 py-2 text-sm hover:bg-white/5 transition-colors">{t("nav.dreamMenu")}</a>
+                                            <a href={`${pathname}/dream-interpretation`} className="block px-4 py-2 text-sm hover:bg-white/5 transition-colors">{t("nav.dreamMenu")}</a>
                       <div className="my-1 mx-3" style={{ borderTop: "1px solid var(--border-subtle)" }} />
                       <a href={`${pathname}/tools/zodiac-calculator`} className="block px-4 py-2 text-sm hover:bg-white/5 transition-colors">{t("nav.zodiacCalc")}</a>
                       <a href={`${pathname}/tools/five-elements-test`} className="block px-4 py-2 text-sm hover:bg-white/5 transition-colors">{t("nav.fiveElementsTest")}</a>

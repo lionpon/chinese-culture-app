@@ -9,7 +9,6 @@ const ICONS: Record<string, string> = {
   naming: "🖋",
   calendar: "📅",
   divination: "☯",
-  "palm-reading": "✋",
   "dream-interpretation": "🌙",
 };
 

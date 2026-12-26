@@ -13,11 +13,11 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { type, input, free } = body as { type: string; input: Record<string, unknown>; free?: boolean };
 
-    if (!["naming", "calendar", "divination", "palm-reading", "dream-interpretation"].includes(type)) {
+    if (!["naming", "calendar", "divination", "dream-interpretation"].includes(type)) {
       return NextResponse.json({ error: "Invalid request type" }, { status: 400 });
     }
 
-    if (free && type !== "palm-reading") {
+    if (free) {
       // Check persistent cookie first — survives localStorage clear
       const cookieFreeUsed = req.cookies.get("cc_free_used");
       if (cookieFreeUsed?.value === "1") {
@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
       type === "naming" ? "/naming" :
       type === "calendar" ? "/calendar" :
       type === "divination" ? "/divination" :
-      type === "palm-reading" ? "/palm-reading" : "/dream-interpretation";
+      "/dream-interpretation";
     const cancelReturn = `${getAppUrl()}${locale === "en" ? "" : `/${locale}`}${pagePath}`;
 
     // PayPal Standard — supports PayPal accounts + credit/debit cards for overseas users

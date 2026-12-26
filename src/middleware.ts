@@ -38,13 +38,12 @@ export default function middleware(req: NextRequest) {
   if (req.nextUrl.pathname === "/llms.txt") {
     const txt = [
       "# Chinese Culture Studio",
-      "> Discover ancient Chinese wisdom — I Ching divination, Chinese name creation, auspicious date selection, and palm reading.",
+      "> Discover ancient Chinese wisdom — I Ching divination, Chinese name creation, auspicious date selection, and dream interpretation.",
       "",
       "## Core Tools",
       `- [I Ching Divination](${BASE_URL}/divination): Traditional 3-coin method with hexagram interpretations.`,
       `- [Chinese Name Creation](${BASE_URL}/naming): Authentic names based on Bazi and Five Elements.`,
       `- [Auspicious Date Selection](${BASE_URL}/calendar): Favorable dates from the Chinese almanac.`,
-      `- [Palm Reading](${BASE_URL}/palm-reading): AI-powered palm line analysis.`,
       "",
       "## Guides",
       `- [I Ching Beginner](${BASE_URL}/guide/iching-beginner) · [Full Guide](${BASE_URL}/guide/iching)`,

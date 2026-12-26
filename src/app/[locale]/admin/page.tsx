@@ -36,13 +36,13 @@ function flag(country: string): string {
 }
 
 const MODULE_NAMES: Record<string, string> = {
-  naming: "取名", calendar: "择日", divination: "占卜", "palm-reading": "手相",
+  naming: "取名", calendar: "择日", divination: "占卜",
 };
 const MODULE_COLORS: Record<string, string> = {
-  naming: "#a855f7", calendar: "#3b82f6", divination: "#f59e0b", "palm-reading": "#ec4899",
+  naming: "#a855f7", calendar: "#3b82f6", divination: "#f59e0b",
 };
-const ALL_MODULES = ["naming", "calendar", "divination", "palm-reading"];
-const FREE_MODULES = ["naming", "calendar", "divination"]; // palm-reading is never free
+const ALL_MODULES = ["naming", "calendar", "divination"];
+const FREE_MODULES = ["naming", "calendar", "divination"];
 
 function DailySocialPosts({ token }: { token: string }) {
   const [posts, setPosts] = useState<{

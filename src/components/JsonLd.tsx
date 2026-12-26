@@ -9,7 +9,7 @@ export default function JsonLd() {
       url: BASE_URL,
       sameAs: [BASE_URL],
       description:
-        "Free I Ching divination, Chinese name reading, auspicious date selection, and palm reading. Discover ancient Chinese wisdom online.",
+        "Free I Ching divination, Chinese name reading, auspicious date selection, and dream interpretation. Discover ancient Chinese wisdom online.",
     },
     {
       "@context": "https://schema.org",
@@ -29,7 +29,7 @@ export default function JsonLd() {
       name: "Chinese Culture Studio",
       url: BASE_URL,
       description:
-        "Cultural experiences based on Chinese classics: name creation, auspicious date selection, I Ching divination, and palm reading. Pay what you want (from $5.99).",
+        "Cultural experiences based on Chinese classics: name creation, auspicious date selection, I Ching divination, and dream interpretation. Pay what you want (from $5.99).",
       applicationCategory: "LifestyleApplication",
       operatingSystem: "Web",
       offers: {

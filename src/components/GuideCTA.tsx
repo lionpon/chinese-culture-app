@@ -10,7 +10,7 @@ export default function GuideCTA({
   variant = "card",
 }: {
   href: string;
-  service: "naming" | "calendar" | "divination" | "palm-reading" | "dream-interpretation";
+  service: "naming" | "calendar" | "divination" | "dream-interpretation";
   variant?: "card" | "inline" | "sticky";
 }) {
   const t = useTranslations("guide");
@@ -19,7 +19,6 @@ export default function GuideCTA({
     naming: { title: t("cta.naming.title"), desc: t("cta.naming.desc"), cta: t("cta.naming.cta"), icon: "🖋" },
     calendar: { title: t("cta.calendar.title"), desc: t("cta.calendar.desc"), cta: t("cta.calendar.cta"), icon: "📅" },
     divination: { title: t("cta.divination.title"), desc: t("cta.divination.desc"), cta: t("cta.divination.cta"), icon: "☯" },
-    "palm-reading": { title: t("cta.palm.title"), desc: t("cta.palm.desc"), cta: t("cta.palm.cta"), icon: "✋" },
     "dream-interpretation": { title: t("cta.dream.title"), desc: t("cta.dream.desc"), cta: t("cta.dream.cta"), icon: "🌙" },
   };
 

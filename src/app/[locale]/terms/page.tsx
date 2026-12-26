@@ -48,23 +48,7 @@ export default function TermsPage({ params }: { params: { locale: string } }) {
         our side, a refund will be issued.
       </p>
 
-      <h2>4. Biometric Data Consent (Palm Reading)</h2>
-      <p>
-        By using the Palm Reading service, you explicitly consent to the capture and transient processing
-        of your palm photograph for the sole purpose of generating a palmistry reading. You acknowledge that:
-      </p>
-      <ul>
-        <li>Your palm image will be held only in temporary server memory (not on disk or in a database)
-        for a maximum of 5 minutes, and will be permanently deleted immediately after your reading is generated.</li>
-        <li>The image is transmitted via OpenRouter to vision models — primarily Qwen (Alibaba Cloud),
-        with gpt-4o-mini (OpenAI) and gemini-2.0-flash (Google) as automatic fallbacks — solely for AI analysis;
-        neither OpenRouter nor these providers store or train on API-submitted data.</li>
-        <li>You are at least 18 years of age, or have obtained parental consent to use this service.</li>
-        <li>You may withdraw this consent at any time by simply not submitting the form. Once a reading
-        is generated, the image no longer exists and cannot be retrieved.</li>
-      </ul>
-
-      <h2>5. Privacy</h2>
+      <h2>4. Privacy</h2>
       <p>
         We collect minimal data necessary to provide the service. Birth information is used
         solely for algorithm calculations and is automatically deleted 7 days after processing.
@@ -72,33 +56,33 @@ export default function TermsPage({ params }: { params: { locale: string } }) {
         Please see our Privacy Policy for full details.
       </p>
 
-      <h2>6. Age Restriction</h2>
+      <h2>5. Age Restriction</h2>
       <p>
         This service is intended for users aged 18 and above. By using this service,
         you confirm that you are at least 18 years old.
       </p>
 
-      <h2>7. Intellectual Property</h2>
+      <h2>6. Intellectual Property</h2>
       <p>
         The classical texts referenced (Book of Songs, Songs of Chu, Analects, Book of Changes, etc.)
         are part of the world&apos;s cultural heritage. Our algorithms, unique character database,
         and presentation are proprietary.
       </p>
 
-      <h2>8. Limitation of Liability</h2>
+      <h2>7. Limitation of Liability</h2>
       <p>
         To the fullest extent permitted by law, Chinese Culture Studio shall not be liable for any
         indirect, incidental, special, consequential, or punitive damages arising from your use
         of the service. Our total liability is limited to the amount you paid for the specific reading.
       </p>
 
-      <h2>9. Changes</h2>
+      <h2>8. Changes</h2>
       <p>
         We reserve the right to modify these terms at any time. Continued use after changes
         constitutes acceptance of the new terms.
       </p>
 
-      <h2>10. Contact</h2>
+      <h2>9. Contact</h2>
       <p>
         For any questions about these terms, please contact us at contact@culture-of-china.com.
       </p>

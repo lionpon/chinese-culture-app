@@ -3,10 +3,9 @@ import { prisma } from "@/lib/db";
 import { generateNames, analyzeName } from "@/lib/naming";
 import { selectAuspiciousDays } from "@/lib/calendar";
 import { performDivination } from "@/lib/divination";
-import { readPalm } from "@/lib/palm-reading";
 import { interpretDream } from "@/lib/dream-interpretation";
 import { translateResultEnFields } from "@/lib/translate";
-import type { NamingInput, CalendarInput, DivinationInput, PalmReadingInput, DreamInterpretationInput } from "@/types";
+import type { NamingInput, CalendarInput, DivinationInput, DreamInterpretationInput } from "@/types";
 
 // Throttle for retrying result generation on PayPal-verified purchases
 // (paid=true, status=pending). 1 attempt per purchase per 60s.
@@ -18,7 +17,6 @@ async function generateResult(type: string, input: Record<string, unknown>): Pro
     case "naming": return (input.mode === "analyze") ? analyzeName(input as unknown as NamingInput) : await generateNames(input as unknown as NamingInput);
     case "calendar": return selectAuspiciousDays(input as unknown as CalendarInput);
     case "divination": return performDivination(input as unknown as DivinationInput);
-    case "palm-reading": return await readPalm(input as unknown as PalmReadingInput);
     case "dream-interpretation": return await interpretDream(input as unknown as DreamInterpretationInput);
     default: throw new Error(`Unknown type: ${type}`);
   }

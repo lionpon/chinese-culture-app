@@ -10,10 +10,9 @@ import { prisma } from "@/lib/db";
 import { generateNames, analyzeName } from "@/lib/naming";
 import { selectAuspiciousDays } from "@/lib/calendar";
 import { performDivination } from "@/lib/divination";
-import { readPalm } from "@/lib/palm-reading";
 import { interpretDream } from "@/lib/dream-interpretation";
 import { translateResultEnFields } from "@/lib/translate";
-import type { NamingInput, CalendarInput, DivinationInput, PalmReadingInput, DreamInterpretationInput } from "@/types";
+import type { NamingInput, CalendarInput, DivinationInput, DreamInterpretationInput } from "@/types";
 
 export async function completePaidPurchase(
   purchaseId: string,
@@ -53,9 +52,6 @@ export async function completePaidPurchase(
       break;
     case "divination":
       result = performDivination(input as DivinationInput);
-      break;
-    case "palm-reading":
-      result = await readPalm(input as PalmReadingInput);
       break;
     case "dream-interpretation":
       result = await interpretDream(input as DreamInterpretationInput);

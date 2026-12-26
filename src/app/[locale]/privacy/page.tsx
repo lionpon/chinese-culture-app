@@ -30,46 +30,11 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         <li><strong>Naming:</strong> Surname, gender, birth year/month/day/hour, style preference.</li>
         <li><strong>Date Selection:</strong> Date range and event type (e.g. wedding, business).</li>
         <li><strong>Divination:</strong> Optional question and casting method.</li>
-        <li><strong>Palm Reading:</strong> Palm photograph, hand side, gender (optional), age range (optional), and an optional question. See Section 3a for detailed handling.</li>
         <li><strong>Visit Analytics:</strong> Page path, country (derived from IP, not stored as IP), and referrer. Your IP address is never persisted.</li>
       </ul>
       <p>
         No account registration, email address, phone number, or full name is collected.
         All input is voluntarily provided by you when submitting a service form.
-      </p>
-
-      <h2>3a. Palm Image Processing (Biometric Data)</h2>
-      <p>
-        The Palm Reading service requires you to upload a photograph of your palm. Palm images may
-        be considered biometric data under certain privacy laws including GDPR Article 9,
-        Korea&apos;s PIPA Article 23 (Sensitive Information), and the
-        Illinois Biometric Information Privacy Act (BIPA). We take the following measures:
-      </p>
-      <ul>
-        <li><strong>Explicit Consent:</strong> You must check a consent box before submitting. This constitutes
-        your informed, explicit consent to the processing of your palm image for the sole purpose of
-        generating this reading (GDPR Art. 9(2)(a); BIPA §15(b)).</li>
-        <li><strong>No Persistent Storage:</strong> Your palm image is held only in server memory (RAM)
-        for a maximum of 5 minutes. It is never written to disk, never stored in a database, and
-        automatically deleted after the reading is generated. If you abandon the checkout process,
-        the image expires automatically within 5 minutes.</li>
-        <li><strong>Single Purpose:</strong> The image is used exclusively to generate your palm reading
-        result. It is not used for identification, authentication, profiling, or any purpose other
-        than this reading.</li>
-        <li><strong>No Training:</strong> We do not use your palm image to train machine learning models.
-        Our AI providers&apos; APIs are accessed via OpenRouter. Neither OpenRouter nor the underlying model
-        providers (Qwen / Alibaba Cloud, OpenAI, Google) train on API-submitted data.</li>
-        <li><strong>No Sale or Disclosure:</strong> We do not sell, lease, trade, or otherwise disclose
-        your palm image to any third party. It is transmitted only to OpenRouter for processing,
-        and only over encrypted (TLS) connections. Image analysis is performed by vision models served
-        through OpenRouter — primarily Qwen (Alibaba Cloud), with gpt-4o-mini (OpenAI) and
-        gemini-2.0-flash (Google) as automatic fallbacks.</li>
-        <li><strong>No Collection of Minors&apos; Data:</strong> We do not knowingly process palm images
-        from individuals under 18 years of age.</li>
-      </ul>
-      <p>
-        You may withdraw consent at any time by not submitting the form. Once a reading is generated,
-        the image has already been deleted — there is nothing retained to revoke consent for.
       </p>
 
       <h2>3. Legal Basis for Processing</h2>
@@ -78,7 +43,6 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         <li><strong>Performance of a Contract (GDPR Art. 6(1)(b); APPI Art. 16(1); PIPA Art. 15):</strong> Processing your input data to generate the service result you requested.</li>
         <li><strong>Legitimate Interest (GDPR Art. 6(1)(f); APPI Art. 16(3)):</strong> Basic visit analytics (page path, country) to understand service usage and maintain security. No IP addresses are retained.</li>
         <li><strong>Legitimate Interest — Abuse Prevention (GDPR Art. 6(1)(f); APPI Art. 16(3); PIPA Art. 15(1)(vi)):</strong> Server-side anonymous fingerprint (SHA-256 hash of IP + User-Agent) to enforce free-tier limits and prevent abuse. The hash is irreversible and contains no personal data.</li>
-        <li><strong>Explicit Consent (GDPR Art. 9(2)(a); PIPA Art. 23(1)):</strong> Palm image processing for the Palm Reading service. You provide this consent via an explicit checkbox before submission. The image is held in memory for a maximum of 5 minutes and never stored.</li>
       </ul>
 
       <h2>4. Payment Processing</h2>
@@ -170,7 +134,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
       </p>
       <ul>
         <li><strong>PayPal</strong> — Payment processing (supports PayPal accounts and major credit/debit cards). Receives only your payment instrument details (not your cultural input data).</li>
-        <li><strong>OpenRouter (OpenRouter, Inc.)</strong> — AI API gateway routing Palm Reading requests. Receives only your palm image (transmitted over encrypted TLS). Underlying model inference is performed primarily by <strong>Qwen (Alibaba Cloud)</strong>, with <strong>gpt-4o-mini (OpenAI)</strong> and <strong>gemini-2.0-flash (Google)</strong> as automatic fallbacks. Neither OpenRouter nor these providers store API-submitted images or use them for model training.</li>
+        <li><strong>OpenRouter (OpenRouter, Inc.)</strong> — AI API gateway for our text-based readings. Receives only the input you submit for a reading (transmitted over encrypted TLS). Model inference is performed primarily by <strong>DeepSeek</strong>, with <strong>Qwen (Alibaba Cloud)</strong> as an automatic fallback. Neither OpenRouter nor these providers store API-submitted data or use it for model training.</li>
         <li><strong>Render (Render Services, Inc.)</strong> — US-based cloud hosting. Our application code and database queries run on Render infrastructure.</li>
         <li><strong>Supabase, Inc.</strong> — US-based managed PostgreSQL database. All stored data resides in Supabase&apos;s us-east-1 region.</li>
       </ul>

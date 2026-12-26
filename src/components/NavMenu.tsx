@@ -48,9 +48,6 @@ export default function NavMenu() {
             </Link>
             <div className="pt-2" style={{ borderTop: "1px solid var(--border-subtle)" }}>
               <p className="text-xs px-1 mb-2" style={{ color: "var(--text-dim)" }}>{t("nav.freeTools")}</p>
-              <Link href="/palm-reading" className="text-sm py-1 block" style={{ color: "var(--text-muted)" }} onClick={() => setOpen(false)}>
-                {t("nav.palmMenu")}
-              </Link>
               <Link href="/dream-interpretation" className="text-sm py-1 block" style={{ color: "var(--text-muted)" }} onClick={() => setOpen(false)}>
                 {t("nav.dreamMenu")}
               </Link>

@@ -18,7 +18,7 @@ const CONTENT: Record<string, {
     ogTitle: "Mian Xiang Face Reading: 7 Facial Features & Their Meanings",
     ogDesc: "Mian Xiang face reading guide — 7 features: forehead, eyes, nose, mouth, ears, chin. What do yours reveal about your destiny?",
     heading: "Face Reading (Mian Xiang): Read Faces Like the Ancients",
-    subtitle: "Mian Xiang (面相) is the 3,000-year-old Chinese practice of understanding a person's character, fortune, and destiny through their facial features. Alongside palm reading and I Ching, it forms one of the three pillars of Chinese metaphysical arts. Emperors used it to select officials; today, it's used for self-understanding and relationship insight.",
+    subtitle: "Mian Xiang (面相) is the 3,000-year-old Chinese practice of understanding a person's character, fortune, and destiny through their facial features. Alongside I Ching and Bazi, it forms a pillar of Chinese metaphysical arts. Emperors used it to select officials; today, it's used for self-understanding and relationship insight.",
     directAnswer: "Face reading (mian xiang) maps fortune onto the face — the forehead for youth, the nose for wealth, the mouth for later years. This guide explains the twelve facial features, what each reveals, and how to read your own face.",
     whatTitle: "What Is Mian Xiang?",
     whatBody: "Mian Xiang divides the face into three zones (三停): the upper zone (forehead) governs youth and intellect, the middle zone (eyes to nose) governs career and relationships in midlife, and the lower zone (mouth to chin) governs later years and security. Each facial feature corresponds to an aspect of life: the nose represents wealth, the eyes represent wisdom, the mouth represents communication, and the ears represent longevity. The art is based on Taoist observation that internal character shapes external appearance over time.",
@@ -31,7 +31,7 @@ const CONTENT: Record<string, {
       { q: "What do big ears mean in Chinese face reading?", a: "Large, thick earlobes are considered very auspicious — they suggest longevity, good fortune, and strong support from others. Many depictions of Buddha show elongated earlobes for this reason." },
       { q: "Can your face change with your fortune?", a: "Yes — Mian Xiang teaches that as your inner character and life circumstances change, your facial features subtly shift over time. This is why face reading is not considered 'fortune telling' but rather a reflection of your current path." },
     ],
-    cta: "Try Palm Reading Instead",
+    cta: "Try the I Ching Instead",
   },
   ru: {
     title: "Чтение лица (Мянь Сян): значение лба, глаз, носа | Chinese Culture Studio",
@@ -163,7 +163,7 @@ export default function FaceReadingPage({ params }: Props) {
         <p className="text-sm t-body leading-relaxed">{c.whatBody}</p>
       </section>
 
-      <GuideCTA href="/palm-reading" service="palm-reading" variant="inline" />
+      <GuideCTA href="/divination" service="divination" variant="inline" />
 
       <section className="mb-6">
         <h2 className="text-lg font-semibold t-body mb-4">{c.featuresTitle}</h2>
@@ -182,12 +182,12 @@ export default function FaceReadingPage({ params }: Props) {
 
 
       <section className="card-classic p-4 sm:p-6 mb-8 text-center">
-        <p className="text-sm t-body mb-4">Face reading and palm reading are complementary arts.</p>
-        <GuideCTA href="/palm-reading" service="palm-reading" />
+        <p className="text-sm t-body mb-4">Face reading and I Ching are complementary arts.</p>
+        <GuideCTA href="/divination" service="divination" />
       </section>
 
       {/* Sticky bottom CTA — captures users who scrolled this far */}
-      <GuideCTA href="/palm-reading" service="palm-reading" variant="sticky" />
+      <GuideCTA href="/divination" service="divination" variant="sticky" />
 
       <GuideFaq faqs={c.faqs} lang={params.locale} />
     </div>

@@ -18,7 +18,6 @@ export const PRODUCT_NAMES: Record<string, string> = {
   naming: "Chinese Name Reading — Chinese Culture Studio",
   calendar: "Auspicious Date Selection — Chinese Culture Studio",
   divination: "I Ching Reading — Chinese Culture Studio",
-  "palm-reading": "Palm Reading — Chinese Culture Studio",
   "dream-interpretation": "Dream Interpretation — Chinese Culture Studio",
 };
 

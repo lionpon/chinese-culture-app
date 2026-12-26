@@ -4,10 +4,9 @@ import { prisma } from "@/lib/db";
 import { generateNames, analyzeName } from "@/lib/naming";
 import { selectAuspiciousDays } from "@/lib/calendar";
 import { performDivination } from "@/lib/divination";
-import { readPalm } from "@/lib/palm-reading";
 import { interpretDream } from "@/lib/dream-interpretation";
 import { translateResultEnFields } from "@/lib/translate";
-import type { NamingInput, CalendarInput, DivinationInput, PalmReadingInput, DreamInterpretationInput } from "@/types";
+import type { NamingInput, CalendarInput, DivinationInput, DreamInterpretationInput } from "@/types";
 
 export async function POST(req: NextRequest) {
   try {
@@ -82,7 +81,6 @@ export async function POST(req: NextRequest) {
         case "naming": result = (input.mode === "analyze") ? analyzeName(input as NamingInput) : await generateNames(input as NamingInput); break;
         case "calendar": result = selectAuspiciousDays(input as CalendarInput); break;
         case "divination": result = performDivination(input as DivinationInput); break;
-        case "palm-reading": result = await readPalm(input as PalmReadingInput); break;
         case "dream-interpretation": result = await interpretDream(input as DreamInterpretationInput); break;
         default:
           return NextResponse.json({ error: "Unknown type" }, { status: 400 });
