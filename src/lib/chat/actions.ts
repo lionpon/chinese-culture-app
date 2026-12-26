@@ -35,9 +35,10 @@ ${lang === "zh" ? r.mainHexagram.judgment.slice(0, 200) : lang === "ru" ? (r.mai
     case "zodiac_fortune": {
       const f = goatFortunes[a.animal];
       if (!f) return "这个生肖我还没学会,试试 rat/ox/tiger/rabbit/dragon/snake/horse/goat/monkey/rooster/dog/pig 之一。";
-      const sm = f.summary[lang] || f.summary.en;
-      const lm = f.luckyMonths[lang] || f.luckyMonths.en;
-      const ts = f.taisui[lang] || "";
+      const pick = (o: Record<string, string>) => (o[lang] ?? o.en) as string;
+      const sm = pick(f.summary as unknown as Record<string, string>);
+      const lm = pick(f.luckyMonths as unknown as Record<string, string>);
+      const ts = pick(f.taisui as unknown as Record<string, string>);
       const head = lang === "zh" ? `${f.animal} 在 2027 火羊年:` : lang === "ru" ? `${f.animal} в год Огненной Козы 2027:` : lang === "ja" ? `${f.animal} 2027年火の未年:` : `${f.animal} in the Fire Goat year 2027:`;
       const lbl = lang === "zh" ? "幸运月:" : lang === "ru" ? " Удачные месяцы: " : lang === "ja" ? " ラッキー月:" : " Lucky months:";
       return `${head}${sm}${lbl}${lm}。${ts ? (lang === "zh" ? "注意:" : lang === "ru" ? " Внимание: " : " Note: ") + ts : ""} ${"https://www.culture-of-china.com/goat-2027/" + a.animal}`;
