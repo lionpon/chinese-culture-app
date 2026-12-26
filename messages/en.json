@@ -230,7 +230,8 @@
     "stats": {
       "visitors": "visitors served",
       "countries": "countries",
-      "since": "since 2026"
+      "since": "since 2026",
+      "readings": "readings delivered"
     },
     "latest": {
       "title": "Latest Readings & Guides",

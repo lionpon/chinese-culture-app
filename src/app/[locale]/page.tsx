@@ -218,7 +218,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <StatsBar labels={{ visitors: t("stats.visitors"), countries: t("stats.countries"), since: t("stats.since") }} />
+      <StatsBar labels={{ visitors: t("stats.visitors"), countries: t("stats.countries"), since: t("stats.since"), readings: t("stats.readings") }} />
 
       {/* Hero CTA — primary conversion driver */}
       <div className="max-w-md mx-auto mb-8 px-4">

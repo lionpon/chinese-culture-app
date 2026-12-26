@@ -230,7 +230,8 @@
     "stats": {
       "visitors": "人の訪問者",
       "countries": "の国と地域",
-      "since": "2026年から"
+      "since": "2026年から",
+      "readings": "鑑定を提供"
     },
     "latest": {
       "title": "最新の記事とガイド",

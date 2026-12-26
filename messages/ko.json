@@ -228,7 +228,8 @@
     "stats": {
       "visitors": "명의 방문자",
       "countries": "개국",
-      "since": "2026년부터"
+      "since": "2026년부터",
+      "readings": "풀이 제공"
     },
     "latest": {
       "title": "최신 글과 가이드",
