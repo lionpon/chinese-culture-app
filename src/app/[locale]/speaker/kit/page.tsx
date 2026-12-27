@@ -75,7 +75,7 @@ export default function SpeakerKitPage() {
           <li>Register at developer.amazon.com (Alexa) or console.actions.google.com (Google)</li>
           <li>Create a custom skill, point its backend to the webhook above</li>
           <li>Get your token from contact@culture-of-china.com (free 100 calls/day; commercial $9.9/month, 2,000/day)</li>
-          <li>Note in the skill description: entertainment & cultural learning, AI assistant</li>
+          <li>Note in the skill description: entertainment & cultural learning, AI assistant — add (Beta) to the skill name during your free trial</li>
           <li>OTA: capability logic runs server-side — most upgrades need no client change; check GET /api/speaker-version in your skill startup logs</li>
           <li>Submit for certification, then ask your speaker 🎙️</li>
         </ol>

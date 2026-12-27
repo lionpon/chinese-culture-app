@@ -7,6 +7,8 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   return NextResponse.json({
     manifestVersion: 1,
+    stage: "beta",
+    stageNote: "Free trial runs as Beta. Commercial plans are served as stable — check the upgrade page for current stage.",
     skeletonVersion: "1.0.0",
     changelog: [
       "2026-12-26 v1: 9 capabilities, multi-language replies, trial & commercial plans",
