@@ -215,6 +215,10 @@ export default function HomePage() {
             <span className="text-lg">曆</span>
             {t("quickStart.calendar")}
           </Link>
+          <Link href="/speaker" onClick={() => trackClick("quick_speaker")} className="group flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-medium quick-link" style={{ borderColor: "var(--gold)" }}>
+            <span className="text-lg">🎙️</span>
+            {t("quickStart.speaker")}
+          </Link>
         </div>
       </section>
 

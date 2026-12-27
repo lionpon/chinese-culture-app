@@ -46,6 +46,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/goat-2027/pig", priority: 0.7, changeFreq: "weekly" as const },
     { path: "/goat-2027/cny-calendar", priority: 0.8, changeFreq: "weekly" as const },
     { path: "/tools/cny-greeting", priority: 0.7, changeFreq: "monthly" as const },
+    { path: "/speaker", priority: 0.8, changeFreq: "monthly" as const },
+    { path: "/speaker/kit", priority: 0.5, changeFreq: "monthly" as const },
     { path: "/about", priority: 0.5, changeFreq: "monthly" as const },
     { path: "/privacy", priority: 0.3, changeFreq: "yearly" as const },
     { path: "/terms", priority: 0.3, changeFreq: "yearly" as const },

@@ -98,7 +98,8 @@
     "quickStart": {
       "naming": "中国名を作る",
       "divination": "易経を試す",
-      "calendar": "吉日を探す"
+      "calendar": "吉日を探す",
+      "speaker": "音声スキル"
     },
     "features": {
       "naming": {

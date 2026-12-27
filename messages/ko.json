@@ -97,7 +97,8 @@
     "quickStart": {
       "naming": "중국식 이름 받기",
       "divination": "주역 시도하기",
-      "calendar": "길일 찾기"
+      "calendar": "길일 찾기",
+      "speaker": "음성 스킬"
     },
     "features": {
       "naming": {
