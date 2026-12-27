@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
       const hit = t.match(/\b(rat|ox|tiger|rabbit|dragon|snake|horse|goat|monkey|rooster|dog|pig)\b/);
       if (hit) action = { kind: "zodiac_fortune", animal: hit[1] };
     }
-    else if (/\d{4}-\d{2}-\d{2}/.test(t) && /(生肖|属|zodiac|born)/i.test(t)) action = { kind: "zodiac_from_birthdate", date: t.match(/\d{4}-\d{2}-\d{2}/)![0] };
+    else if (/\d{4}-\d{2}-\d{2}/.test(t) && /(生肖|属|zodiac|what sign|which sign)/i.test(t)) action = { kind: "zodiac_from_birthdate", date: t.match(/\d{4}-\d{2}-\d{2}/)![0] };
     else if (/\d{4}-\d{2}-\d{2}/.test(t) && /(吉|日子|结婚|婚礼|date|auspicious|wedding|搬家|moving|开业|business)/i.test(t)) {
       const ev = t.match(/wedding|engagement|business|travel|moving|contract|construction|medical|education|meeting|renovation/)?.[0] ?? (/(结婚|婚礼)/.test(t) ? "wedding" : undefined);
       action = { kind: "auspicious_date", date: t.match(/\d{4}-\d{2}-\d{2}/)![0], event: ev };

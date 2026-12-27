@@ -112,7 +112,13 @@ export async function runBotAction(a: BotAction, lang: "zh" | "ru" | "ja" | "en"
       if (!key) return "日期格式没读出来,给我 YYYY-MM-DD 的出生日期试试。";
       const f = goatFortunes[key];
       const name = zodiacAnimals.find(z => z.key === key)?.nameEn ?? key;
-      return `你的生肖是 ${name}。2027 年运势:${f.summary.en}完整逐月:https://www.culture-of-china.com/goat-2027/${key}`;
+      const ZL = {
+        zh: `你的生肖是 ${name}。2027 年运势:${f.summary.en}完整逐月:https://www.culture-of-china.com/goat-2027/${key}`,
+        ru: `Ваш знак — ${name}. 2027: ${f.summary.ru || f.summary.en} Полный разбор: https://www.culture-of-china.com/goat-2027/${key}`,
+        ja: `あなたの干支は ${name}。2027年: ${f.summary.ja || f.summary.en} 月ごと運勢: https://www.culture-of-china.com/goat-2027/${key}`,
+        en: `Your sign is ${name}. 2027: ${f.summary.en} Full month-by-month: https://www.culture-of-china.com/goat-2027/${key}`,
+      };
+      return ZL[lang] ?? ZL.en;
     }
     case "auspicious_date": {
       const d = a.date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
