@@ -587,7 +587,6 @@ export default function AdminDashboard() {
                 <th className="text-right py-2 font-medium">取名</th>
                 <th className="text-right py-2 font-medium">择日</th>
                 <th className="text-right py-2 font-medium">占卜</th>
-                <th className="text-right py-2 font-medium">手相</th>
                 <th className="text-right py-2 font-medium">Countries</th>
                 <th className="text-right py-2 font-medium">Revenue</th>
               </tr>
