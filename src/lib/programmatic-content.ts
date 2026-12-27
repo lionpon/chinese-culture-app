@@ -277,6 +277,16 @@ export async function runDailyContentPipeline() {
     { type: "dates" as const, slug: "engagement-december-2027", source: "us-curated", params: { event: "engagement", month: "december", year: 2027 } },
     { type: "dates" as const, slug: "business-january-2028", source: "us-curated", params: { event: "business", month: "january", year: 2028 } },
   ];
+  // US 批次2(12/27): 婚礼全月覆盖 + 搬家/开业/出行/签约长尾
+  usQueue.push(
+    ...["january", "february", "march", "april", "july", "august", "november", "december"].map(mo => ({ type: "dates" as const, slug: "wedding-" + mo + "-2027", source: "us-curated", params: { event: "wedding", month: mo, year: 2027 } })),
+    ...["september", "october", "november"].map(mo => ({ type: "dates" as const, slug: "moving-" + mo + "-2027", source: "us-curated", params: { event: "moving", month: mo, year: 2027 } })),
+    { type: "dates" as const, slug: "business-march-2027", source: "us-curated", params: { event: "business", month: "march", year: 2027 } },
+    { type: "dates" as const, slug: "travel-july-2027", source: "us-curated", params: { event: "travel", month: "july", year: 2027 } },
+    { type: "dates" as const, slug: "contract-january-2027", source: "us-curated", params: { event: "contract", month: "january", year: 2027 } },
+    { type: "dates" as const, slug: "engagement-june-2027", source: "us-curated", params: { event: "engagement", month: "june", year: 2027 } }
+  );
+
   const seenUs = new Set<string>();
   for (const c of [...usQueue, ...candidates]) {
     if (!seenUs.has(c.slug)) { seenUs.add(c.slug); }
