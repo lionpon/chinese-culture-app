@@ -158,6 +158,7 @@ function DailySocialPosts({ token }: { token: string }) {
 export default function AdminDashboard() {
   const [botStats, setBotStats] = useState<{ opens: number; messages: number; todayOpens: number; todayMessages: number; crawler?: { sweeper: number; aiBot: number; blocked: number; sweeper24: number; blocked24: number } } | null>(null);
   const [subsPage, setSubsPage] = useState(1);
+  const [pagesPage, setPagesPage] = useState(1);
   const [botPage, setBotPage] = useState(1);
   const [subsList, setSubsList] = useState<{ email: string; source: string; zodiac: string | null; tenant: string; active: boolean; createdAt: string }[]>([]);
   const [botSessions, setBotSessions] = useState<{ sessionid: string; count: number; country: string; referrer: string; page: string; lang: string; lastat: string; firstmsg: string; messages: { role: string; text: string; at: string }[] }[]>([]);
@@ -348,10 +349,11 @@ export default function AdminDashboard() {
         {/* Page Visits */}
         <div className="card-classic p-4 sm:p-6">
           <h2 className="text-sm font-semibold t-body mb-4">Page Visits Today</h2>
-          <div className="space-y-2">
+          <div className="space-y-2 scroll-frame pr-1">
             {today?.pages &&
               Object.entries(today.pages)
                 .sort(([, a], [, b]) => b - a)
+                .slice((pagesPage - 1) * 10, pagesPage * 10)
                 .map(([p, n]) => (
                   <div key={p} className="flex items-center justify-between text-xs">
                     <span className="t-body">{p === "/" ? "Home" : p.slice(1).charAt(0).toUpperCase() + p.slice(2)}</span>
@@ -362,12 +364,19 @@ export default function AdminDashboard() {
               <p className="text-xs t-muted">No data yet.</p>
             )}
           </div>
+          {today?.pages && Object.keys(today.pages).length > 10 && (
+            <div className="flex justify-center gap-1 mt-3">
+              {Array.from({ length: Math.ceil(Object.keys(today.pages).length / 10) }, (_, i) => (
+                <button key={i} onClick={() => setPagesPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minHeight: "2rem", backgroundColor: pagesPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: pagesPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Revenue by Type */}
         <div className="card-classic p-4 sm:p-6">
           <h2 className="text-sm font-semibold t-body mb-4">Revenue by Service</h2>
-          <div className="space-y-3">
+          <div className="space-y-3 scroll-frame pr-1">
             {today?.byType &&
               Object.entries(today.byType).map(([type, data]) => (
                 <div key={type}>
