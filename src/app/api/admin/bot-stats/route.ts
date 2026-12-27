@@ -19,7 +19,14 @@ export async function GET(req: NextRequest) {
       prisma.$queryRawUnsafe<{ n: number }[]>(`SELECT count(*)::int AS n FROM "Visit" WHERE page='__click__:bot_open' AND to_char(${BJ},'YYYY-MM-DD') = '${today}'`),
       prisma.$queryRawUnsafe<{ n: number }[]>(`SELECT count(*)::int AS n FROM "Visit" WHERE page='__click__:bot_message_sent' AND to_char(${BJ},'YYYY-MM-DD') = '${today}'`),
     ]);
-    return NextResponse.json({ opens, messages, todayOpens: todayOpens[0]?.n ?? 0, todayMessages: todayMessages[0]?.n ?? 0 });
+    const [sweeper, aiBot, blocked, sweeper24, blocked24] = await Promise.all([
+      prisma.visit.count({ where: { uaClass: "sweeper" } }),
+      prisma.visit.count({ where: { uaClass: "ai-bot" } }),
+      prisma.visit.count({ where: { uaClass: "blocked" } }),
+      prisma.$queryRawUnsafe<{ n: number }[]>(`SELECT count(*)::int AS n FROM "Visit" WHERE uaClass='sweeper' AND "createdAt" > now() - interval '24 hours'`),
+      prisma.$queryRawUnsafe<{ n: number }[]>(`SELECT count(*)::int AS n FROM "Visit" WHERE uaClass='blocked' AND "createdAt" > now() - interval '24 hours'`),
+    ]);
+    return NextResponse.json({ opens, messages, todayOpens: todayOpens[0]?.n ?? 0, todayMessages: todayMessages[0]?.n ?? 0, crawler: { sweeper, aiBot, blocked, sweeper24: sweeper24[0]?.n ?? 0, blocked24: blocked24[0]?.n ?? 0 } });
   } catch (e) {
     return NextResponse.json({ error: String(e) }, { status: 500 });
   }

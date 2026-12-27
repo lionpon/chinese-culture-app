@@ -165,6 +165,15 @@ export async function POST(req: NextRequest) {
     const nowMs = Date.now();
     const coolUntil = cooldownMap.get(sweepFp) || 0;
     if (nowMs < coolUntil) {
+      // 限频落库观察(每指纹每分钟最多 1 条 blocked, 不影响统计 isDatacenter=true)
+      const blockedKey = "blk:" + sweepFp;
+      const lastBlocked = cooldownMap.get(blockedKey) || 0;
+      if (nowMs - lastBlocked > 60_000) {
+        cooldownMap.set(blockedKey, nowMs);
+        await prisma.visit.create({
+          data: { page: storedPage, country, city, region, referrer, isDatacenter: true, uaClass: "blocked" },
+        }).catch(() => {});
+      }
       return NextResponse.json({ ok: true, skipped: "cooldown" }, { status: 429 });
     }
     if (isSweeper) { cooldownMap.set(sweepFp, nowMs + COOLDOWN_MS); }

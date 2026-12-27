@@ -156,7 +156,7 @@ function DailySocialPosts({ token }: { token: string }) {
 }
 
 export default function AdminDashboard() {
-  const [botStats, setBotStats] = useState<{ opens: number; messages: number; todayOpens: number; todayMessages: number } | null>(null);
+  const [botStats, setBotStats] = useState<{ opens: number; messages: number; todayOpens: number; todayMessages: number; crawler?: { sweeper: number; aiBot: number; blocked: number; sweeper24: number; blocked24: number } } | null>(null);
   const [botSessions, setBotSessions] = useState<{ sessionid: string; count: number; country: string; referrer: string; page: string; lang: string; lastat: string; firstmsg: string; messages: { role: string; text: string; at: string }[] }[]>([]);
   const [reports, setReports] = useState<ReportData[]>([]);
   const [today, setToday] = useState<ReportData | null>(null);
@@ -391,6 +391,16 @@ export default function AdminDashboard() {
               <div><p className="text-2xl font-bold" style={{ color: "var(--gold)" }}>{botStats.todayMessages}</p><p className="text-xs t-muted">今日消息</p><p className="text-xs t-dim">累计 {botStats.messages}</p></div>
             </div>
           ) : <p className="text-xs t-muted">加载中…</p>}
+          {botStats?.crawler && (
+            <div className="mt-4 pt-3" style={{ borderTop: "1px solid var(--border-subtle)" }}>
+              <p className="text-xs font-semibold t-body mb-2">🛡️ 反爬拦截</p>
+              <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                <div><p className="font-bold" style={{ color: "var(--vermilion)" }}>{botStats.crawler.blocked24}</p><p className="t-muted">今日拦截</p><p className="t-dim">累计 {botStats.crawler.blocked}</p></div>
+                <div><p className="font-bold" style={{ color: "var(--gold)" }}>{botStats.crawler.sweeper24}</p><p className="t-muted">今日清扫</p><p className="t-dim">累计 {botStats.crawler.sweeper}</p></div>
+                <div><p className="font-bold" style={{ color: "var(--gold)" }}>{botStats.crawler.aiBot}</p><p className="t-muted">AI 引用</p><p className="t-dim">累计</p></div>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Bot 会话审计 (12/26) */}
