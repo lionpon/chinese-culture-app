@@ -165,7 +165,7 @@ export async function runBotAction(a: BotAction, lang: "zh" | "ru" | "ja" | "en"
       return L[lang] ?? L.en;
     }
     case "naming_generate": {
-      const d = a.date.match(/^(d{4})-(d{2})-(d{2})$/);
+      const d = a.date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if (!d) return lang === "zh" ? "出生日期格式没读出来,给我 YYYY-MM-DD。" : "I could not read the birth date — send it as YYYY-MM-DD.";
       const input = { gender: a.gender, birthYear: +d[1], birthMonth: +d[2], birthDay: +d[3], birthHour: a.hour || 8 };
       try {
