@@ -2,12 +2,11 @@
 """
 五语言音箱安装使用说明书生成器(桌面交付物)
 用法:
-  python scripts/gen-speaker-manuals.py [输出目录]          # 默认桌面
-  python scripts/gen-speaker-manuals.py --all [输出目录]    # 连中文单语版一起重新生成
-生成:
-  音箱安装使用说明书_五语言.docx/.txt       (五语言合订本)
-  Speaker_Skill_Manual_{en,ru,ja,uk}.docx/.txt
-  [--all] 音箱安装使用说明书.docx/.txt      (中文单语版)
+  python scripts/gen-speaker-manuals.py [输出目录]              # 默认桌面:只生成五语言合订本
+  python scripts/gen-speaker-manuals.py --singles [输出目录]    # 追加生成 5 个单语版(按需)
+生成(国际惯例:一份说明书含 5 种语言版本,默认唯一交付物 = 合订本):
+  音箱安装使用说明书_五语言.docx/.txt   (五语言合订本: 中/英/俄/日/乌)
+  [--singles] 音箱安装使用说明书.docx/.txt + Speaker_Skill_Manual_{en,ru,ja,uk}.docx/.txt
 内容与 docs/speaker-kit/INSTALL-*.md 同源;任何功能/政策变更后按说明书同步惯例重跑本脚本。
 """
 import sys
@@ -374,7 +373,7 @@ def _page_break(doc):
     p.add_run().add_break(WD_BREAK.PAGE)
 
 
-def build_docx(out_dir, gen_all):
+def build_docx(out_dir, gen_singles):
     doc = Document()
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Mm(210), Mm(297)
@@ -385,9 +384,9 @@ def build_docx(out_dir, gen_all):
         first = False
         render_language_docx(doc, L[key], single=False)
     doc.save(str(out_dir / COMBINED_FILES[0]))
+    if not gen_singles:
+        return
     for key in ORDER:
-        if key == "zh" and not gen_all:
-            continue
         d = Document()
         s = d.sections[0]
         s.page_width, s.page_height = Mm(210), Mm(297)
@@ -421,7 +420,7 @@ def render_language_txt(lang, single=False):
     return lines
 
 
-def build_txt(out_dir, gen_all):
+def build_txt(out_dir, gen_singles):
     parts = [
         "# 智能音箱技能 · 安装使用说明书(五语言合订本 · 2026-12-27)",
         "",
@@ -435,23 +434,23 @@ def build_txt(out_dir, gen_all):
         parts += body[:-3]
         parts += ["", ""]
     (out_dir / COMBINED_FILES[1]).write_text("\n".join(parts), encoding="utf-8")
+    if not gen_singles:
+        return
     for key in ORDER:
-        if key == "zh" and not gen_all:
-            continue
         text = "\n".join(render_language_txt(L[key], single=True)) + "\n"
         (out_dir / SINGLE_FILES[key][1]).write_text(text, encoding="utf-8")
 
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    gen_all = "--all" in sys.argv[1:]
+    gen_singles = "--singles" in sys.argv[1:]
     out_dir = Path(args[0]) if args else Path.home() / "Desktop"
     out_dir.mkdir(parents=True, exist_ok=True)
-    build_docx(out_dir, gen_all)
-    build_txt(out_dir, gen_all)
+    build_docx(out_dir, gen_singles)
+    build_txt(out_dir, gen_singles)
     made = [COMBINED_FILES[0], COMBINED_FILES[1]]
-    for key in ORDER:
-        if key != "zh" or gen_all:
+    if gen_singles:
+        for key in ORDER:
             made += list(SINGLE_FILES[key])
     for f in made:
         print("OK", out_dir / f)
