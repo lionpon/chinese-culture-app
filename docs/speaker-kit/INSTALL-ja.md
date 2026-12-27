@@ -12,3 +12,4 @@
 8. **話しかける**:「アレクサ、Chinese Fortune を開いて、今日の卦」。
 
 > 機能はサーバー側で自動更新。スケルトンの更新は https://www.culture-of-china.com/api/speaker-version で確認。
+> Support: contact@culture-of-china.com

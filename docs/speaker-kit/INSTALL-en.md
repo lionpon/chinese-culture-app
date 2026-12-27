@@ -12,3 +12,4 @@
 8. **Talk**: "Alexa, open Chinese Fortune — today's hexagram".
 
 > Upgrades happen server-side automatically; check https://www.culture-of-china.com/api/speaker-version for skeleton updates.
+> Support: contact@culture-of-china.com

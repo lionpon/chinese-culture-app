@@ -82,6 +82,7 @@ export default function SpeakerKitPage() {
         <p className="text-xs t-muted mt-3">Skill-side compliance (platform policies) is the skill owner&apos;s responsibility; the API side is ours. All technology used is public open-source — no proprietary or patented components. Full security design: SPEAKER_SECURITY.md in the public repo.</p>
       </section>
 
+      <p className="text-center text-sm mb-2">Support: <span className="t-gold">contact@culture-of-china.com</span></p>
       <p className="text-center text-sm mb-8"><Link href="/speaker" className="underline t-gold">← Back to speaker page</Link></p>
     </div>
   );

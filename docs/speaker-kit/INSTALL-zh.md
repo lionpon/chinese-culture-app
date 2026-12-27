@@ -29,3 +29,4 @@
 「Alexa,打开 Chinese Fortune,今天一卦」
 
 > 升级/故障:能力逻辑都在云端,升级自动完成;骨架更新看 https://www.culture-of-china.com/api/speaker-version
+> 技术支持:contact@culture-of-china.com

@@ -12,3 +12,4 @@
 8. **Говоріть**: «Alexa, відкрий Chinese Fortune — гексаграма дня».
 
 > Оновлення відбуваються на сервері автоматично; версії скелета: https://www.culture-of-china.com/api/speaker-version
+> Support: contact@culture-of-china.com

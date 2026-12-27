@@ -71,6 +71,8 @@ export default function SpeakerPage() {
         <p className="text-sm t-body">For the self-hosted path, write to <span className="t-gold">contact@culture-of-china.com</span> with your name and intended use — we will issue your dedicated token (stored hashed; shown to you once). Commercial users upgrade at <Link href="/speaker/upgrade" className="underline t-gold">/speaker/upgrade</Link>.</p>
       </section>
 
+      <p className="text-center text-xs mb-8" style={{ color: "var(--text-muted)" }}>Support: <span className="t-gold">contact@culture-of-china.com</span></p>
+
       <GuideCTA href="/goat-2027" service="divination" />
     </div>
   );
