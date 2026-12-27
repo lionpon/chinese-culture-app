@@ -3,6 +3,38 @@ import { prisma } from "@/lib/db";
 import { isDatacenterIp, isDatacenterCity, isCountryRateSaturated, isHighRiskScraperCountry, COUNTRY_DAILY_MAX, COUNTRY_DAILY_WINDOW_MS } from "@/lib/bot-filter";
 
 // UA 大类归因(12/26 加: 定位脉冲流量来源,不存完整 UA——隐私合规)
+// 多语言清扫检测器(12/27): 同指纹10分钟内扫同一页面≥4语言 = 爬虫签名
+// 轻量内存版(单实例), 命中者统计剔除(isDatacenter=true) + uaClass 标 sweeper
+const sweepMap = new Map<string, { pages: Map<string, Set<string>>; ts: number }>();
+const SWEEP_WINDOW_MS = 10 * 60_000;
+const SWEEP_LANGS = 4;
+function stripLocale(path: string): string {
+  return path.replace(/^\/(ru|ja|ko|uk)(?=\/|$)/, '');
+}
+function langOf(path: string): string {
+  const m = path.match(/^\/(ru|ja|ko|uk)(?=\/|$)/);
+  return m ? m[1] : 'en';
+}
+function detectSweep(fp: string, path: string): boolean {
+  if (!fp || fp === 'unknown') return false;
+  const now = Date.now();
+  if (sweepMap.size > 3000) { // 内存上限, 清最旧一半
+    const keys = Array.from(sweepMap.keys()).slice(0, 1500);
+    for (const k of keys) sweepMap.delete(k);
+  }
+  let entry = sweepMap.get(fp);
+  if (!entry || now - entry.ts > SWEEP_WINDOW_MS) {
+    entry = { pages: new Map(), ts: now };
+    sweepMap.set(fp, entry);
+  }
+  entry.ts = now;
+  const stem = stripLocale(path);
+  let langs = entry.pages.get(stem);
+  if (!langs) { langs = new Set(); entry.pages.set(stem, langs); }
+  langs.add(langOf(path));
+  return langs.size >= SWEEP_LANGS;
+}
+
 function classifyUA(ua: string): string {
   if (!ua) return "";
   const u = ua.toLowerCase();
@@ -112,8 +144,13 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    // 清扫签名检测
+    const sweepFpRaw = ip + "|" + (req.headers.get("user-agent") || "");
+    const sweepFp = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sweepFpRaw)))).map(b => b.toString(16).padStart(2, "0")).join("");
+    const isSweeper = detectSweep(sweepFp, storedPage);
+
     await prisma.visit.create({
-      data: { page: storedPage, country, city, region, referrer, isDatacenter: isDC, uaClass: classifyUA(req.headers.get("user-agent") || "") },
+      data: { page: storedPage, country, city, region, referrer, isDatacenter: isDC || isSweeper, uaClass: isSweeper ? "sweeper" : classifyUA(req.headers.get("user-agent") || "") },
     });
 
     return NextResponse.json({ ok: true });
