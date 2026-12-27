@@ -13,7 +13,10 @@ export default function SpeakerKitPage() {
     <div className="max-w-3xl mx-auto px-3 sm:px-4 py-8">
       <AnalyticsTracker />
       <h1 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: "var(--text-primary)" }}>📦 Speaker Kit</h1>
-      <p className="text-sm mb-6" style={{ color: "var(--text-muted)" }}>Everything you need to run the skill on your own developer account. Full guide also at <span className="t-gold">docs/speaker-kit</span> in the public repo.</p>
+      <p className="text-sm mb-3" style={{ color: "var(--text-muted)" }}>Everything you need to run the skill on your own developer account. Full guide also at <span className="t-gold">docs/speaker-kit</span> in the public repo.</p>
+      <div className="rounded-xl border p-3 mb-6 text-center" style={{ borderColor: "var(--gold)", backgroundColor: "var(--gold-subtle)" }}>
+        <p className="text-sm font-bold" style={{ color: "var(--gold)" }}>🤝 傻瓜式安装:全程照提示点,唯一需要你输入的 = 粘贴一次你的 API token</p>
+      </div>
 
       <section className="card-classic p-4 sm:p-6 mb-6">
         <h2 className="text-sm font-semibold t-body mb-3">1 · API endpoints</h2>
@@ -42,6 +45,28 @@ export default function SpeakerKitPage() {
   const j = await r.json();
   return j.reply; // plain text -> convert to SSML for speech
 }`}</pre>
+      </section>
+
+      <section className="card-classic p-4 sm:p-6 mb-6">
+        <h2 className="text-sm font-semibold t-body mb-3">2.5 · Recommended skill names</h2>
+        <p className="text-sm t-body">Short and easy for voice recognition:</p>
+        <ul className="space-y-1 text-sm t-gold list-disc list-inside mt-2">
+          <li>Chinese Fortune</li>
+          <li>Chinese Culture</li>
+          <li>Fortune of China</li>
+        </ul>
+        <p className="text-xs t-muted mt-2">Naming rules: no generic words, no trademarks, must pass platform certification, must not conflict with existing skills.</p>
+      </section>
+
+      <section className="card-classic p-4 sm:p-6 mb-6">
+        <h2 className="text-sm font-semibold t-body mb-3">🌍 Install guides (multi-language, 8 simple steps)</h2>
+        <ul className="space-y-1 text-sm list-disc list-inside">
+          <li><a className="underline t-gold" href="https://github.com/lionpon/chinese-culture-app/blob/master/docs/speaker-kit/INSTALL-zh.md" target="_blank" rel="noopener noreferrer">中文</a></li>
+          <li><a className="underline t-gold" href="https://github.com/lionpon/chinese-culture-app/blob/master/docs/speaker-kit/INSTALL-en.md" target="_blank" rel="noopener noreferrer">English</a></li>
+          <li><a className="underline t-gold" href="https://github.com/lionpon/chinese-culture-app/blob/master/docs/speaker-kit/INSTALL-ru.md" target="_blank" rel="noopener noreferrer">Русский</a></li>
+          <li><a className="underline t-gold" href="https://github.com/lionpon/chinese-culture-app/blob/master/docs/speaker-kit/INSTALL-ja.md" target="_blank" rel="noopener noreferrer">日本語</a></li>
+          <li><a className="underline t-gold" href="https://github.com/lionpon/chinese-culture-app/blob/master/docs/speaker-kit/INSTALL-uk.md" target="_blank" rel="noopener noreferrer">Українська</a></li>
+        </ul>
       </section>
 
       <section className="card-classic p-4 sm:p-6 mb-8">
