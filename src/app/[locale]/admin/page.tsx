@@ -157,6 +157,7 @@ function DailySocialPosts({ token }: { token: string }) {
 
 export default function AdminDashboard() {
   const [botStats, setBotStats] = useState<{ opens: number; messages: number; todayOpens: number; todayMessages: number; crawler?: { sweeper: number; aiBot: number; blocked: number; sweeper24: number; blocked24: number } } | null>(null);
+  const [subsList, setSubsList] = useState<{ email: string; source: string; zodiac: string | null; tenant: string; active: boolean; createdAt: string }[]>([]);
   const [botSessions, setBotSessions] = useState<{ sessionid: string; count: number; country: string; referrer: string; page: string; lang: string; lastat: string; firstmsg: string; messages: { role: string; text: string; at: string }[] }[]>([]);
   const [reports, setReports] = useState<ReportData[]>([]);
   const [today, setToday] = useState<ReportData | null>(null);
@@ -179,6 +180,11 @@ export default function AdminDashboard() {
       const r = await fetch("/api/admin/bot-stats");
       const j = await r.json();
       setBotStats(j);
+    } catch { /* noop */ }
+    try {
+      const r3 = await fetch("/api/admin/subscribers", { headers: { "x-admin-token": token } });
+      const j3 = await r3.json();
+      if (Array.isArray(j3.subscribers)) setSubsList(j3.subscribers);
     } catch { /* noop */ }
     try {
       const r2 = await fetch("/api/admin/bot-chats", { headers: { "x-admin-token": token } });
@@ -577,36 +583,70 @@ export default function AdminDashboard() {
       <div className="card-classic p-4 sm:p-6">
         <h2 className="text-sm font-semibold t-body mb-4">7日汇总明细</h2>
         <div className="overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="w-full text-xs table-fixed">
             <thead>
               <tr className="t-muted border-b border-stone-100">
-                <th className="text-left py-2 font-medium">Date</th>
-                <th className="text-right py-2 font-medium">Visits</th>
-                <th className="text-right py-2 font-medium">Trials</th>
-                <th className="text-right py-2 font-medium">Subs</th>
-                <th className="text-right py-2 font-medium">取名</th>
-                <th className="text-right py-2 font-medium">择日</th>
-                <th className="text-right py-2 font-medium">占卜</th>
-                <th className="text-right py-2 font-medium">Countries</th>
-                <th className="text-right py-2 font-medium">Revenue</th>
+                <th className="text-left py-2 px-2 font-medium whitespace-nowrap w-[11%]">Date</th>
+                <th className="text-right py-2 px-1 font-medium whitespace-nowrap">Visits</th>
+                <th className="text-right py-2 px-1 font-medium whitespace-nowrap">Trials</th>
+                <th className="text-right py-2 px-1 font-medium whitespace-nowrap">Subs</th>
+                <th className="text-right py-2 px-1 font-medium whitespace-nowrap">取名</th>
+                <th className="text-right py-2 px-1 font-medium whitespace-nowrap">择日</th>
+                <th className="text-right py-2 px-1 font-medium whitespace-nowrap">占卜</th>
+                <th className="text-right py-2 px-1 font-medium whitespace-nowrap">Countries</th>
+                <th className="text-right py-2 px-2 font-medium whitespace-nowrap">Revenue</th>
               </tr>
             </thead>
             <tbody>
               {reports.map((r) => (
                   <tr key={r.date} className="border-b border-stone-50 hover:bg-chip/50">
-                    <td className="py-2 t-body">{r.date}</td>
-                    <td className="py-2 text-right" style={{ color: "var(--accent)" }}>{r.visits}</td>
-                    <td className="py-2 text-right t-gold font-medium">{r.freeTrials ?? 0}</td>
-                    <td className="py-2 text-right text-indigo-600 font-medium">{r.subscribers ?? 0}</td>
+                    <td className="py-2 px-2 t-body whitespace-nowrap">{r.date}</td>
+                    <td className="py-2 px-1 text-right whitespace-nowrap" style={{ color: "var(--accent)" }}>{r.visits}</td>
+                    <td className="py-2 px-1 text-right t-gold font-medium whitespace-nowrap">{r.freeTrials ?? 0}</td>
+                    <td className="py-2 px-1 text-right text-indigo-600 font-medium whitespace-nowrap">{r.subscribers ?? 0}</td>
                     {ALL_MODULES.map((m) => (
-                      <td key={m} className="py-2 text-right t-muted">
+                      <td key={m} className="py-2 px-1 text-right t-muted whitespace-nowrap">
                         {r.freeTrialsByType?.[m] || 0}
                       </td>
                     ))}
-                    <td className="py-2 text-right t-body">{r.uniqueCountries}</td>
-                    <td className="py-2 text-right" style={{ color: "var(--jade)" }}>${r.revenue}</td>
+                    <td className="py-2 px-1 text-right t-body whitespace-nowrap">{r.uniqueCountries}</td>
+                    <td className="py-2 px-2 text-right whitespace-nowrap" style={{ color: "var(--jade)" }}>${r.revenue}</td>
                   </tr>
                 ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* 订阅用户管理 (12/27) */}
+      <div className="card-classic p-4 sm:p-6 mb-6">
+        <h2 className="text-sm font-semibold t-body mb-3">📮 订阅用户管理（{subsList.length} 人）</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="t-muted border-b border-stone-100">
+                <th className="text-left py-2 px-2 font-medium">Email</th>
+                <th className="text-left py-2 px-1 font-medium">来源</th>
+                <th className="text-left py-2 px-1 font-medium">生肖</th>
+                <th className="text-left py-2 px-1 font-medium">状态</th>
+                <th className="text-left py-2 px-1 font-medium">订阅时间</th>
+                <th className="text-right py-2 px-2 font-medium">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {subsList.map(u => (
+                <tr key={u.email} className="border-b border-stone-50">
+                  <td className="py-2 px-2 t-body">{u.email}</td>
+                  <td className="py-2 px-1 t-muted">{u.source}</td>
+                  <td className="py-2 px-1 t-muted">{u.zodiac || "—"}</td>
+                  <td className="py-2 px-1"><span className="px-1.5 py-0.5 rounded-full text-[10px]" style={{ backgroundColor: u.active ? "var(--gold-subtle)" : "var(--bg-surface-hover)", color: u.active ? "var(--gold)" : "var(--text-dim)" }}>{u.active ? "活跃" : "停用"}</span></td>
+                  <td className="py-2 px-1 t-muted whitespace-nowrap">{new Date(u.createdAt).toLocaleDateString("zh-CN")}</td>
+                  <td className="py-2 px-2 text-right whitespace-nowrap">
+                    <button onClick={async () => { await fetch("/api/admin/subscribers", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-token": token }, body: JSON.stringify({ action: u.active ? "deactivate" : "activate", email: u.email }) }); fetchBot(); }} className="text-[10px] px-2 py-1 rounded-lg" style={{ minHeight: "2rem", backgroundColor: "var(--bg-surface-hover)", color: "var(--gold)", border: "1px solid var(--border-subtle)" }}>{u.active ? "停用" : "启用"}</button>
+                    <button onClick={async () => { if (!confirm("确定删除 " + u.email + " ?(GDPR 删除权)")) return; await fetch("/api/admin/subscribers", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-token": token }, body: JSON.stringify({ action: "delete", email: u.email }) }); fetchBot(); }} className="text-[10px] px-2 py-1 rounded-lg ml-1" style={{ minHeight: "2rem", backgroundColor: "var(--bg-surface-hover)", color: "var(--vermilion)", border: "1px solid var(--border-subtle)" }}>删除</button>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
