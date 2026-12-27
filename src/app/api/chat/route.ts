@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
     else if (/(习俗|tradition|custom|lunar new year day|春节)/i.test(t)) action = { kind: "festival_info" };
     else if (/(在哪里|怎么用|where|how do i|导航|去哪)/i.test(t)) action = { kind: "site_help" };
     else if (/(起名|取名|名字|中文名|name for|chinese name|baby name)/i.test(t)) {
-      const dMatch = t.match(/d{4}-d{2}-d{2}/);
+      const dMatch = t.match(/\d{4}-\d{2}-\d{2}/);
       const gMatch = t.match(/女|female|girl|f|男|male|boy|m/i);
       if (dMatch && gMatch) {
         const gender: "male" | "female" = /女|female|girl|f/i.test(t) ? "female" : "male";
