@@ -13,6 +13,7 @@ export async function GET() {
     changelog: [
       "2026-12-26 v1: 9 capabilities, multi-language replies, trial & commercial plans",
       "2026-12-27 v1.1: trial limit 20 calls total, upgrade link on quota",
+      "2026-12-27 v1.2: friendly voice messages on expiry/limit (5 languages: zh/en/ru/ja/uk)",
     ],
     note: "Capability logic runs server-side — most upgrades need no client update. Update the skeleton only when listed here.",
     repo: "https://github.com/lionpon/chinese-culture-app (docs/speaker-kit)",

@@ -23,7 +23,7 @@ L = {
         "marker": "【中文】",
         "title": "智能音箱技能 · 安装使用说明书(最新版 2026-12-27)",
         "support": "技术支持:contact@culture-of-china.com",
-        "intro": "Chinese Culture Studio 的智能音箱技能(Alexa / Google Assistant)。对着音箱开口,就能使用网站的 9 项功能。支持英/俄/日/乌四种语言,跟随设备语言自动切换。",
+        "intro": "Chinese Culture Studio 的智能音箱技能(Alexa / Google Assistant)。对着音箱开口,就能使用网站的 9 项功能。支持中/英/俄/日/乌五种语言(中文面向海外华人),跟随设备语言自动切换。",
         "h": ["这是什么", "支持的能力与触发语", "激活证书(最重要的一步)", "免费与付费", "安装步骤(全程只需粘贴一次 token)", "升级与维护(OTA)", "安全与合规", "多语言"],
         "h_single": ["一、这是什么", "二、支持的能力与触发语", "三、激活证书(最重要的一步)", "四、免费与付费", "五、安装步骤(全程只需粘贴一次 token)", "六、升级与维护(OTA)", "七、安全与合规", "八、多语言说明书"],
         "cap_cols": ["能力", "触发语"],
@@ -82,7 +82,7 @@ L = {
         "marker": "【English】",
         "title": "Smart Speaker Skill — Installation & Usage Manual (Latest 2026-12-27)",
         "support": "Support: contact@culture-of-china.com",
-        "intro": "The Chinese Culture Studio voice skill for Alexa / Google Assistant. Ask out loud and use 9 site features. Supports English, Russian, Japanese and Ukrainian — follows the device language automatically.",
+        "intro": "The Chinese Culture Studio voice skill for Alexa / Google Assistant. Ask out loud and use 9 site features. Supports Chinese, English, Russian, Japanese and Ukrainian (Chinese serves overseas Chinese users) — follows the device language automatically.",
         "h": ["What this is", "Capabilities & phrases", "Activation certificate", "Free & paid", "Install steps (the only thing you type: your token, once)", "OTA & maintenance", "Security & compliance", "Other languages"],
         "cap_cols": ["Capability", "Phrase"],
         "cap_rows": [
@@ -140,7 +140,7 @@ L = {
         "marker": "【Русский】",
         "title": "Навык для умной колонки — руководство по установке и использованию (2026-12-27)",
         "support": "Поддержка: contact@culture-of-china.com",
-        "intro": "Голосовой навык Chinese Culture Studio для Alexa / Google Assistant. Спрашивайте вслух — доступны 9 функций сайта. Языки: английский, русский, японский, украинский.",
+        "intro": "Голосовой навык Chinese Culture Studio для Alexa / Google Assistant. Спрашивайте вслух — доступны 9 функций сайта. Языки: китайский, английский, русский, японский, украинский (китайский — для зарубежных китайцев).",
         "h": ["Что это", "Возможности и фразы", "Сертификат активации", "Бесплатно и платно", "Установка (вручную вводится только токен, один раз)", "Обновления (OTA)", "Безопасность", "Другие языки"],
         "cap_cols": ["Capability", "Phrase"],
         "cap_rows": [
@@ -198,7 +198,7 @@ L = {
         "marker": "【日本語】",
         "title": "スマートスピーカー スキル導入・利用マニュアル(最新版 2026-12-27)",
         "support": "サポート:contact@culture-of-china.com",
-        "intro": "Alexa / Google Assistant 向け Chinese Culture Studio 音声スキル。声でサイトの9機能が使えます。英語・ロシア語・日本語・ウクライナ語に対応。",
+        "intro": "Alexa / Google Assistant 向け Chinese Culture Studio 音声スキル。声でサイトの9機能が使えます。中国語・英語・ロシア語・日本語・ウクライナ語に対応(中国語は海外の華人向け)。",
         "h": ["これは何?", "機能とフレーズ", "アクティベーション証明書", "無料と有料", "導入ステップ(手入力はトークン一度だけ)", "アップデート(OTA)", "セキュリティ", "他言語マニュアル"],
         "cap_cols": ["Capability", "Phrase"],
         "cap_rows": [
@@ -256,7 +256,7 @@ L = {
         "marker": "【Українська】",
         "title": "Навичка для розумної колонки — посібник (2026-12-27)",
         "support": "Підтримка: contact@culture-of-china.com",
-        "intro": "Голосова навичка Chinese Culture Studio для Alexa / Google Assistant. 9 функцій сайту голосом. Мови: англійська, російська, японська, українська.",
+        "intro": "Голосова навичка Chinese Culture Studio для Alexa / Google Assistant. 9 функцій сайту голосом. Мови: китайська, англійська, російська, японська, українська (китайська — для закордонних китайців).",
         "h": ["Що це", "Можливості та фрази", "Сертифікат активації", "Безкоштовно та платно", "Встановлення (вручну лише токен, один раз)", "Оновлення (OTA)", "Безпека", "Інші мови"],
         "cap_cols": ["Capability", "Phrase"],
         "cap_rows": [

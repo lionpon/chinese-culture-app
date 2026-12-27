@@ -11,7 +11,7 @@
 - Google:https://console.actions.google.com
 
 ## 第 3 步:创建技能
-点「Create Skill」→ 名字起一个(推荐:Chinese Fortune / Chinese Culture)→ 类型选 Custom → 语言选你要的(英/俄/日/乌)。
+点「Create Skill」→ 名字起一个(推荐:Chinese Fortune / Chinese Culture)→ 类型选 Custom → 语言选你要的(中/英/俄/日/乌;中文面向海外华人)。
 
 ## 第 4 步:粘贴骨架代码
 把接入包里的 webhook 骨架(约 40 行)贴到你的后端(任意免费云函数都行,如 Cloudflare Workers)。
