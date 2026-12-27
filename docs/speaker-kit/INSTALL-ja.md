@@ -2,7 +2,7 @@
 
 > 手入力するのは API トークンだけ、しかも一度きり。
 
-1. **トークンを取得**:contact@culture-of-china.com に名前と用途を送信——これがアクティベーション証明書です。24時間以内に発行、トークンは一度だけ表示。トライアル = 合計 20 回。商用プラン $9.9 / 30日(2,000回/日)。
+1. **トークンを取得**:contact@culture-of-china.com に名前と用途を送信——これがアクティベーション証明書です。24時間以内に発行、トークンは一度だけ表示。トライアル = 1日10回・7日間。商用プラン $9.9 / 30日(2,000回/日)。
 2. **開発者アカウント登録(無料)**:developer.amazon.com(Alexa)または console.actions.google.com(Google)。
 3. **スキル作成**:Create Skill → 名前(推奨:*Chinese Fortune* または *Chinese Culture*)→ Custom タイプ → 言語を選択。
 4. **スケルトンを貼り付け**(約40行)を無料のクラウド関数(例:Cloudflare Workers)へ。

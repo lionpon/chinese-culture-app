@@ -4,7 +4,7 @@
 
 ## 第 1 步:拿到证书(唯一需要输入的东西)
 发邮件到 contact@culture-of-china.com(写上名字和用途)——这是激活证书,我们会在 24 小时内签发并回发一串 token(只显示一次)。
-试用 = 累计 20 次;商用 $9.9/30 天(2,000 次/天)。
+试用 = 10 次/天,共 7 天;商用 $9.9/30 天(2,000 次/天)。
 
 ## 第 2 步:注册开发者账号(免费)
 - Alexa:https://developer.amazon.com 注册 → Alexa Developer Console

@@ -27,12 +27,12 @@ export async function POST(req: NextRequest) {
       where: { type: "tenant-plan", paid: true, createdAt: { gte: new Date(Date.now() - 30 * 86400_000) }, input: { contains: tenantKey } },
     });
     if (plan) { limit = 2000; } else {
-      // 试用制(12/27 用户定): 未付费租户累计试用 20 次
-      const trial = await prisma.apiUsage.aggregate({ where: { tenantKey }, _sum: { count: true } });
-      const used = trial._sum.count ?? 0;
-      if (used >= 20) {
-        return NextResponse.json({ error: "trial_exhausted", used, upgrade: "https://www.culture-of-china.com/speaker/upgrade" }, { status: 402 });
+      // 试用政策(12/27 用户定): 10次/天 + 7天窗口(自签发), 先到先停
+      const trialDays = (Date.now() - new Date(tenant.createdAt).getTime()) / 86400000;
+      if (trialDays > 7) {
+        return NextResponse.json({ error: "trial_expired", upgrade: "https://www.culture-of-china.com/speaker/upgrade" }, { status: 402 });
       }
+      limit = 10;
     }
   } else {
     const configured = process.env.CHANNEL_TOKEN;

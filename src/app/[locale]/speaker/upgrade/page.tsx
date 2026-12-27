@@ -28,7 +28,7 @@ export default function SpeakerUpgradePage() {
     <div className="max-w-md mx-auto px-3 py-10">
       <AnalyticsTracker />
       <h1 className="text-xl sm:text-2xl font-bold text-center mb-2" style={{ color: "var(--text-primary)" }}>🔓 Commercial Plan</h1>
-      <p className="text-sm text-center mb-6" style={{ color: "var(--text-muted)" }}>$9.9 / 30 days · 2,000 calls per day · one-time payment, no subscription</p>
+      <p className="text-sm text-center mb-6" style={{ color: "var(--text-muted)" }}>$9.9 / 30 days · 2,000 calls per day · one-time payment, no subscription · free trial is 10 calls/day for 7 days</p>
       <form onSubmit={submit} className="card-classic p-5 space-y-4">
         <div>
           <label className="block text-xs font-medium t-body mb-1">Your API token</label>

@@ -2,7 +2,7 @@
 
 > The only thing you ever type: your API token, once.
 
-1. **Get your token**: email contact@culture-of-china.com (name + intended use) — this is your activation certificate, issued within 24 hours, shown once. Trial = 20 calls total; commercial $9.9 / 30 days (2,000/day).
+1. **Get your token**: email contact@culture-of-china.com (name + intended use) — this is your activation certificate, issued within 24 hours, shown once. Trial = 10 calls/day for 7 days; commercial $9.9 / 30 days (2,000/day).
 2. **Register a free developer account**: developer.amazon.com (Alexa) or console.actions.google.com (Google).
 3. **Create a skill**: Create Skill → name it (recommended: *Chinese Fortune* or *Chinese Culture*) → Custom type → pick your language.
 4. **Paste the skeleton**: copy the ~40-line webhook skeleton from the kit into any free cloud function (e.g., Cloudflare Workers).

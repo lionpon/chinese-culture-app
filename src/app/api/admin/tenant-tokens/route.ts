@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // 超管专用: 多租户 API 服务管理(签发 token 只返回一次明文,库中只存哈希)
-const PLANS: Record<string, number> = { free: 100, paid: 2000 };
+const PLANS: Record<string, number> = { free: 10, paid: 2000 };
 
 function auth(req: NextRequest): boolean {
   const t = req.headers.get("x-admin-token");
