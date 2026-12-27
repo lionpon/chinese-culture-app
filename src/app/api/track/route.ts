@@ -5,6 +5,17 @@ import { isDatacenterIp, isDatacenterCity, isCountryRateSaturated, isHighRiskScr
 // UA 大类归因(12/26 加: 定位脉冲流量来源,不存完整 UA——隐私合规)
 // 多语言清扫检测器(12/27): 同指纹10分钟内扫同一页面≥4语言 = 爬虫签名
 // 轻量内存版(单实例), 命中者统计剔除(isDatacenter=true) + uaClass 标 sweeper
+// AI 爬虫白名单(12/27 用户指示: AI 数据引用放行, 标注 ai-bot 供观察)
+const AI_BOTS = /gptbot|claudebot|anthropic-ai|perplexitybot|google-extended|ccbot|cohere-ai|applebot-extended|chatgpt-user|oai-searchbot|meta-externalagent/i;
+function isAiBot(ua: string): boolean { return AI_BOTS.test(ua || ''); }
+
+// 指纹冷却(清扫/高频命中后 30 分钟 429)
+const cooldownMap = new Map<string, number>();
+const freqMap = new Map<string, { count: number; ts: number }>();
+const FREQ_WINDOW_MS = 2 * 60_000;
+const FREQ_MAX = 20;
+const COOLDOWN_MS = 30 * 60_000;
+
 const sweepMap = new Map<string, { pages: Map<string, Set<string>>; ts: number }>();
 const SWEEP_WINDOW_MS = 10 * 60_000;
 const SWEEP_LANGS = 4;
@@ -147,10 +158,28 @@ export async function POST(req: NextRequest) {
     // 清扫签名检测
     const sweepFpRaw = ip + "|" + (req.headers.get("user-agent") || "");
     const sweepFp = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sweepFpRaw)))).map(b => b.toString(16).padStart(2, "0")).join("");
+    const uaRaw = req.headers.get("user-agent") || "";
     const isSweeper = detectSweep(sweepFp, storedPage);
+    const aiBot = isAiBot(uaRaw);
+    // 冷却检查: 清扫命中或高频 → 后续 429
+    const nowMs = Date.now();
+    const coolUntil = cooldownMap.get(sweepFp) || 0;
+    if (nowMs < coolUntil) {
+      return NextResponse.json({ ok: true, skipped: "cooldown" }, { status: 429 });
+    }
+    if (isSweeper) { cooldownMap.set(sweepFp, nowMs + COOLDOWN_MS); }
+    // 高频检测(对非 AI 白名单指纹)
+    if (!aiBot) {
+      let f = freqMap.get(sweepFp);
+      if (!f || nowMs - f.ts > FREQ_WINDOW_MS) { f = { count: 0, ts: nowMs }; freqMap.set(sweepFp, f); }
+      f.count++;
+      if (f.count > FREQ_MAX) { cooldownMap.set(sweepFp, nowMs + COOLDOWN_MS); }
+    }
+    if (freqMap.size > 5000) { freqMap.clear(); }
+    if (cooldownMap.size > 5000) { cooldownMap.clear(); }
 
     await prisma.visit.create({
-      data: { page: storedPage, country, city, region, referrer, isDatacenter: isDC || isSweeper, uaClass: isSweeper ? "sweeper" : classifyUA(req.headers.get("user-agent") || "") },
+      data: { page: storedPage, country, city, region, referrer, isDatacenter: isDC || isSweeper, uaClass: isSweeper ? "sweeper" : aiBot ? "ai-bot" : classifyUA(uaRaw) },
     });
 
     return NextResponse.json({ ok: true });
