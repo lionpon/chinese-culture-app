@@ -167,27 +167,27 @@ export default function AdminDashboard() {
   const [locale, setLocale] = useState("all");
 
   useEffect(() => {
-    fetchBot();
     const params = new URLSearchParams(window.location.search);
     const t = params.get("token") || "";
     setToken(t);
-    if (t) fetchData(t, "all");
+    if (t) { fetchBot(t); fetchData(t, "all"); }
     else { setLoading(false); setAuthError(true); }
   }, []);
 
-  async function fetchBot() {
+  async function fetchBot(tok?: string) {
+    const h = { "x-admin-token": tok ?? token };
     try {
-      const r = await fetch("/api/admin/bot-stats");
+      const r = await fetch("/api/admin/bot-stats", { headers: h });
       const j = await r.json();
       setBotStats(j);
     } catch { /* noop */ }
     try {
-      const r3 = await fetch("/api/admin/subscribers", { headers: { "x-admin-token": token } });
+      const r3 = await fetch("/api/admin/subscribers", { headers: h });
       const j3 = await r3.json();
       if (Array.isArray(j3.subscribers)) setSubsList(j3.subscribers);
     } catch { /* noop */ }
     try {
-      const r2 = await fetch("/api/admin/bot-chats", { headers: { "x-admin-token": token } });
+      const r2 = await fetch("/api/admin/bot-chats", { headers: h });
       const j2 = await r2.json();
       if (Array.isArray(j2.sessions)) setBotSessions(j2.sessions);
     } catch { /* noop */ }
