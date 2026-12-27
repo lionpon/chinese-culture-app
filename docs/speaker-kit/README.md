@@ -59,7 +59,7 @@ export async function onIntent(intent, slots, deviceLang) {
 
 如果不想自建 webhook,可直接使用站方托管 API(路径 A):
 
-1. 联系站方申请租户账号与专属 token(免费 100 次/天;商用 $9.9/月,日限 2000)
+1. 联系站方申请租户账号与专属 token(免费试用 10 次/天 × 7 天;商用 $9.9 / 30 天(日限 2,000))
 2. 你的技能后端只需一行转发:
 
 ```js

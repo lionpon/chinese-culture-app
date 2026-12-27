@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { executeCapability, CAPABILITIES } from "@/lib/manifest";
+import { SPEAKER_LANGS } from "@/lib/speaker-i18n";
 import { prisma } from "@/lib/db";
 import { createHash } from "crypto";
 
@@ -35,6 +36,11 @@ const LIMIT_PAID_REPLY: Record<string, string> = {
 function pickReply(map: Record<string, string>, lang: string): string {
   return map[lang] ?? map.en;
 }
+// 升级链接自动带语言参数 → 升级页与语音提示同语言(五语言页已上线)
+function upgradeUrl(lang: string): string {
+  const l = (SPEAKER_LANGS as readonly string[]).includes(lang) ? lang : "en";
+  return `https://www.culture-of-china.com/speaker/upgrade?lang=${l}`;
+}
 
 export async function POST(req: NextRequest) {
   // 提前解析 body 拿 lang,保证 402/429 的语音提示跟随请求语言
@@ -62,7 +68,7 @@ export async function POST(req: NextRequest) {
       // 试用政策(12/27 用户定): 10次/天 + 7天窗口(自签发), 先到先停
       const trialDays = (Date.now() - new Date(tenant.createdAt).getTime()) / 86400000;
       if (trialDays > 7) {
-        return NextResponse.json({ error: "trial_expired", reply: pickReply(EXPIRY_REPLY, lang), upgrade: "https://www.culture-of-china.com/speaker/upgrade" }, { status: 402 });
+        return NextResponse.json({ error: "trial_expired", reply: pickReply(EXPIRY_REPLY, lang), upgrade: upgradeUrl(lang) }, { status: 402 });
       }
       limit = 10;
     }
@@ -83,7 +89,7 @@ export async function POST(req: NextRequest) {
     });
     if (usage.count > limit) {
       const reply = limit >= 2000 ? pickReply(LIMIT_PAID_REPLY, lang) : pickReply(LIMIT_FREE_REPLY, lang);
-      return NextResponse.json({ error: "daily_limit", reply, limit, tenant: tenantKey, upgrade: "https://www.culture-of-china.com/speaker/upgrade" }, { status: 429 });
+      return NextResponse.json({ error: "daily_limit", reply, limit, tenant: tenantKey, upgrade: upgradeUrl(lang) }, { status: 429 });
     }
   }
 

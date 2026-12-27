@@ -49,7 +49,7 @@ L = {
         ],
         "price_notes": [
             "试用期技能名/描述标注 (Beta)",
-            "超限/到期时,语音回复会带升级链接;升级页:https://www.culture-of-china.com/speaker/upgrade",
+            "超限/到期时,语音回复会带升级链接;升级页支持五种语言(语音链接自动带语言):https://www.culture-of-china.com/speaker/upgrade",
             "支付走 PayPal,安全合规",
         ],
         "install": [
@@ -107,7 +107,7 @@ L = {
         ],
         "price_notes": [
             "Free-trial skills are marked (Beta) in the skill name/description.",
-            "When the quota is exhausted or the trial expires, the voice reply includes an upgrade link — upgrade page: https://www.culture-of-china.com/speaker/upgrade",
+            "When the quota is exhausted or the trial expires, the voice reply includes an upgrade link — the upgrade page speaks five languages and follows your voice language: https://www.culture-of-china.com/speaker/upgrade",
             "Payment via PayPal — secure and compliant.",
         ],
         "install": [
@@ -165,7 +165,7 @@ L = {
         ],
         "price_notes": [
             "В пробном периоде имя и описание навыка помечаются (Beta).",
-            "При исчерпании лимита или окончании пробного периода голосовой ответ содержит ссылку на апгрейд: https://www.culture-of-china.com/speaker/upgrade",
+            "При исчерпании лимита или окончании пробного периода голосовой ответ содержит ссылку на апгрейд — страница на пяти языках, язык подставляется автоматически: https://www.culture-of-china.com/speaker/upgrade",
             "Оплата через PayPal — безопасно и законно.",
         ],
         "install": [
@@ -223,7 +223,7 @@ L = {
         ],
         "price_notes": [
             "トライアル期間中、スキル名/説明に (Beta) と表記されます。",
-            "上限超過・トライアル終了時、音声応答にアップグレードリンクが付きます: https://www.culture-of-china.com/speaker/upgrade",
+            "上限超過・トライアル終了時、音声応答にアップグレードリンクが付きます(アップグレードページは5言語対応、音声リンクが言語を自動で引き継ぎます): https://www.culture-of-china.com/speaker/upgrade",
             "支払いは PayPal — 安全・コンプライアンス準拠。",
         ],
         "install": [
@@ -281,7 +281,7 @@ L = {
         ],
         "price_notes": [
             "Під час пробного періоду назва й опис навички позначаються (Beta).",
-            "При вичерпанні ліміту або завершенні пробного періоду голосова відповідь містить посилання на апгрейд: https://www.culture-of-china.com/speaker/upgrade",
+            "При вичерпанні ліміту або завершенні пробного періоду голосова відповідь містить посилання на апгрейд — сторінка п'ятьма мовами, мова підставляється автоматично: https://www.culture-of-china.com/speaker/upgrade",
             "Оплата через PayPal — безпечно та відповідно до правил.",
         ],
         "install": [
