@@ -66,7 +66,8 @@ export default function TermsPage({ params }: { params: { locale: string } }) {
       <p>
         The classical texts referenced (Book of Songs, Songs of Chu, Analects, Book of Changes, etc.)
         are part of the world&apos;s cultural heritage. Our algorithms, unique character database,
-        and presentation are proprietary.
+        and presentation are proprietary. Systematic automated collection, scraping, or republication
+        of site content is prohibited; violations are handled under applicable copyright law (including DMCA).
       </p>
 
       <h2>7. Limitation of Liability</h2>
