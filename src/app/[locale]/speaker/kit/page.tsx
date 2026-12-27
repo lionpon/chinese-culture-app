@@ -13,6 +13,8 @@ export default function SpeakerKitPage() {
     <div className="max-w-3xl mx-auto px-3 sm:px-4 py-8">
       <AnalyticsTracker />
       <h1 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: "var(--text-primary)" }}>📦 Speaker Kit</h1>
+      <a href="/api/speaker-kit-download" className="inline-block btn-primary px-5 py-3 rounded-xl text-sm font-semibold mb-4" style={{ minHeight: "2.5rem" }}>⬇️ 下载骨架代码 skill-webhook.js</a>
+      <a href="/api/speaker-kit-download" className="inline-block btn-primary px-5 py-3 rounded-xl text-sm font-semibold mb-4" style={{ minHeight: "2.5rem" }}>⬇️ 下载骨架代码 skill-webhook.js</a>
       <p className="text-sm mb-3" style={{ color: "var(--text-muted)" }}>Everything you need to run the skill on your own developer account. Full guide also at <span className="t-gold">docs/speaker-kit</span> in the public repo.</p>
       <div className="rounded-xl border p-3 mb-6 text-center" style={{ borderColor: "var(--gold)", backgroundColor: "var(--gold-subtle)" }}>
         <p className="text-sm font-bold" style={{ color: "var(--gold)" }}>🤝 傻瓜式安装:全程照提示点,唯一需要你输入的 = 粘贴一次你的 API token</p>

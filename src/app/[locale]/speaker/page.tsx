@@ -57,7 +57,7 @@ export default function SpeakerPage() {
         <div className="space-y-3 text-sm">
           <div className="rounded-lg border p-3" style={{ borderColor: "var(--border-medium)", backgroundColor: "var(--bg-surface)" }}>
             <p className="font-semibold t-gold mb-1">A · Bring your own skill</p>
-            <p className="t-body">Register a free Alexa or Google developer account, take our <Link href="/speaker/kit" className="underline t-gold">speaker kit</Link> (skill skeleton + capability list + your own API token), deploy, done. Free 100 calls/day per user; commercial $9.9/month.</p>
+            <p className="t-body">Register a free Alexa or Google developer account, get our <Link href="/speaker/kit" className="underline t-gold">speaker kit — download the skeleton &amp; guides</Link>, deploy, done. Free 100 calls/day per user; commercial $9.9/month.</p>
           </div>
           <div className="rounded-lg border p-3" style={{ borderColor: "var(--border-medium)", backgroundColor: "var(--bg-surface)" }}>
             <p className="font-semibold t-gold mb-1">B · Official skill</p>
