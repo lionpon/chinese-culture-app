@@ -264,3 +264,9 @@ select:focus {
   50% { box-shadow: 0 4px 24px rgba(201,169,110,0.5), 0 0 0 12px rgba(201,169,110,0); }
 }
 .bot-pulse { animation: botPulse 2.6s ease-in-out infinite; }
+
+/* ── admin 罗列窗口滚动条(暗色细条,右侧可见) ── */
+.scroll-frame { max-height: 340px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--gold) var(--bg-deep); }
+.scroll-frame::-webkit-scrollbar { width: 6px; }
+.scroll-frame::-webkit-scrollbar-track { background: var(--bg-deep); border-radius: 3px; }
+.scroll-frame::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }

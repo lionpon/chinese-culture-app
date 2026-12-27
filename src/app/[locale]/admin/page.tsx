@@ -157,6 +157,8 @@ function DailySocialPosts({ token }: { token: string }) {
 
 export default function AdminDashboard() {
   const [botStats, setBotStats] = useState<{ opens: number; messages: number; todayOpens: number; todayMessages: number; crawler?: { sweeper: number; aiBot: number; blocked: number; sweeper24: number; blocked24: number } } | null>(null);
+  const [subsPage, setSubsPage] = useState(1);
+  const [botPage, setBotPage] = useState(1);
   const [subsList, setSubsList] = useState<{ email: string; source: string; zodiac: string | null; tenant: string; active: boolean; createdAt: string }[]>([]);
   const [botSessions, setBotSessions] = useState<{ sessionid: string; count: number; country: string; referrer: string; page: string; lang: string; lastat: string; firstmsg: string; messages: { role: string; text: string; at: string }[] }[]>([]);
   const [reports, setReports] = useState<ReportData[]>([]);
@@ -413,8 +415,8 @@ export default function AdminDashboard() {
         <div className="card-classic p-4 sm:p-6 mb-6">
           <h2 className="text-sm font-semibold t-body mb-4">机器人会话审计(近30天, 最新20条)</h2>
           {botSessions.length === 0 ? <p className="text-xs t-muted">暂无会话</p> : (
-            <div className="space-y-3">
-              {botSessions.map(s => (
+            <div className="space-y-3 scroll-frame pr-1">
+              {botSessions.slice((botPage - 1) * 8, botPage * 8).map(s => (
                 <details key={s.sessionid} className="text-xs">
                   <summary className="cursor-pointer t-body py-1">
                     <span className="t-gold">{s.count} 条</span> · {s.country || "?"} · {s.referrer || "直连"} · {s.page} · {s.lang || "?"} · {new Date(s.lastat).toLocaleString("zh-CN")} · {s.firstmsg ? s.firstmsg.slice(0, 40) : ""}
@@ -425,6 +427,13 @@ export default function AdminDashboard() {
                     ))}
                   </div>
                 </details>
+              ))}
+            </div>
+          )}
+          {botSessions.length > 8 && (
+            <div className="flex justify-center gap-1 mt-3">
+              {Array.from({ length: Math.ceil(botSessions.length / 8) }, (_, i) => (
+                <button key={i} onClick={() => setBotPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minHeight: "2rem", backgroundColor: botPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: botPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
               ))}
             </div>
           )}
@@ -621,7 +630,7 @@ export default function AdminDashboard() {
       {/* 订阅用户管理 (12/27) */}
       <div className="card-classic p-4 sm:p-6 mb-6">
         <h2 className="text-sm font-semibold t-body mb-3">📮 订阅用户管理（{subsList.length} 人）</h2>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto scroll-frame">
           <table className="w-full text-xs">
             <thead>
               <tr className="t-muted border-b border-stone-100">
@@ -634,7 +643,7 @@ export default function AdminDashboard() {
               </tr>
             </thead>
             <tbody>
-              {subsList.map(u => (
+              {subsList.slice((subsPage - 1) * 10, subsPage * 10).map(u => (
                 <tr key={u.email} className="border-b border-stone-50">
                   <td className="py-2 px-2 t-body">{u.email}</td>
                   <td className="py-2 px-1 t-muted">{u.source}</td>
@@ -650,6 +659,13 @@ export default function AdminDashboard() {
             </tbody>
           </table>
         </div>
+        {subsList.length > 10 && (
+          <div className="flex justify-center gap-1 mt-3">
+            {Array.from({ length: Math.ceil(subsList.length / 10) }, (_, i) => (
+              <button key={i} onClick={() => setSubsPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minHeight: "2rem", backgroundColor: subsPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: subsPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Daily Social Posts */}
