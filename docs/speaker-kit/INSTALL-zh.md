@@ -3,7 +3,7 @@
 > 全程只需输入一次你自己的 API 证书(token),其余照提示点即可。
 
 ## 第 1 步:拿到证书(唯一需要输入的东西)
-发邮件到 contact@culture-of-china.com(写上名字和用途),我们会回发一串 token。
+发邮件到 contact@culture-of-china.com(写上名字和用途)——这是激活证书,我们会在 24 小时内签发并回发一串 token(只显示一次)。
 试用 = 累计 20 次;商用 $9.9/30 天(2,000 次/天)。
 
 ## 第 2 步:注册开发者账号(免费)
@@ -29,4 +29,5 @@
 「Alexa,打开 Chinese Fortune,今天一卦」
 
 > 升级/故障:能力逻辑都在云端,升级自动完成;骨架更新看 https://www.culture-of-china.com/api/speaker-version
+> 证书激活说明:骨架本身公开可下载,但必须持有签发的 token 才能激活使用。
 > 技术支持:contact@culture-of-china.com

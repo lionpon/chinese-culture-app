@@ -200,6 +200,8 @@ PayPal Standard Checkout，支持信用卡支付。
 - **实现**：middleware 设置 `cc_test_mode` cookie → AnalyticsTracker 客户端跳过 → `/api/track` 服务端跳过
 - 部署前务必确认已关闭测试模式（或关闭不影响，只是你自己的访问不被统计）
 
+- **说明书同步惯例(12/27 用户定)**:音箱/机器人等任何功能的**优化与新操作方法,默认同步更新多语言安装与使用说明书**(docs/speaker-kit/INSTALL-*.md 与 /speaker 系列页面),不允许只改功能不改说明。
+
 ## 近期状态 (2026-12-25)
 
 - **线上版本**：`51f0c11`（uk 政策页翻译 + 全站邮箱统一；生产已验证）
