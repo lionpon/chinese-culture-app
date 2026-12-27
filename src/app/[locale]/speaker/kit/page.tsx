@@ -51,9 +51,10 @@ export default function SpeakerKitPage() {
           <li>Create a custom skill, point its backend to the webhook above</li>
           <li>Get your token from contact@culture-of-china.com (free 100 calls/day; commercial $9.9/month, 2,000/day)</li>
           <li>Note in the skill description: entertainment & cultural learning, AI assistant</li>
+          <li>OTA: capability logic runs server-side — most upgrades need no client change; check GET /api/speaker-version in your skill startup logs</li>
           <li>Submit for certification, then ask your speaker 🎙️</li>
         </ol>
-        <p className="text-xs t-muted mt-3">Skill-side compliance (platform policies) is the skill owner&apos;s responsibility; the API side is ours.</p>
+        <p className="text-xs t-muted mt-3">Skill-side compliance (platform policies) is the skill owner&apos;s responsibility; the API side is ours. All technology used is public open-source — no proprietary or patented components. Full security design: SPEAKER_SECURITY.md in the public repo.</p>
       </section>
 
       <p className="text-center text-sm mb-8"><Link href="/speaker" className="underline t-gold">← Back to speaker page</Link></p>

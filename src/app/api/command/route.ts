@@ -26,7 +26,14 @@ export async function POST(req: NextRequest) {
     const plan = await prisma.purchase.findFirst({
       where: { type: "tenant-plan", paid: true, createdAt: { gte: new Date(Date.now() - 30 * 86400_000) }, input: { contains: tenantKey } },
     });
-    if (plan) limit = 2000;
+    if (plan) { limit = 2000; } else {
+      // 试用制(12/27 用户定): 未付费租户累计试用 20 次
+      const trial = await prisma.apiUsage.aggregate({ where: { tenantKey }, _sum: { count: true } });
+      const used = trial._sum.count ?? 0;
+      if (used >= 20) {
+        return NextResponse.json({ error: "trial_exhausted", used, upgrade: "https://www.culture-of-china.com/speaker/upgrade" }, { status: 402 });
+      }
+    }
   } else {
     const configured = process.env.CHANNEL_TOKEN;
     if (configured && token !== configured) {
