@@ -1,5 +1,6 @@
 // 聊天功能层 — 机器人可调用的轻功能(纯文本结果,不产生订单;付费功能走引导+深链)
 import { performDivination } from "@/lib/divination";
+import { generateNames } from "@/lib/naming";
 import { selectAuspiciousDays } from "@/lib/calendar";
 import { goatFortunes, zodiacAnimals, zodiacKeyFromBirthDate } from "@/data/goat-2027";
 import { cnyGreetings } from "@/data/cny-greetings";
@@ -17,7 +18,8 @@ export type BotAction =
   | { kind: "festival_info" }
   | { kind: "site_help" }
   | { kind: "naming_hook" }
-  | { kind: "subscribe_email"; email: string };
+  | { kind: "subscribe_email"; email: string }
+  | { kind: "naming_generate"; gender: "male" | "female"; date: string; hour: number };
 
 const EVENTS: Record<string, string> = {
   wedding: "wedding", engagement: "engagement", business: "business", travel: "travel",
@@ -155,6 +157,33 @@ export async function runBotAction(a: BotAction, lang: "zh" | "ru" | "ja" | "en"
         en: ok ? "Done! Key fortunes and the daily hexagram will land in this inbox. Unsubscribe anytime." : "That didn't go through — try again later, or subscribe to monthly fortunes at /goat-2027.",
       };
       return L[lang] ?? L.en;
+    }
+    case "naming_generate": {
+      const d = a.date.match(/^(d{4})-(d{2})-(d{2})$/);
+      if (!d) return lang === "zh" ? "出生日期格式没读出来,给我 YYYY-MM-DD。" : "I could not read the birth date — send it as YYYY-MM-DD.";
+      const input = { gender: a.gender, birthYear: +d[1], birthMonth: +d[2], birthDay: +d[3], birthHour: a.hour || 8 };
+      try {
+        const r = await generateNames(input, true);
+        const names = (r.options ?? []).slice(0, 3);
+        if (!names.length) return lang === "zh" ? "名字没生成成功,稍后再试。" : "Name generation failed — try again in a moment.";
+        const purchase = await prisma.purchase.create({
+          data: {
+            checkoutId: crypto.randomUUID(),
+            type: "naming",
+            input: JSON.stringify(input),
+            status: "completed",
+            paid: false,
+            fingerprint: "chat:" + Date.now().toString(36),
+            result: JSON.stringify(r),
+          },
+        });
+        const preview = names.map((n: { characters?: string; pinyin?: string; meaning?: string }, i: number) => (i + 1) + ". " + (n.characters ?? "") + " " + (n.pinyin ?? "") + " — " + (n.meaning ?? "").slice(0, 60)).join("\n");
+        const head = lang === "zh" ? "按你的出生信息,前三个候选:" : lang === "ru" ? "Топ-3 варианта по вашим данным:" : lang === "ja" ? "あなたの生年月日から、候補トップ3:" : "Top 3 candidates from your birth data:";
+        const unlock = lang === "zh" ? "\n\n想解锁完整五个名字+八字故事?点这里直达支付页(首单 $1.99):" : lang === "ru" ? "\n\nПолные 5 имён с историей — оплатите и читайте сразу (первое чтение $1.99):" : lang === "ja" ? "\n\n5つの名前と物語をすべて見るには(初回 $1.99):" : "\n\nUnlock all 5 names with their stories (first reading $1.99):";
+        return head + "\n" + preview + unlock + "\nhttps://www.culture-of-china.com/quick-pay/naming?purchase_id=" + purchase.id;
+      } catch {
+        return lang === "zh" ? "生成时出了点问题,直接到 /naming 试试。" : "Something hiccupped — head to /naming and try there.";
+      }
     }
     case "naming_hook": {
       const L = {

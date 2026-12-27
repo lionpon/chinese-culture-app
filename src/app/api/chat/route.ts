@@ -81,7 +81,16 @@ export async function POST(req: NextRequest) {
     else if (/(祝福|greeting|拜年|happy new year|春节快乐)/i.test(t)) action = { kind: "greeting", relationship: t.match(/friend|family|colleague|partner/)?.[0] };
     else if (/(习俗|tradition|custom|lunar new year day|春节)/i.test(t)) action = { kind: "festival_info" };
     else if (/(在哪里|怎么用|where|how do i|导航|去哪)/i.test(t)) action = { kind: "site_help" };
-    else if (/(起名|取名|名字|中文名|name for|chinese name|baby name)/i.test(t)) action = { kind: "naming_hook" };
+    else if (/(起名|取名|名字|中文名|name for|chinese name|baby name)/i.test(t)) {
+      const dMatch = t.match(/d{4}-d{2}-d{2}/);
+      const gMatch = t.match(/女|female|girl|f|男|male|boy|m/i);
+      if (dMatch && gMatch) {
+        const gender: "male" | "female" = /女|female|girl|f/i.test(t) ? "female" : "male";
+        action = { kind: "naming_generate", gender, date: dMatch[0], hour: 8 };
+      } else {
+        action = { kind: "naming_hook" };
+      }
+    }
     else if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(t) && /(订阅|订|subscribe|邮箱|email|send|发我|登録|購読)/i.test(t)) action = { kind: "subscribe_email", email: t.match(/[\w.+-]+@[\w-]+\.[\w.]+/)![0] };
 
     const scriptLang = /[一-鿿]/.test(lastUser) ? "zh" : /[а-яА-Я]/.test(lastUser) ? "ru" : /[ぁ-んァ-ン]/.test(lastUser) ? "ja" : "en";
