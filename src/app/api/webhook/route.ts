@@ -55,6 +55,9 @@ export async function POST(req: NextRequest) {
       case "divination":
         result = performDivination(input as DivinationInput);
         break;
+      case "tenant-plan":
+        result = {};
+        break;
       default:
         return NextResponse.json({ error: "Unknown type" }, { status: 400 });
     }

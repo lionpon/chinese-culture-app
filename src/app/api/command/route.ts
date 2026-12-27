@@ -22,6 +22,11 @@ export async function POST(req: NextRequest) {
     if (!tenant || !tenant.active) return NextResponse.json({ error: "tenant_suspended" }, { status: 403 });
     tenantKey = tenant.tenantKey;
     limit = tenant.dailyLimit;
+    // 方案A收益: 近30天有 paid tenant-plan 订单 → 商用档
+    const plan = await prisma.purchase.findFirst({
+      where: { type: "tenant-plan", paid: true, createdAt: { gte: new Date(Date.now() - 30 * 86400_000) }, input: { contains: tenantKey } },
+    });
+    if (plan) limit = 2000;
   } else {
     const configured = process.env.CHANNEL_TOKEN;
     if (configured && token !== configured) {
@@ -38,7 +43,7 @@ export async function POST(req: NextRequest) {
       create: { tenantKey, date: today, count: 1 },
     });
     if (usage.count > limit) {
-      return NextResponse.json({ error: "daily_limit", limit, tenant: tenantKey }, { status: 429 });
+      return NextResponse.json({ error: "daily_limit", limit, tenant: tenantKey, upgrade: "https://www.culture-of-china.com/speaker/upgrade" }, { status: 429 });
     }
   }
 

@@ -19,6 +19,7 @@ export const PRODUCT_NAMES: Record<string, string> = {
   calendar: "Auspicious Date Selection — Chinese Culture Studio",
   divination: "I Ching Reading — Chinese Culture Studio",
   "dream-interpretation": "Dream Interpretation — Chinese Culture Studio",
+  "tenant-plan": "Voice API Commercial Plan (30 days) — Chinese Culture Studio",
 };
 
 export function buildPayPalCheckoutUrl(

@@ -68,7 +68,7 @@ export default function SpeakerPage() {
 
       <section className="card-classic p-4 sm:p-6 mb-8">
         <h2 className="text-sm font-semibold t-body mb-2">Get your token</h2>
-        <p className="text-sm t-body">For the self-hosted path, write to <span className="t-gold">contact@culture-of-china.com</span> with your name and intended use — we will issue your dedicated token (stored hashed; shown to you once).</p>
+        <p className="text-sm t-body">For the self-hosted path, write to <span className="t-gold">contact@culture-of-china.com</span> with your name and intended use — we will issue your dedicated token (stored hashed; shown to you once). Commercial users upgrade at <Link href="/speaker/upgrade" className="underline t-gold">/speaker/upgrade</Link>.</p>
       </section>
 
       <GuideCTA href="/goat-2027" service="divination" />
