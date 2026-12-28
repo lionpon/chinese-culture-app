@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { defaultLocale } from "@/i18n-config";
 import { NextRequest, NextResponse } from "next/server";
-import { isBadBot, checkRateLimit, checkCsrf } from "@/lib/security";
+import { isBadBot, checkRateLimit, checkCsrf, clientIp } from "@/lib/security";
 import { BASE_URL } from "@/lib/config";
 
 const intlMiddleware = createMiddleware({
@@ -10,7 +10,93 @@ const intlMiddleware = createMiddleware({
   localePrefix: "as-needed",
 });
 
+// ── /admin IP 白名单(12/28 用户定) ──
+// 环境变量 ADMIN_IP_WHITELIST: 逗号分隔,支持精确 IP(IPv4/IPv6)与 CIDR(如 240e:390::/64)。
+// 未配置(空)时不拦截,维持原行为(超管鉴权仍兜底)。命中管理员路径的非白名单 IP → 404(不暴露后台存在)。
+const ADMIN_IP_WHITELIST = (process.env.ADMIN_IP_WHITELIST || "")
+  .split(",")
+  .map(s => s.trim())
+  .filter(Boolean);
+
+function ipToBytes(ip: string): number[] | null {
+  if (ip.includes(":")) {
+    // ::ffff:a.b.c.d 映射形式 → 按 IPv4 处理
+    const v4mapped = ip.match(/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i);
+    if (v4mapped) return ipToBytes(v4mapped[1]);
+    const [addr] = ip.split("%"); // 去 zone id
+    let head = addr;
+    let tail = "";
+    if (head.includes("::")) {
+      [head, tail] = head.split("::");
+    }
+    const hg = head ? head.split(":") : [];
+    const tg = tail ? tail.split(":") : [];
+    const groups = [...hg, ...Array(8 - hg.length - tg.length).fill("0"), ...tg];
+    if (groups.length !== 8) return null;
+    const bytes: number[] = [];
+    for (const g of groups) {
+      if (!/^[0-9a-f]{1,4}$/i.test(g)) return null;
+      const v = parseInt(g, 16);
+      bytes.push((v >> 8) & 0xff, v & 0xff);
+    }
+    return bytes;
+  }
+  const parts = ip.split(".");
+  if (parts.length !== 4) return null;
+  const nums = parts.map(Number);
+  if (nums.some(n => Number.isNaN(n) || n < 0 || n > 255)) return null;
+  return nums;
+}
+
+function bytesMatchPrefix(ipBytes: number[], entryBytes: number[], bits: number): boolean {
+  const full = Math.ceil(bits / 8);
+  for (let i = 0; i < full; i++) {
+    if (ipBytes[i] !== entryBytes[i]) return false;
+  }
+  const rem = bits % 8;
+  if (rem > 0 && ipBytes[full] !== undefined) {
+    const mask = 0xff << (8 - rem);
+    if ((ipBytes[full] & mask) !== (entryBytes[full] & mask)) return false;
+  }
+  return true;
+}
+
+function ipInWhitelist(ip: string): boolean {
+  if (!ip) return false;
+  const ipBytes = ipToBytes(ip);
+  if (!ipBytes) return false;
+  for (const entry of ADMIN_IP_WHITELIST) {
+    if (entry.includes("/")) {
+      const [net, bitsStr] = entry.split("/");
+      const bits = Number(bitsStr);
+      const maxBits = net.includes(":") ? 128 : 32;
+      if (!Number.isInteger(bits) || bits < 0 || bits > maxBits) continue;
+      const netBytes = ipToBytes(net);
+      if (!netBytes) continue;
+      if (bytesMatchPrefix(ipBytes, netBytes, bits)) return true;
+    } else {
+      if (entry === ip) return true;
+      // 字节级比较: 兼容 ::ffff:x.x.x.x 映射形式与 IPv6 大小写差异
+      const entryBytes = ipToBytes(entry);
+      if (entryBytes && entryBytes.length === ipBytes.length && entryBytes.every((b, i) => b === ipBytes[i])) return true;
+    }
+  }
+  return false;
+}
+
+function isAdminPath(pathname: string): boolean {
+  if (pathname.startsWith("/api/admin")) return true;
+  return /^(\/(ru|ja|ko|uk))?\/admin(\/|$)/.test(pathname);
+}
+
 export default function middleware(req: NextRequest) {
+  // ── /admin IP 白名单拦截(仅白名单配置非空时生效) ──
+  if (ADMIN_IP_WHITELIST.length > 0 && isAdminPath(req.nextUrl.pathname)) {
+    if (!ipInWhitelist(clientIp(req))) {
+      return new NextResponse("Not Found", { status: 404 });
+    }
+  }
+
   // ── Test mode toggle — ?test=1 enables, ?test=0 disables ──
   const testParam = req.nextUrl.searchParams.get("test");
   if (testParam === "1" || testParam === "0") {

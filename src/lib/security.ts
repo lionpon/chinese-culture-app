@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { BASE_HOST } from "@/lib/config";
 
+// 可信客户端 IP: 取 XFF 末段(边缘代理附加的最后一跳), 防止客户端伪造首段绕过限流/白名单
+export function clientIp(req: NextRequest): string {
+  const xff = req.headers.get("x-forwarded-for") || "";
+  const parts = xff.split(",").map(s => s.trim()).filter(Boolean);
+  if (parts.length) return parts[parts.length - 1];
+  return req.headers.get("cf-connecting-ip") || "";
+}
+
 // ── In-memory rate limiter (per-IP, resets on restart) ──
 
 const rateMap = new Map<string, { count: number; resetAt: number }>();
@@ -16,10 +24,7 @@ const LIMITS: Record<string, { max: number; windowSec: number }> = {
 
 export function checkRateLimit(req: NextRequest): NextResponse | null {
   const path = req.nextUrl.pathname;
-  const ip =
-    req.headers.get("cf-connecting-ip") ||
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "127.0.0.1";
+  const ip = clientIp(req) || "127.0.0.1";
 
   const key = `${ip}:${path}`;
   const limit = LIMITS[path] ?? LIMITS.default;
