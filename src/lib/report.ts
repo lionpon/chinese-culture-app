@@ -6,6 +6,7 @@ export interface ReportData {
   uniqueCountries: number;
   revenue: number;
   datacenterVisits: number;
+  realVisits: number;
   countries: Record<string, number>;
   cities: Record<string, number>;
   pages: Record<string, number>;
@@ -109,6 +110,13 @@ export async function generateReport(date: string, locale?: string): Promise<Rep
   const freeTrials = freePurchases.length;
   const revenue = purchases.length;
   const datacenterVisits = filtered.filter(v => v.isDatacenter).length;
+  // 真人浏览口径(12/28 用户定): 浏览器 UA 才算真人(bot/清扫/无UA 不计)。
+  // 12/26 之前 UA 分类未上线(整日 uaClass 全空) → 回退旧估算法(总量-机房)。
+  const HUMAN_UA = ["mobile", "desktop", "tablet", "other"];
+  const humanUaCount = filtered.filter(v => HUMAN_UA.includes(v.uaClass)).length;
+  const realVisits = humanUaCount > 0 || filtered.length === 0
+    ? humanUaCount
+    : Math.max(0, filtered.length - datacenterVisits);
 
   const subscribersBySource: Record<string, number> = {};
   for (const s of subscribers) {
@@ -121,14 +129,14 @@ export async function generateReport(date: string, locale?: string): Promise<Rep
       visits: filtered.length,
       uniqueCountries: Object.keys(countries).length,
       revenue,
-      details: JSON.stringify({ countries, cities, pages, clicks, byType, freeTrials, freeTrialsByType, subscribers: subscribers.length, subscribersBySource, datacenterVisits, us: { visits: usRealVisits, clicks: usClicks } }),
+      details: JSON.stringify({ countries, cities, pages, clicks, byType, freeTrials, freeTrialsByType, subscribers: subscribers.length, subscribersBySource, datacenterVisits, realVisits, us: { visits: usRealVisits, clicks: usClicks } }),
     },
     create: {
       date,
       visits: filtered.length,
       uniqueCountries: Object.keys(countries).length,
       revenue,
-      details: JSON.stringify({ countries, cities, pages, clicks, byType, freeTrials, freeTrialsByType, subscribers: subscribers.length, subscribersBySource, datacenterVisits }),
+      details: JSON.stringify({ countries, cities, pages, clicks, byType, freeTrials, freeTrialsByType, subscribers: subscribers.length, subscribersBySource, datacenterVisits, realVisits }),
     },
   });
 
@@ -138,6 +146,7 @@ export async function generateReport(date: string, locale?: string): Promise<Rep
     uniqueCountries: Object.keys(countries).length,
     revenue,
     datacenterVisits,
+    realVisits,
     countries,
     cities,
     pages,
@@ -180,6 +189,7 @@ export async function getReports(days: number = 7, locale?: string): Promise<Rep
       subscribers: details.subscribers ?? 0,
       subscribersBySource: details.subscribersBySource ?? {},
       datacenterVisits: details.datacenterVisits ?? 0,
+      realVisits: details.realVisits ?? Math.max(0, r.visits - (details.datacenterVisits ?? 0)),
       clicks: details.clicks ?? {},
       ...details,
     };

@@ -8,6 +8,7 @@ interface ReportData {
   uniqueCountries: number;
   revenue: number;
   datacenterVisits: number;
+  realVisits?: number;
   countries: Record<string, number>;
   pages: Record<string, number>;
   byType: Record<string, { count: number; revenue: number }>;
@@ -281,8 +282,8 @@ export default function AdminDashboard() {
           <p className="text-[10px] sm:text-xs t-muted mt-1">Visits Today</p>
         </div>
         <div className="card-classic p-3 sm:p-5 text-center">
-          <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--jade)" }}>{today ? Math.max(0, today.visits - (today.datacenterVisits || 0)) : "-"}</p>
-          <p className="text-[10px] sm:text-xs t-muted mt-1">Real Visits (est.)</p>
+          <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--jade)" }}>{today?.realVisits ?? "-"}</p>
+          <p className="text-[10px] sm:text-xs t-muted mt-1">真人浏览 Real Visitors</p>
         </div>
         <div className="card-classic p-3 sm:p-5 text-center">
           <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--gold)" }}>{today?.uniqueCountries ?? "-"}</p>
@@ -606,6 +607,7 @@ export default function AdminDashboard() {
               <tr className="t-muted border-b border-stone-100">
                 <th className="text-left py-2 px-2 font-medium whitespace-nowrap w-[11%]">Date</th>
                 <th className="text-right py-2 px-1 font-medium whitespace-nowrap">Visits</th>
+                <th className="text-right py-2 px-1 font-medium whitespace-nowrap">真人</th>
                 <th className="text-right py-2 px-1 font-medium whitespace-nowrap">Trials</th>
                 <th className="text-right py-2 px-1 font-medium whitespace-nowrap">Subs</th>
                 <th className="text-right py-2 px-1 font-medium whitespace-nowrap">取名</th>
@@ -620,6 +622,7 @@ export default function AdminDashboard() {
                   <tr key={r.date} className="border-b border-stone-50 hover:bg-chip/50">
                     <td className="py-2 px-2 t-body whitespace-nowrap">{r.date}</td>
                     <td className="py-2 px-1 text-right whitespace-nowrap" style={{ color: "var(--accent)" }}>{r.visits}</td>
+                    <td className="py-2 px-1 text-right whitespace-nowrap" style={{ color: "var(--jade)" }}>{r.realVisits ?? 0}</td>
                     <td className="py-2 px-1 text-right t-gold font-medium whitespace-nowrap">{r.freeTrials ?? 0}</td>
                     <td className="py-2 px-1 text-right text-indigo-600 font-medium whitespace-nowrap">{r.subscribers ?? 0}</td>
                     {ALL_MODULES.map((m) => (
