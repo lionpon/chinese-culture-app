@@ -46,6 +46,44 @@ function detectSweep(fp: string, path: string): boolean {
   return langs.size >= SWEEP_LANGS;
 }
 
+// 跨指纹监控签名(12/28 用户定 A, 仅统计剔除不拦截):
+// 代理池爬虫每请求换 IP → 同指纹检测失效; 补两个跨指纹特征:
+//   1) 同国家+城市+页面 1 秒内双抓(程序化重试, 实测 8ms 级双抓)
+//   2) 同页面+国家 1 小时内 ≥3 个城市访问(分布式取页)
+// 命中者与 sweeper 同标签(统计剔除 isDatacenter=true), 不加 429 冷却——不伤真实用户。
+const pageCityTsMap = new Map<string, number>();
+const pageCitiesMap = new Map<string, { cities: Set<string>; ts: number }>();
+const DOUBLE_FETCH_MS = 1000;
+const MULTI_CITY_WINDOW_MS = 60 * 60_000;
+const MULTI_CITY_MIN = 3;
+
+function detectCrossFingerprint(country: string, city: string, page: string, referrer: string): boolean {
+  const now = Date.now();
+  let hit = false;
+  // 签名1: 同城同页 1 秒内双抓
+  if (city) {
+    const key1 = `${country}|${city}|${page}`;
+    const last = pageCityTsMap.get(key1);
+    if (last !== undefined && now - last <= DOUBLE_FETCH_MS) hit = true;
+    pageCityTsMap.set(key1, now);
+    if (pageCityTsMap.size > 10000) pageCityTsMap.clear();
+  }
+  // 签名2: 同页同国 1 小时内 ≥3 城市(仅直接访问无引荐——真实搜索流量有 referrer,不误伤)
+  if (!referrer) {
+    const key2 = `${country}|${page}`;
+    let entry = pageCitiesMap.get(key2);
+    if (!entry || now - entry.ts > MULTI_CITY_WINDOW_MS) {
+      entry = { cities: new Set([city]), ts: now };
+      pageCitiesMap.set(key2, entry);
+    } else {
+      entry.cities.add(city);
+      if (entry.cities.size >= MULTI_CITY_MIN) hit = true;
+    }
+    if (pageCitiesMap.size > 5000) pageCitiesMap.clear();
+  }
+  return hit;
+}
+
 function classifyUA(ua: string): string {
   if (!ua) return "";
   const u = ua.toLowerCase();
@@ -160,6 +198,7 @@ export async function POST(req: NextRequest) {
     const sweepFp = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sweepFpRaw)))).map(b => b.toString(16).padStart(2, "0")).join("");
     const uaRaw = req.headers.get("user-agent") || "";
     const isSweeper = detectSweep(sweepFp, storedPage);
+    const isMonitor = detectCrossFingerprint(country, city, storedPage, referrer);
     const aiBot = isAiBot(uaRaw);
     // 冷却检查: 清扫命中或高频 → 后续 429
     const nowMs = Date.now();
@@ -188,7 +227,7 @@ export async function POST(req: NextRequest) {
     if (cooldownMap.size > 5000) { cooldownMap.clear(); }
 
     await prisma.visit.create({
-      data: { page: storedPage, country, city, region, referrer, isDatacenter: isDC || isSweeper, uaClass: isSweeper ? "sweeper" : aiBot ? "ai-bot" : classifyUA(uaRaw) },
+      data: { page: storedPage, country, city, region, referrer, isDatacenter: isDC || isSweeper || isMonitor, uaClass: (isSweeper || isMonitor) ? "sweeper" : aiBot ? "ai-bot" : classifyUA(uaRaw) },
     });
 
     return NextResponse.json({ ok: true });
