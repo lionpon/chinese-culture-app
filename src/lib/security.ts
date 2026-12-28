@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { BASE_HOST } from "@/lib/config";
 
-// 可信客户端 IP: 取 XFF 末段(边缘代理附加的最后一跳), 防止客户端伪造首段绕过限流/白名单
+// 可信客户端 IP: 实测 Render 把真实客户端 IP 放在 XFF 首段(12/28 排查恢复原取法;
+// 取末段会拦掉所有正常访问)。优先 cf-connecting-ip(将来若接 Cloudflare),否则 XFF 首段。
 export function clientIp(req: NextRequest): string {
-  const xff = req.headers.get("x-forwarded-for") || "";
-  const parts = xff.split(",").map(s => s.trim()).filter(Boolean);
-  if (parts.length) return parts[parts.length - 1];
-  return req.headers.get("cf-connecting-ip") || "";
+  return (
+    req.headers.get("cf-connecting-ip") ||
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    ""
+  );
 }
 
 // ── In-memory rate limiter (per-IP, resets on restart) ──
