@@ -202,6 +202,8 @@ PayPal Standard Checkout，支持信用卡支付。
 
 - **说明书同步惯例(12/27 用户定)**:音箱/机器人等任何功能的**优化与新操作方法,默认同步更新多语言安装与使用说明书**(docs/speaker-kit/INSTALL-*.md 与 /speaker 系列页面),不允许只改功能不改说明。桌面交付物 = **五语言合订本一份**(.txt/.docx,国际惯例:一份说明书含 5 种语言),由 `scripts/gen-speaker-manuals.py` 一键重生成(默认只出合订本;`--singles` 才追加单语版),功能/政策变更后重跑即可桌面同步。
 
+- **/admin IP 白名单(12/28 用户定)**:中间件拦截 /admin 与 /api/admin/*,仅 ADMIN_IP_WHITELIST(逗号分隔,支持 IPv4/IPv6 精确与 CIDR)内 IP 可访问,其余 404;未配置不拦截(超管鉴权兜底)。**IP 变动维护**:改 .env.local 后跑 `node scripts/render-env-manage.cjs set ADMIN_IP_WHITELIST`(本机直连 Render API,被锁也能自救)。
+
 ## 近期状态 (2026-12-25)
 
 - **线上版本**：`51f0c11`（uk 政策页翻译 + 全站邮箱统一；生产已验证）
