@@ -33,7 +33,15 @@ async function syncRender(value) {
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({ value }),
   });
-  console.log("Render PUT:", res.status, "(改环境变量会自动触发部署,约 1-2 分钟生效)");
+  console.log("Render PUT:", res.status);
+  // 实测(12/29): Render 改环境变量不会自动重新部署,必须手动触发(中间件在构建时烘焙白名单)
+  const dep = await fetch(`https://api.render.com/v1/services/${service}/deploys`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({}),
+  });
+  const dj = await dep.json();
+  console.log("触发部署:", dep.status, dj?.id || dj?.deploy?.id || "", "(约 2-3 分钟生效,生效前 /admin 仍会是 404)");
 }
 
 (async () => {
