@@ -7,6 +7,14 @@ import { cnyGreetings } from "@/data/cny-greetings";
 import { cnyDays } from "@/data/cny-traditions";
 import { prisma } from "@/lib/db";
 import { getCitation } from "@/data/hexagram-citations";
+import { hexagramApplications } from "@/data/hexagram-applications";
+
+// 日卦的「今日应用」(12/30 用户定: 理念联系实际,工作/生活各一段); uk 未生成 → 复用 en
+function applyToday(id: number, lang: string): string {
+  const app = hexagramApplications[id]?.[lang as "zh" | "en" | "ru" | "ja"] ?? hexagramApplications[id]?.en;
+  if (!app) return "";
+  return `\n今日应用——工作:${app.work}生活:${app.life}`;
+}
 
 export type BotAction =
   | { kind: "daily_hexagram" }
@@ -90,7 +98,7 @@ export async function runBotAction(a: BotAction, lang: "zh" | "ru" | "ja" | "en"
   switch (a.kind) {
     case "daily_hexagram": {
       const r = performDivination({ method: "random" as never });
-      return buildHexagramText(r, lang, false);
+      return buildHexagramText(r, lang, false) + applyToday(r.mainHexagram.id, lang);
     }
     case "divination": {
       const r = performDivination({ method: "random" as never, question: a.question });

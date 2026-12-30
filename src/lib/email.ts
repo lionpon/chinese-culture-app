@@ -6,6 +6,7 @@ import {
   judgmentJa, judgmentRu,
   adviceJa, adviceRu,
 } from "@/data/hexagram-content";
+import { hexagramApplications } from "@/data/hexagram-applications";
 
 function getDailyHexagram() {
   const now = new Date();
@@ -21,6 +22,7 @@ function getDailyHexagram() {
   const id = result.mainHexagram.id;
 
   return {
+    id: result.mainHexagram.id,
     nameZh: result.mainHexagram.nameZh,
     nameEn: result.mainHexagram.nameEn,
     pinyin: result.mainHexagram.pinyin,
@@ -40,10 +42,10 @@ function getDailyHexagram() {
  * 两个独立发送器（AutoDailyReport 首次页面渲染 / /api/cron 定时任务）并发调用时只有一方能抢到。
  * 表不存在或 DB 异常时返回 false（宁可不发也不重复发）。
  */
-async function claimDailyEmailSlot(date: string): Promise<boolean> {
+async function claimDailyEmailSlot(date: string, timezone: string): Promise<boolean> {
   try {
     const rows = await prisma.$queryRawUnsafe<{ date: string }[]>(
-      `INSERT INTO "DailyEmailLog" ("date") VALUES ('${date}') ON CONFLICT ("date") DO NOTHING RETURNING "date"`
+      `INSERT INTO "DailyEmailLog" ("date", "timezone") VALUES ('${date}', '${timezone}') ON CONFLICT ("date", "timezone") DO NOTHING RETURNING "date"`
     );
     return rows.length > 0;
   } catch (err) {
@@ -53,11 +55,12 @@ async function claimDailyEmailSlot(date: string): Promise<boolean> {
 }
 
 /**
- * Sends a daily I Ching hexagram digest email via Resend to ALL subscribers.
- * Also CCs CONTACT_EMAIL as admin copy.
- * Dedup guard: at most one email per UTC date (DailyEmailLog slot claim).
+ * Sends the daily I Ching hexagram digest via Resend to subscribers of ONE timezone
+ * (12/30 用户定: 每个订阅者在本地时间上午 9 点收到,互不打扰)。
+ * Admin copy (CONTACT_EMAIL) 跟随东八区批次。
+ * Dedup guard: 每 (UTC 日期, 时区) 最多一封 (DailyEmailLog 抢占)。
  */
-export async function sendDailyHexagramEmail(): Promise<boolean> {
+export async function sendDailyHexagramEmailForTimezone(timezone: string, dateStr: string): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.log("[email] Resend not configured — skipping daily digest");
@@ -65,33 +68,34 @@ export async function sendDailyHexagramEmail(): Promise<boolean> {
   }
 
   try {
-    // Query all subscribers
+    // 只取该时区的活跃订阅者
     let subscribers: { email: string }[] = [];
     try {
-      subscribers = await prisma.subscriber.findMany({ select: { email: true }, where: { active: true } });
+      subscribers = await prisma.subscriber.findMany({ select: { email: true }, where: { active: true, timezone } });
     } catch (dbErr) {
       console.error("[email] DB query failed:", String(dbErr));
       subscribers = [];
     }
 
-    const adminEmail = process.env.CONTACT_EMAIL;
     const allRecipients = new Set<string>();
-    if (adminEmail) allRecipients.add(adminEmail);
+    if (timezone === "+08:00") {
+      const adminEmail = process.env.CONTACT_EMAIL;
+      if (adminEmail) allRecipients.add(adminEmail);
+    }
     for (const s of subscribers) allRecipients.add(s.email);
 
     if (allRecipients.size === 0) {
-      console.log("[email] No recipients — skipping");
+      console.log(`[email] No recipients in ${timezone} — skipping`);
       return false;
     }
 
     const recipientList = Array.from(allRecipients);
-    console.log(`[email] Sending to ${recipientList.length} subscriber(s)`);
+    console.log(`[email] tz=${timezone} sending to ${recipientList.length} subscriber(s)`);
 
-    // 每日仅一封：先抢占名额，抢不到说明今天已发过（另一发送器或重试）
-    const dateStr = new Date().toISOString().slice(0, 10);
-    const claimed = await claimDailyEmailSlot(dateStr);
+    // 每 (日期, 时区) 仅一封: 抢占式去重
+    const claimed = await claimDailyEmailSlot(dateStr, timezone);
     if (!claimed) {
-      console.log(`[email] Daily digest already sent for ${dateStr} — skipping`);
+      console.log(`[email] Digest already sent for ${dateStr}@${timezone} — skipping`);
       return false;
     }
 
@@ -112,10 +116,15 @@ export async function sendDailyHexagramEmail(): Promise<boolean> {
       .map((lang) => {
         const d = langData[lang];
         const path = lang === "en" ? "" : `/${lang}`;
+        // 今日应用(12/30 用户定: 理念联系实际,工作/生活各一段); ko 复用 ja
+        const appLang = lang === "ko" ? "ja" : lang;
+        const app = hexagramApplications[h.id]?.[appLang as "zh" | "en" | "ru" | "ja"];
         return [
           `<h3 style="margin:16px 0 8px;color:#5c3a28">${langLabels[lang]}: ${h.nameZh} — ${d.name}</h3>`,
           `<p style="margin:4px 0;color:#8b7355;font-style:italic">"${d.judgment.slice(0, 200)}"</p>`,
           `<p style="margin:4px 0;color:#3d2b1f">${d.advice.slice(0, 300)}...</p>`,
+          `<p style="margin:6px 0 0;color:#5c3a28">💼 ${app?.work || ""}</p>`,
+          `<p style="margin:2px 0;color:#5c3a28">🏡 ${app?.life || ""}</p>`,
           `<p style="margin:8px 0"><a href="${BASE_URL}${path}/daily/${dateStr}" style="color:#5c3a28">Full reading →</a></p>`,
         ].join("\n");
       })

@@ -8,6 +8,13 @@ interface EmailCaptureFormProps {
   source: "zodiac-calculator" | "five-elements-test" | "divination" | "naming" | "calendar" | "dream-interpretation" | "dream-ai" | "zodiac-match" | "daily-fortune" | "name-preview" | "quick-oracle";
 }
 
+function browserTimezoneOffset(): string {
+  const off = -new Date().getTimezoneOffset();
+  const sign = off >= 0 ? "+" : "-";
+  const abs = Math.abs(off);
+  return `${sign}${String(Math.floor(abs / 60)).padStart(2, "0")}:${String(abs % 60).padStart(2, "0")}`;
+}
+
 export default function EmailCaptureForm({ source }: EmailCaptureFormProps) {
   const t = useTranslations("tools");
   const [email, setEmail] = useState("");
@@ -23,7 +30,7 @@ export default function EmailCaptureForm({ source }: EmailCaptureFormProps) {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), source }),
+        body: JSON.stringify({ email: email.trim(), source, timezone: browserTimezoneOffset() }),
       });
       if (res.ok) {
         setStatus("success");

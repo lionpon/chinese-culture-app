@@ -1,0 +1,17 @@
+name: Hourly Hexagram by Timezone
+
+on:
+  schedule:
+    # 每小时整点后 5 分触发 = 各时区 9 点批次的最晚兜底(时区偏移均为整点/半点)
+    - cron: '5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  hexagram:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send 9am-local hexagram batches
+        run: |
+          curl -sS --retry 2 --retry-delay 10 --max-time 60 \
+            "https://www.culture-of-china.com/api/cron-hourly" | \
+            python3 -m json.tool 2>/dev/null || cat

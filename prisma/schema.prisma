@@ -50,6 +50,7 @@ model Subscriber {
   source    String
   tenant    String   @default("culture-of-china")
   active    Boolean  @default(true)
+  timezone  String   @default("+08:00")
   createdAt DateTime @default(now())
 }
 
@@ -69,8 +70,12 @@ model ProgrammaticArticle {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model DailyEmailLog {
-  date   String   @id
-  sentAt DateTime @default(now()) @db.Timestamp(6)
+  id       String   @id @default(cuid())
+  date     String
+  timezone String   @default("+08:00")
+  sentAt   DateTime @default(now()) @db.Timestamp(6)
+
+  @@unique([date, timezone])
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.

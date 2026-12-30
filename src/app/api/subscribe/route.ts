@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { email, source, zodiac, action } = body as { email?: string; source?: string; zodiac?: string; action?: string };
+    const { email, source, zodiac, action, timezone } = body as { email?: string; source?: string; zodiac?: string; action?: string; timezone?: string };
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "invalid_email" }, { status: 400 });
@@ -47,10 +47,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "invalid_zodiac" }, { status: 400 });
     }
 
+    // 时区(12/30 用户定): 订阅者本地 9 点收卦;浏览器传 UTC 偏移(如 +08:00),非法/缺省 → 东八区
+    const tzValid = /^[+-]\d{2}:\d{2}$/.test(timezone || "");
+    const tz = tzValid ? timezone : "+08:00";
+
     await prisma.subscriber.upsert({
       where: { email },
-      update: { source, zodiac: source === "goat-2027" ? zodiac : null },
-      create: { email, source, zodiac: source === "goat-2027" ? zodiac : null },
+      update: { source, zodiac: source === "goat-2027" ? zodiac : null, timezone: tz },
+      create: { email, source, zodiac: source === "goat-2027" ? zodiac : null, timezone: tz },
     });
 
     const resendApiKey = process.env.RESEND_API_KEY;

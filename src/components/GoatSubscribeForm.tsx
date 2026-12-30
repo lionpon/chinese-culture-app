@@ -2,6 +2,13 @@
 import { useState } from "react";
 
 // 月运订阅表单 — 生肖页内嵌:email + 固定生肖,POST /api/subscribe (source=goat-2027)
+function browserTimezoneOffset(): string {
+  const off = -new Date().getTimezoneOffset();
+  const sign = off >= 0 ? "+" : "-";
+  const abs = Math.abs(off);
+  return `${sign}${String(Math.floor(abs / 60)).padStart(2, "0")}:${String(abs % 60).padStart(2, "0")}`;
+}
+
 export default function GoatSubscribeForm({ zodiac, ui }: { zodiac: string; ui: { title: string; sub: string; placeholder: string; button: string; success: string; error: string } }) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
@@ -14,7 +21,7 @@ export default function GoatSubscribeForm({ zodiac, ui }: { zodiac: string; ui: 
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source: "goat-2027", zodiac }),
+        body: JSON.stringify({ email, source: "goat-2027", zodiac, timezone: browserTimezoneOffset() }),
       });
       setState(res.ok ? "done" : "error");
     } catch { setState("error"); }

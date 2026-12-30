@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateReport } from "@/lib/report";
 import { pingSitemaps } from "@/lib/sitemap-ping";
-import { sendDailyHexagramEmail } from "@/lib/email";
 import { runPurchaseRecovery } from "@/lib/purchase-recovery";
 import { syncNflResultsFromEspn } from "@/lib/nfl-espn";
 import { sendGoatMonthlyFortunes } from "@/lib/goat-monthly-mail";
@@ -87,13 +86,7 @@ export async function GET(req: NextRequest) {
     results.sitemaps = { error: String(err) };
   }
 
-  // 3. Send daily email digest via Resend
-  try {
-    const emailOk = await sendDailyHexagramEmail();
-    results.email = emailOk ? "sent" : "skipped";
-  } catch (err) {
-    results.email = { error: String(err) };
-  }
+  // 3. 每日卦邮件已迁移到 /api/cron-hourly 按时区分批发送(12/30 用户定: 各订阅者本地 9 点)
 
   // 4. Telegram push (needs auth via token)
   const token = req.nextUrl.searchParams.get("token");
