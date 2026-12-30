@@ -65,11 +65,14 @@ export async function buildPhraseList(limit = 20): Promise<PhraseEntry[]> {
     orderBy: { createdAt: "desc" },
     take: limit,
   });
-  return articles.map(a => ({
-    slug: a.slug,
-    phrase: pickPhrase(a.title, a.intro),
-    url: `https://www.culture-of-china.com/insights/${a.slug}`,
-  }));
+  const seen = new Set<string>();
+  return articles
+    .map(a => ({
+      slug: a.slug,
+      phrase: pickPhrase(a.title, a.intro),
+      url: `https://www.culture-of-china.com/insights/${a.slug}`,
+    }))
+    .filter(e => (seen.has(e.phrase) ? false : (seen.add(e.phrase), true)));
 }
 
 export async function runPlagiarismWatch(): Promise<{ checked: number; hits: PlagiarismHit[] } | { skipped: string }> {

@@ -29,10 +29,12 @@ function pickPhrase(title, intro) {
     orderBy: { createdAt: "desc" },
     take: 20,
   });
-  console.log(`=== 最近 ${articles.length} 篇已发布文章 ===\n`);
+  const seen = new Set();
+  const uniq = articles.map(a => ({ a, p: pickPhrase(a.title, a.intro) })).filter(x => seen.has(x.p) ? false : (seen.add(x.p), true));
+  console.log(`=== 最近 ${articles.length} 篇已发布文章(去重后 ${uniq.length} 句) ===\n`);
   if (!gseKey && !key) {
     console.log("=== 关键句清单(粘贴到 Google 逐条查,全句匹配非本站 = 实锤) ===\n");
-    for (const a of articles) console.log(`- "${pickPhrase(a.title, a.intro)}"\n  原页: https://www.culture-of-china.com/insights/${a.slug}\n`);
+    for (const x of uniq) console.log(`- "${x.p}"\n  原页: https://www.culture-of-china.com/insights/${x.a.slug}\n`);
     console.log("(设置 GSE_API_KEY+GSE_CX(Google,免费100次/天) 或 BING_API_KEY 后自动查重)");
     await p.$disconnect();
     return;
