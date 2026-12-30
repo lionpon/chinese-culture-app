@@ -6,6 +6,7 @@ import "../globals.css";
 import AppProvider from "@/components/AppProvider";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import AutoDailyReport from "@/components/AutoDailyReport";
+import BotWidget from "@/components/BotWidget";
 import JsonLd from "@/components/JsonLd";
 import CanonicalHead from "@/components/CanonicalHead";
 import NavMenu from "@/components/NavMenu";
@@ -136,6 +137,8 @@ export default async function LocaleLayout({ children, params }: Props) {
           <Suspense fallback={null}>
             <AutoDailyReport />
           </Suspense>
+          {/* AI 机器人全站挂载(12/30 定: 原仅首页=3.5%流量,搜索落地的95%访客看不到 → 零使用根因) */}
+          <BotWidget />
           <CanonicalHead locale={params.locale} />
           <JsonLd />
           <AppProvider>

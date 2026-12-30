@@ -20,7 +20,11 @@ export default function BotWidget() {
   const [typing, setTyping] = useState(false);
   const [listening, setListening] = useState(false);
   const [interacted, setInteracted] = useState(false);
-  const [teaser, setTeaser] = useState(true);
+  // 引导气泡每会话只弹一次(12/30 全站挂载后翻页不重复骚扰)
+  const [teaser, setTeaser] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return sessionStorage.getItem("cc_bot_teaser") !== "1";
+  });
   const recRef = useRef<{ stop: () => void } | null>(null);
   const sessionRef = useRef<string>(typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2));
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -31,11 +35,15 @@ export default function BotWidget() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [msgs, typing]);
 
-  // 首访引导气泡: 8 秒后自动消失; 用户点开即永久关闭
+  // 首访引导气泡: 8 秒后自动消失; 用户点开即永久关闭(每会话只弹一次)
   useEffect(() => {
-    const t = setTimeout(() => setTeaser(false), 8000);
+    if (!teaser) return;
+    const t = setTimeout(() => {
+      setTeaser(false);
+      try { sessionStorage.setItem("cc_bot_teaser", "1"); } catch {}
+    }, 8000);
     return () => clearTimeout(t);
-  }, []);
+  }, [teaser]);
 
   function startVoice() {
     const w = window as unknown as { webkitSpeechRecognition?: new () => { lang: string; interimResults: boolean; onresult: (e: { results: { [i: number]: { [j: number]: { transcript: string } } } }) => void; onend: () => void; start: () => void; stop: () => void } };
@@ -104,6 +112,10 @@ export default function BotWidget() {
       }, delay);
     }
   }
+
+  // 中控/admin 路径不显示机器人(12/30 全站挂载后排他)
+  const isAdminPath = typeof window !== "undefined" && /\/admin/.test(window.location.pathname);
+  if (isAdminPath) return null;
 
   return (
     <>
