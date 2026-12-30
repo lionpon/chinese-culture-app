@@ -113,9 +113,11 @@ export default function BotWidget() {
     }
   }
 
-  // 中控/admin 路径不显示机器人(12/30 全站挂载后排他)
+  // 中控/admin 路径不显示机器人(12/30 全站挂载后排他); mounted 门控保证 admin 的 SSR HTML 也不带机器人,无闪屏
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const isAdminPath = typeof window !== "undefined" && /\/admin/.test(window.location.pathname);
-  if (isAdminPath) return null;
+  if (!mounted || isAdminPath) return null;
 
   return (
     <>
