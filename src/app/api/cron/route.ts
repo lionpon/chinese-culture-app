@@ -229,5 +229,34 @@ export async function GET(req: NextRequest) {
     results.goatMonthly = { error: String(err) };
   }
 
+  // 11. 反抄袭每日监测(12/30 用户定「密切监控,拦截抄我们的」): 命中即邮件告警,处置走 PIRACY_LEDGER
+  try {
+    const { runPlagiarismWatch } = await import("@/lib/plagiarism");
+    const watch = await runPlagiarismWatch();
+    if ("hits" in watch && watch.hits.length > 0) {
+      const apiKey = process.env.RESEND_API_KEY;
+      if (apiKey) {
+        const lines = watch.hits.slice(0, 10).map(h => `- ${h.slug}\n  疑似搬运: ${h.url}\n  "${h.snippet}"`).join("\n");
+        await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+          body: JSON.stringify({
+            from: "Chinese Culture Studio <noreply@culture-of-china.com>",
+            to: ["22728717@qq.com"],
+            subject: `[反抄袭警报] 今日查重发现 ${watch.hits.length} 条疑似全句匹配`,
+            text: `今日自动查重 ${watch.checked} 篇,发现疑似搬运:\n\n${lines}\n\n处置流程见 PIRACY_LEDGER.md:存证(截图+HTML+WHOIS)→ DMCA 主机商 → 搜索引擎移除 → Lumen 备案。`,
+          }),
+        });
+        results.plagiarismWatch = { checked: watch.checked, hitCount: watch.hits.length, emailSent: true };
+      } else {
+        results.plagiarismWatch = { checked: watch.checked, hitCount: watch.hits.length, emailSent: false, note: "RESEND_API_KEY missing" };
+      }
+    } else {
+      results.plagiarismWatch = "hits" in watch ? { checked: watch.checked, hitCount: 0 } : watch;
+    }
+  } catch (err) {
+    results.plagiarismWatch = { error: String(err) };
+  }
+
   return NextResponse.json(results);
 }
