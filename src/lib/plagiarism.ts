@@ -1,9 +1,35 @@
 // 反抄袭每日监测(12/30 用户定「密切监控」): 内容库驱动查重。
-// 取最近 N 篇已发布文章,抽出独特句做 Bing 精确匹配(引号全句),命中非本站域名 = 疑似搬运。
-// 无 BING_API_KEY 时返回 skipped(cron 静默跳过,不报错)。
+// 取最近 N 篇已发布文章,抽出独特句做搜索引擎精确匹配(引号全句),命中非本站域名 = 疑似搬运。
+// 引擎: Google Custom Search(主, 免费 100 次/天, GSE_API_KEY + GSE_CX) → Bing(备用, 若配了 BING_API_KEY)。
+// 两个都未配置时返回 skipped(cron 静默跳过,不报错)。
 import { prisma } from "@/lib/db";
 
 const OWN_HOSTS = ["culture-of-china.com", "chineseculture.app"];
+
+interface SearchHit { url?: string; snippet?: string }
+
+async function searchGoogle(q: string): Promise<SearchHit[]> {
+  const key = process.env.GSE_API_KEY || "";
+  const cx = process.env.GSE_CX || "";
+  const r = await fetch(
+    `https://www.googleapis.com/customsearch/v1?key=${encodeURIComponent(key)}&cx=${encodeURIComponent(cx)}&q=${encodeURIComponent(q)}&num=10`,
+    { signal: AbortSignal.timeout(20000) },
+  );
+  if (!r.ok) return [];
+  const j = await r.json();
+  return (j.items || []).map((it: { link?: string; snippet?: string }) => ({ url: it.link, snippet: it.snippet }));
+}
+
+async function searchBing(q: string): Promise<SearchHit[]> {
+  const key = process.env.BING_API_KEY || "";
+  const r = await fetch(
+    `https://api.bing.microsoft.com/v7.0/search?q=${encodeURIComponent(q)}&count=10&mkt=en-US`,
+    { headers: { "Ocp-Apim-Subscription-Key": key }, signal: AbortSignal.timeout(20000) },
+  );
+  if (!r.ok) return [];
+  const j = await r.json();
+  return (j.webPages?.value || []).map((v: { url?: string; snippet?: string }) => ({ url: v.url, snippet: v.snippet }));
+}
 
 export interface PlagiarismHit {
   slug: string;
@@ -25,9 +51,31 @@ function pickPhrase(title: string, intro: string): string {
   return title.trim();
 }
 
+export interface PhraseEntry {
+  slug: string;
+  phrase: string;
+  url: string;
+}
+
+/** 关键句清单(每周手动查重用): 最近 N 篇的独特句 + 原文链接,零成本无任何 API */
+export async function buildPhraseList(limit = 20): Promise<PhraseEntry[]> {
+  const articles = await prisma.programmaticArticle.findMany({
+    where: { status: "published" },
+    select: { slug: true, title: true, intro: true },
+    orderBy: { createdAt: "desc" },
+    take: limit,
+  });
+  return articles.map(a => ({
+    slug: a.slug,
+    phrase: pickPhrase(a.title, a.intro),
+    url: `https://www.culture-of-china.com/insights/${a.slug}`,
+  }));
+}
+
 export async function runPlagiarismWatch(): Promise<{ checked: number; hits: PlagiarismHit[] } | { skipped: string }> {
-  const key = process.env.BING_API_KEY || "";
-  if (!key) return { skipped: "BING_API_KEY missing" };
+  const hasGoogle = !!(process.env.GSE_API_KEY && process.env.GSE_CX);
+  const hasBing = !!process.env.BING_API_KEY;
+  if (!hasGoogle && !hasBing) return { skipped: "GSE_API_KEY/GSE_CX and BING_API_KEY missing" };
 
   const articles = await prisma.programmaticArticle.findMany({
     where: { status: "published" },
@@ -40,12 +88,8 @@ export async function runPlagiarismWatch(): Promise<{ checked: number; hits: Pla
   for (const a of articles) {
     const q = `"${pickPhrase(a.title, a.intro)}"`;
     try {
-      const r = await fetch(`https://api.bing.microsoft.com/v7.0/search?q=${encodeURIComponent(q)}&count=10&mkt=en-US`, {
-        headers: { "Ocp-Apim-Subscription-Key": key },
-      });
-      if (!r.ok) continue;
-      const j = await r.json();
-      const found = (j.webPages?.value || []).filter((v: { url?: string }) => v.url && !OWN_HOSTS.some(h => v.url!.includes(h)));
+      const raw = hasGoogle ? await searchGoogle(q) : await searchBing(q);
+      const found = raw.filter(v => v.url && !OWN_HOSTS.some(h => v.url!.includes(h)));
       for (const h of found.slice(0, 5)) {
         hits.push({ slug: a.slug, url: h.url || "", snippet: (h.snippet || "").slice(0, 120) });
       }

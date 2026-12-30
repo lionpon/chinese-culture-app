@@ -222,9 +222,10 @@ export async function GET(req: NextRequest) {
     results.goatMonthly = { error: String(err) };
   }
 
-  // 11. 反抄袭每日监测(12/30 用户定「密切监控,拦截抄我们的」): 命中即邮件告警,处置走 PIRACY_LEDGER
+  // 11. 反抄袭监测(12/30 用户定「密切监控」,12/30 晚降级为手动方案):
+  //    有搜索密钥(GSE/Bing)时每日自动查重命中即告警;无密钥时每周一自动发「关键句清单」邮件,用户手动粘贴 Google 查
   try {
-    const { runPlagiarismWatch } = await import("@/lib/plagiarism");
+    const { runPlagiarismWatch, buildPhraseList } = await import("@/lib/plagiarism");
     const watch = await runPlagiarismWatch();
     if ("hits" in watch && watch.hits.length > 0) {
       const apiKey = process.env.RESEND_API_KEY;
@@ -246,6 +247,29 @@ export async function GET(req: NextRequest) {
       }
     } else {
       results.plagiarismWatch = "hits" in watch ? { checked: watch.checked, hitCount: 0 } : watch;
+      // 无密钥 → 每周一发关键句清单(手动查重模式,零成本)
+      if ("skipped" in watch && new Date().getUTCDay() === 1) {
+        const apiKey = process.env.RESEND_API_KEY;
+        if (apiKey) {
+          const phrases = await buildPhraseList(20);
+          const lines = phrases.map((p2, i) => `${i + 1}. "${p2.phrase}"\n   原页: ${p2.url}`).join("\n");
+          await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+            body: JSON.stringify({
+              from: "Chinese Culture Studio <noreply@culture-of-china.com>",
+              to: ["22728717@qq.com"],
+              subject: "[反抄袭周检] 本周关键句清单(手动查重)",
+              text: `本周自动生成 ${phrases.length} 条关键句,请在浏览器粘贴 Google 逐条查(引号完整粘贴):全句匹配且非本站 = 实锤。
+
+${lines}
+
+处置流程见 PIRACY_LEDGER.md:存证(截图+HTML+WHOIS)→ DMCA 主机商 → 搜索引擎移除 → Lumen 备案。`,
+            }),
+          });
+          results.plagiarismWatch = { mode: "weekly-manual", phraseCount: phrases.length, emailSent: true };
+        }
+      }
     }
   } catch (err) {
     results.plagiarismWatch = { error: String(err) };

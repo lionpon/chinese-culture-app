@@ -4,6 +4,8 @@
 //   无 key: 输出关键句清单,供手动粘贴 Google 查重
 const { PrismaClient } = require("@prisma/client");
 const p = new PrismaClient();
+const gseKey = process.env.GSE_API_KEY || "";
+const gseCx = process.env.GSE_CX || "";
 const key = process.env.BING_API_KEY || "";
 const OWN_HOSTS = ["culture-of-china.com", "chineseculture.app"];
 
@@ -28,10 +30,10 @@ function pickPhrase(title, intro) {
     take: 20,
   });
   console.log(`=== 最近 ${articles.length} 篇已发布文章 ===\n`);
-  if (!key) {
+  if (!gseKey && !key) {
     console.log("=== 关键句清单(粘贴到 Google 逐条查,全句匹配非本站 = 实锤) ===\n");
     for (const a of articles) console.log(`- "${pickPhrase(a.title, a.intro)}"\n  原页: https://www.culture-of-china.com/insights/${a.slug}\n`);
-    console.log("(设置 BING_API_KEY 后自动查重;免费档申请: Azure 门户 → Bing Search v7 → F0)");
+    console.log("(设置 GSE_API_KEY+GSE_CX(Google,免费100次/天) 或 BING_API_KEY 后自动查重)");
     await p.$disconnect();
     return;
   }
@@ -40,12 +42,20 @@ function pickPhrase(title, intro) {
   for (const a of articles) {
     const q = `"${pickPhrase(a.title, a.intro)}"`;
     try {
-      const r = await fetch(`https://api.bing.microsoft.com/v7.0/search?q=${encodeURIComponent(q)}&count=10&mkt=en-US`, {
-        headers: { "Ocp-Apim-Subscription-Key": key },
-      });
-      if (!r.ok) { console.log(`? ${a.slug} HTTP ${r.status}`); continue; }
-      const j = await r.json();
-      const hits = (j.webPages?.value || []).filter(v => v.url && !OWN_HOSTS.some(h => v.url.includes(h)));
+      let hits = [];
+      if (gseKey && gseCx) {
+        const r = await fetch(`https://www.googleapis.com/customsearch/v1?key=${encodeURIComponent(gseKey)}&cx=${encodeURIComponent(gseCx)}&q=${encodeURIComponent(q)}&num=10`);
+        if (!r.ok) { console.log(`? ${a.slug} Google HTTP ${r.status}`); continue; }
+        const j = await r.json();
+        hits = (j.items || []).map(v => ({ url: v.link, snippet: v.snippet })).filter(v => v.url && !OWN_HOSTS.some(h => v.url.includes(h)));
+      } else {
+        const r = await fetch(`https://api.bing.microsoft.com/v7.0/search?q=${encodeURIComponent(q)}&count=10&mkt=en-US`, {
+          headers: { "Ocp-Apim-Subscription-Key": key },
+        });
+        if (!r.ok) { console.log(`? ${a.slug} Bing HTTP ${r.status}`); continue; }
+        const j = await r.json();
+        hits = (j.webPages?.value || []).filter(v => v.url && !OWN_HOSTS.some(h => v.url.includes(h)));
+      }
       if (hits.length) {
         total += hits.length;
         console.log(`⚠️ ${a.slug} 疑似被搬:`);
