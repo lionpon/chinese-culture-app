@@ -18,6 +18,19 @@ interface ReportData {
   subscribersBySource: Record<string, number>;
 }
 
+// 智能分页窗口: 首页/末页 + 当前页±1 + 省略号,任何总页数都一行放得下(9 个元素以内)
+function pageWindow(current: number, total: number): (number | "…")[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const out: (number | "…")[] = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  if (start > 2) out.push("…");
+  for (let p = start; p <= end; p++) out.push(p);
+  if (end < total - 1) out.push("…");
+  out.push(total);
+  return out;
+}
+
 const COUNTRY_NAMES: Record<string, string> = {
   US: "United States", GB: "United Kingdom", CA: "Canada", AU: "Australia",
   DE: "Germany", FR: "France", JP: "Japan", KR: "South Korea", CN: "China",
@@ -365,13 +378,18 @@ export default function AdminDashboard() {
               <p className="text-xs t-muted">No data yet.</p>
             )}
           </div>
-          {today?.pages && Object.keys(today.pages).length > 10 && (
-            <div className="flex flex-wrap justify-center gap-1 mt-3">
-              {Array.from({ length: Math.ceil(Object.keys(today.pages).length / 10) }, (_, i) => (
-                <button key={i} onClick={() => setPagesPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: pagesPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: pagesPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
+          {today?.pages && Object.keys(today.pages).length > 10 && (() => {
+            const total = Math.ceil(Object.keys(today.pages).length / 10);
+            return (
+            <div className="flex flex-wrap justify-center items-center gap-1 mt-3">
+              <button onClick={() => setPagesPage(p => Math.max(1, p - 1))} disabled={pagesPage <= 1} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: "var(--bg-surface-hover)", color: "var(--text-muted)", opacity: pagesPage <= 1 ? 0.4 : 1 }}>‹</button>
+              {pageWindow(pagesPage, total).map((p2, i) => p2 === "…" ? <span key={"e" + i} className="px-1 text-[11px] t-muted">…</span> : (
+                <button key={p2} onClick={() => setPagesPage(p2)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: pagesPage === p2 ? "var(--gold)" : "var(--bg-surface-hover)", color: pagesPage === p2 ? "var(--bg-deep)" : "var(--text-muted)" }}>{p2}</button>
               ))}
+              <button onClick={() => setPagesPage(p => Math.min(total, p + 1))} disabled={pagesPage >= total} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: "var(--bg-surface-hover)", color: "var(--text-muted)", opacity: pagesPage >= total ? 0.4 : 1 }}>›</button>
             </div>
-          )}
+            );
+          })()}
         </div>
 
         {/* Revenue by Type */}
@@ -440,13 +458,18 @@ export default function AdminDashboard() {
               ))}
             </div>
           )}
-          {botSessions.length > 8 && (
-            <div className="flex flex-wrap justify-center gap-1 mt-3">
-              {Array.from({ length: Math.ceil(botSessions.length / 8) }, (_, i) => (
-                <button key={i} onClick={() => setBotPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: botPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: botPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
+          {botSessions.length > 8 && (() => {
+            const total = Math.ceil(botSessions.length / 8);
+            return (
+            <div className="flex flex-wrap justify-center items-center gap-1 mt-3">
+              <button onClick={() => setBotPage(p => Math.max(1, p - 1))} disabled={botPage <= 1} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: "var(--bg-surface-hover)", color: "var(--text-muted)", opacity: botPage <= 1 ? 0.4 : 1 }}>‹</button>
+              {pageWindow(botPage, total).map((p2, i) => p2 === "…" ? <span key={"e" + i} className="px-1 text-[11px] t-muted">…</span> : (
+                <button key={p2} onClick={() => setBotPage(p2)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: botPage === p2 ? "var(--gold)" : "var(--bg-surface-hover)", color: botPage === p2 ? "var(--bg-deep)" : "var(--text-muted)" }}>{p2}</button>
               ))}
+              <button onClick={() => setBotPage(p => Math.min(total, p + 1))} disabled={botPage >= total} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: "var(--bg-surface-hover)", color: "var(--text-muted)", opacity: botPage >= total ? 0.4 : 1 }}>›</button>
             </div>
-          )}
+            );
+          })()}
         </div>
 
       {/* Free Trials Detail Section */}
@@ -671,13 +694,18 @@ export default function AdminDashboard() {
             </tbody>
           </table>
         </div>
-        {subsList.length > 10 && (
-          <div className="flex flex-wrap justify-center gap-1 mt-3">
-            {Array.from({ length: Math.ceil(subsList.length / 10) }, (_, i) => (
-              <button key={i} onClick={() => setSubsPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: subsPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: subsPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
+        {subsList.length > 10 && (() => {
+          const total = Math.ceil(subsList.length / 10);
+          return (
+          <div className="flex flex-wrap justify-center items-center gap-1 mt-3">
+            <button onClick={() => setSubsPage(p => Math.max(1, p - 1))} disabled={subsPage <= 1} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: "var(--bg-surface-hover)", color: "var(--text-muted)", opacity: subsPage <= 1 ? 0.4 : 1 }}>‹</button>
+            {pageWindow(subsPage, total).map((p2, i) => p2 === "…" ? <span key={"e" + i} className="px-1 text-[11px] t-muted">…</span> : (
+              <button key={p2} onClick={() => setSubsPage(p2)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: subsPage === p2 ? "var(--gold)" : "var(--bg-surface-hover)", color: subsPage === p2 ? "var(--bg-deep)" : "var(--text-muted)" }}>{p2}</button>
             ))}
+            <button onClick={() => setSubsPage(p => Math.min(total, p + 1))} disabled={subsPage >= total} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: "var(--bg-surface-hover)", color: "var(--text-muted)", opacity: subsPage >= total ? 0.4 : 1 }}>›</button>
           </div>
-        )}
+          );
+        })()}
       </div>
 
       {/* Daily Social Posts */}
