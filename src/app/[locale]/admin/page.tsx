@@ -366,9 +366,9 @@ export default function AdminDashboard() {
             )}
           </div>
           {today?.pages && Object.keys(today.pages).length > 10 && (
-            <div className="flex justify-center gap-1 mt-3">
+            <div className="flex flex-wrap justify-center gap-1 mt-3">
               {Array.from({ length: Math.ceil(Object.keys(today.pages).length / 10) }, (_, i) => (
-                <button key={i} onClick={() => setPagesPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minHeight: "2rem", backgroundColor: pagesPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: pagesPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
+                <button key={i} onClick={() => setPagesPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: pagesPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: pagesPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
               ))}
             </div>
           )}
@@ -441,9 +441,9 @@ export default function AdminDashboard() {
             </div>
           )}
           {botSessions.length > 8 && (
-            <div className="flex justify-center gap-1 mt-3">
+            <div className="flex flex-wrap justify-center gap-1 mt-3">
               {Array.from({ length: Math.ceil(botSessions.length / 8) }, (_, i) => (
-                <button key={i} onClick={() => setBotPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minHeight: "2rem", backgroundColor: botPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: botPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
+                <button key={i} onClick={() => setBotPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: botPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: botPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
               ))}
             </div>
           )}
@@ -672,9 +672,9 @@ export default function AdminDashboard() {
           </table>
         </div>
         {subsList.length > 10 && (
-          <div className="flex justify-center gap-1 mt-3">
+          <div className="flex flex-wrap justify-center gap-1 mt-3">
             {Array.from({ length: Math.ceil(subsList.length / 10) }, (_, i) => (
-              <button key={i} onClick={() => setSubsPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minHeight: "2rem", backgroundColor: subsPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: subsPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
+              <button key={i} onClick={() => setSubsPage(i + 1)} className="px-2 py-1 rounded-lg text-[11px]" style={{ minWidth: "1.6rem", minHeight: "2rem", backgroundColor: subsPage === i + 1 ? "var(--gold)" : "var(--bg-surface-hover)", color: subsPage === i + 1 ? "var(--bg-deep)" : "var(--text-muted)" }}>{i + 1}</button>
             ))}
           </div>
         )}
