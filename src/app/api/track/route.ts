@@ -43,7 +43,9 @@ function detectSweep(fp: string, path: string): boolean {
   let langs = entry.pages.get(stem);
   if (!langs) { langs = new Set(); entry.pages.set(stem, langs); }
   langs.add(langOf(path));
-  return langs.size >= SWEEP_LANGS;
+  // 12/31 加强: /speaker 系列被重点盯梢,同指纹同页 ≥2 语言即判定(常规页仍 ≥4)
+  const minLangs = /^\/?speaker/.test(stem) ? 2 : SWEEP_LANGS;
+  return langs.size >= minLangs;
 }
 
 // 跨指纹监控签名(12/28 用户定 A, 仅统计剔除不拦截):
@@ -216,6 +218,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, skipped: "cooldown" }, { status: 429 });
     }
     if (isSweeper) { cooldownMap.set(sweepFp, nowMs + COOLDOWN_MS); }
+    // 12/31 加强: 跨指纹签名(双抓/多城接力)命中同样 429 冷却 30 分钟(原仅统计剔除)
+    if (isMonitor) { cooldownMap.set(sweepFp, nowMs + COOLDOWN_MS); }
     // 高频检测(对非 AI 白名单指纹)
     if (!aiBot) {
       let f = freqMap.get(sweepFp);

@@ -1,0 +1,22 @@
+name: Weekly Plagiarism AI Check
+
+on:
+  schedule:
+    # 每周一 01:30 UTC = 09:30 北京(排在每日 cron 之后)
+    - cron: '30 1 * * 1'
+  workflow_dispatch:
+
+jobs:
+  plagiarism:
+    runs-on: ubuntu-latest
+    steps:
+      - name: AI web check chunk 1/2
+        run: |
+          curl -sS --max-time 90 \
+            "https://www.culture-of-china.com/api/cron-plagiarism-ai?chunk=0" | \
+            python3 -m json.tool 2>/dev/null || cat
+      - name: AI web check chunk 2/2
+        run: |
+          curl -sS --max-time 90 \
+            "https://www.culture-of-china.com/api/cron-plagiarism-ai?chunk=1" | \
+            python3 -m json.tool 2>/dev/null || cat

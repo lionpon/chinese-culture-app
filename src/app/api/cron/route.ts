@@ -247,7 +247,7 @@ export async function GET(req: NextRequest) {
       }
     } else {
       results.plagiarismWatch = "hits" in watch ? { checked: watch.checked, hitCount: 0 } : watch;
-      // 无密钥 → 每周一发关键句清单(手动查重模式,零成本)
+      // 无 GSE/Bing 密钥 → 每周一发关键句清单邮件兜底(AI 联网查重由独立端点 /api/cron-plagiarism-ai 每周一跑,避免 Render 请求超时)
       if ("skipped" in watch && new Date().getUTCDay() === 1) {
         const apiKey = process.env.RESEND_API_KEY;
         if (apiKey) {
