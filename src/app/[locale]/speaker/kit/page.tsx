@@ -23,6 +23,7 @@ export default function SpeakerKitPage({ params, searchParams }: { params: { loc
       <SpeakerLangPills current={lang} pathname="/speaker/kit" />
       <a href="/api/speaker-kit-download" className="inline-block btn-primary px-5 py-3 rounded-xl text-sm font-semibold mb-4" style={{ minHeight: "2.5rem" }}>{t.downloadBtn}</a>
       <p className="text-sm mb-3" style={{ color: "var(--text-muted)" }}>{t.intro}</p>
+      <p className="text-sm mb-4" style={{ color: "var(--gold)" }}>💬 {t.botHint}</p>
       <div className="rounded-xl border p-3 mb-6 text-center" style={{ borderColor: "var(--gold)", backgroundColor: "var(--gold-subtle)" }}>
         <p className="text-sm font-bold" style={{ color: "var(--gold)" }}>{t.banner}</p>
       </div>

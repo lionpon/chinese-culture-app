@@ -82,6 +82,7 @@ export default function SpeakerPage({ params, searchParams }: { params: { locale
       </section>
 
       <p className="text-center text-xs mb-8" style={{ color: "var(--text-muted)" }}>{t.support} <span className="t-gold">contact@culture-of-china.com</span></p>
+      <p className="text-center text-sm mb-8" style={{ color: "var(--gold)" }}>💬 {t.botHint}</p>
 
       <GuideCTA href="/goat-2027" service="divination" />
     </div>

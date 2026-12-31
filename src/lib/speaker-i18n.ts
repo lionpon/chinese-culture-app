@@ -40,6 +40,7 @@ export interface SpeakerPageCopy {
   tokenBody1: string;
   tokenBody2: string;
   upgradeLink: string;
+  botHint: string;
   support: string;
 }
 
@@ -66,6 +67,7 @@ export const speakerPage: Record<SpeakerLang, SpeakerPageCopy> = {
     tokenBody1: "自建路径请发邮件到 ",
     tokenBody2: "(写明名字和用途)——我们 24 小时内签发你的专属 token(哈希存储,明文只显示一次)。商用升级页:",
     upgradeLink: "/speaker/upgrade",
+    botHint: "装不好?点击右下角的 AI 助手,手把手教你安装音箱技能。",
     support: "技术支持:",
   },
   en: {
@@ -90,6 +92,7 @@ export const speakerPage: Record<SpeakerLang, SpeakerPageCopy> = {
     tokenBody1: "For the self-hosted path, write to ",
     tokenBody2: " with your name and intended use — we will issue your dedicated token (stored hashed; shown to you once). Commercial upgrade:",
     upgradeLink: "/speaker/upgrade",
+    botHint: "Stuck during setup? Ask the AI assistant in the bottom-right corner — it will walk you through the install.",
     support: "Support:",
   },
   ru: {
@@ -114,6 +117,7 @@ export const speakerPage: Record<SpeakerLang, SpeakerPageCopy> = {
     tokenBody1: "Для своего навыка напишите на ",
     tokenBody2: "(имя и цель) — выдадим ваш токен в течение 24 часов (хранится хэшем, показывается один раз). Коммерческий апгрейд:",
     upgradeLink: "/speaker/upgrade",
+    botHint: "Застряли при установке? Спросите ИИ-ассистента в правом нижнем углу — он проведёт по шагам.",
     support: "Поддержка:",
   },
   ja: {
@@ -138,6 +142,7 @@ export const speakerPage: Record<SpeakerLang, SpeakerPageCopy> = {
     tokenBody1: "自作スキルは ",
     tokenBody2: " に名前と用途を書いて送信——24時間以内に専用トークンを発行(ハッシュ保存、一度だけ表示)。商用アップグレード:",
     upgradeLink: "/speaker/upgrade",
+    botHint: "設定で迷ったら、右下の AI アシスタントが手取り足取り案内します。",
     support: "サポート:",
   },
   uk: {
@@ -162,6 +167,7 @@ export const speakerPage: Record<SpeakerLang, SpeakerPageCopy> = {
     tokenBody1: "Для власного навику напишіть на ",
     tokenBody2: "(ім'я та мета) — видамо ваш токен протягом 24 годин (зберігається хешем, показується один раз). Комерційний апгрейд:",
     upgradeLink: "/speaker/upgrade",
+    botHint: "Застрягли під час встановлення? Запитайте AI-асистента в правому нижньому кутку — він проведе покроково.",
     support: "Підтримка:",
   },
 };
@@ -185,6 +191,7 @@ export interface KitPageCopy {
   s4Title: string;
   steps: string[];
   compliance: string;
+  botHint: string;
   support: string;
   back: string;
 }
@@ -215,6 +222,7 @@ export const kitPage: Record<SpeakerLang, KitPageCopy> = {
       "提交认证,然后对着音箱开口 🎙️",
     ],
     compliance: "技能侧合规(平台政策)由技能所有者负责;API 侧由我们负责。全部采用公开开源技术,无专有或专利组件。完整安全设计见公开仓库 SPEAKER_SECURITY.md。",
+    botHint: "装不好?点击右下角的 AI 助手,手把手教你安装音箱技能。",
     support: "技术支持:",
     back: "← 返回音箱主页",
   },
@@ -243,6 +251,7 @@ export const kitPage: Record<SpeakerLang, KitPageCopy> = {
       "Submit for certification, then ask your speaker 🎙️",
     ],
     compliance: "Skill-side compliance (platform policies) is the skill owner's responsibility; the API side is ours. All technology used is public open-source — no proprietary or patented components. Full security design: SPEAKER_SECURITY.md in the public repo.",
+    botHint: "Stuck during setup? Ask the AI assistant in the bottom-right corner — it will walk you through the install.",
     support: "Support:",
     back: "← Back to speaker page",
   },
@@ -271,6 +280,7 @@ export const kitPage: Record<SpeakerLang, KitPageCopy> = {
       "Отправьте на сертификацию и спросите свою колонку 🎙️",
     ],
     compliance: "Соответствие навыка политикам платформы — ответственность владельца навыка; API-сторона — наша. Используются только открытые технологии, без проприетарных или запатентованных компонентов. Полный дизайн безопасности: SPEAKER_SECURITY.md в публичном репозитории.",
+    botHint: "Застряли при установке? Спросите ИИ-ассистента в правом нижнем углу — он проведёт по шагам.",
     support: "Поддержка:",
     back: "← Назад на страницу колонки",
   },
@@ -299,6 +309,7 @@ export const kitPage: Record<SpeakerLang, KitPageCopy> = {
       "審査に提出し、スピーカーに話しかける 🎙️",
     ],
     compliance: "スキル側のコンプライアンス(プラットフォームポリシー)はスキル所有者の責任、API 側は当方。使用技術はすべて公開オープンソース——専有・特許コンポーネントなし。セキュリティ設計の詳細は公開リポジトリの SPEAKER_SECURITY.md。",
+    botHint: "設定で迷ったら、右下の AI アシスタントが手取り足取り案内します。",
     support: "サポート:",
     back: "← スピーカーページに戻る",
   },
@@ -327,6 +338,7 @@ export const kitPage: Record<SpeakerLang, KitPageCopy> = {
       "Надішліть на сертифікацію і запитайте свою колонку 🎙️",
     ],
     compliance: "Відповідність навику політикам платформи — відповідальність власника навику; API-сторона — наша. Використовуються лише відкриті технології, без пропрієтарних чи запатентованих компонентів. Повний дизайн безпеки: SPEAKER_SECURITY.md у публічному репозиторії.",
+    botHint: "Застрягли під час встановлення? Запитайте AI-асистента в правому нижньому кутку — він проведе покроково.",
     support: "Підтримка:",
     back: "← Назад на сторінку колонки",
   },
