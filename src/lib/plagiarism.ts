@@ -65,14 +65,21 @@ export async function buildPhraseList(limit = 20): Promise<PhraseEntry[]> {
     orderBy: { createdAt: "desc" },
     take: limit,
   });
-  const seen = new Set<string>();
-  return articles
+  // 音箱线静态独特句(12/31 加入: 爬虫重点盯梢对象,固定随周检一起查)
+  const SPEAKER_PHRASES: PhraseEntry[] = [
+    { slug: "speaker-home", phrase: "Ask Your Fortune Out Loud", url: "https://www.culture-of-china.com/speaker" },
+    { slug: "speaker-security", phrase: "Six-layer anti-clone: certificate / trial gate / quota gate / rate cooling / DMCA", url: "https://www.culture-of-china.com/speaker/kit" },
+    { slug: "speaker-pricing", phrase: "Free trial: 10 calls/day × 7 days; commercial $9.9 / 30 days", url: "https://www.culture-of-china.com/speaker/upgrade" },
+  ];
+  const seen = new Set<string>(SPEAKER_PHRASES.map(e => e.phrase));
+  return [...SPEAKER_PHRASES, ...articles
     .map(a => ({
       slug: a.slug,
       phrase: pickPhrase(a.title, a.intro),
       url: `https://www.culture-of-china.com/insights/${a.slug}`,
     }))
-    .filter(e => (seen.has(e.phrase) ? false : (seen.add(e.phrase), true)));
+    .filter(e => (seen.has(e.phrase) ? false : (seen.add(e.phrase), true)))
+    .slice(0, 20)];
 }
 
 export async function runPlagiarismWatch(): Promise<{ checked: number; hits: PlagiarismHit[] } | { skipped: string }> {
