@@ -69,7 +69,7 @@ export async function buildPhraseList(limit = 20, offset = 0): Promise<PhraseEnt
   // 音箱线静态独特句(12/31 加入: 爬虫重点盯梢对象,固定随周检一起查)
   const HOME_PHRASES: PhraseEntry[] = [
     { slug: "home-about", phrase: "Algorithmic cultural interpretations from classical Chinese texts", url: "https://www.culture-of-china.com/" },
-    { slug: "home-tools", phrase: "Chinese naming, I Ching divination, auspicious date selection, and dream interpretation", url: "https://www.culture-of-china.com/" },
+    { slug: "home-about2", phrase: "Grounded in classical texts. Free preview available.", url: "https://www.culture-of-china.com/" },
   ];
   const SPEAKER_PHRASES: PhraseEntry[] = [
     { slug: "speaker-home", phrase: "Ask Your Fortune Out Loud", url: "https://www.culture-of-china.com/speaker" },
@@ -128,14 +128,15 @@ export async function runAiWebCheck(limit = 5, offset = 0): Promise<{ checked: n
         body: JSON.stringify({
           model: "perplexity/sonar",
           max_tokens: 400,
-          messages: [{ role: "user", content: `Search the web for the exact phrase: "${p.phrase}"
-Report ONLY webpages OUTSIDE culture-of-china.com and chineseculture.app that contain this exact phrase. Output format per match: URL then one-line snippet. If no outside site contains it, output exactly: NONE` }],
+          messages: [{ role: "user", content: `Search the web for the EXACT phrase: "${p.phrase}"
+Report ONLY webpages OUTSIDE culture-of-china.com and chineseculture.app that contain this EXACT phrase verbatim. Do NOT list similar or partial matches, and do NOT list sites that merely discuss the same topic. If no outside site contains the exact phrase, output exactly: NONE` }],
         }),
         signal: AbortSignal.timeout(90000),
       });
       const j = await r.json();
       const text = j.choices?.[0]?.message?.content || "";
-      if (text.trim().toUpperCase() !== "NONE") {
+      const denial = /no exact match|none found|could not find|no outside site|^\s*none\b/i.test(text.trim());
+      if (!denial) {
         const urls = text.match(/https?:\/\/[^\s\)]+/g) || [];
         if (urls.length) {
           for (const u of urls.slice(0, 3)) hits.push({ slug: p.slug, url: u, snippet: text.replace(/\s+/g, " ").slice(0, 120) });
