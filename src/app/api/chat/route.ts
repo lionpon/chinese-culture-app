@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
     }
     else if (/(祝福|greeting|拜年|happy new year|春节快乐)/i.test(t)) action = { kind: "greeting", relationship: t.match(/friend|family|colleague|partner/)?.[0] };
     else if (/(习俗|tradition|custom|lunar new year day|春节)/i.test(t)) action = { kind: "festival_info" };
-    else if (/(在哪里|怎么用|where|how do i|导航|去哪)/i.test(t)) action = { kind: "site_help" };
+    else if (/(在哪里|怎么用|where|how do i|导航|去哪)/i.test(t) && !/(alexa|google assistant|speaker|skill|音箱|智能音箱|语音技能|安装技能)/i.test(t)) action = { kind: "site_help" };
     else if (/(起名|取名|名字|中文名|name for|chinese name|baby name)/i.test(t)) {
       const dMatch = t.match(/\d{4}-\d{2}-\d{2}/);
       const gMatch = t.match(/女|female|girl|f|男|male|boy|m/i);
