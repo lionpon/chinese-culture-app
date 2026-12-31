@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
         from: "Chinese Culture Studio <noreply@culture-of-china.com>",
-        to: ["22728717@qq.com"],
+        to: ["contact@culture-of-china.com"],
         subject: hits.length > 0
           ? `[反抄袭警报] AI 联网查重(${chunk + 1}/2)发现 ${hits.length} 条疑似匹配`
           : `[反抄袭周检] AI 联网查重(${chunk + 1}/2)完成,无匹配`,

@@ -47,7 +47,7 @@ export async function GET(req: NextRequest) {
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
           body: JSON.stringify({
             from: "Chinese Culture Studio <noreply@culture-of-china.com>",
-            to: ["22728717@qq.com"],
+            to: ["contact@culture-of-china.com"],
             subject: `[续费提醒] culture-of-china.com 域名 ${daysLeft} 天后到期`,
             text: `域名 culture-of-china.com 将于 2027-06-11 到期（注册商 Dynadot），剩余 ${daysLeft} 天。请及时续费，避免整站不可访问。详情见 RENEWAL_LEDGER.md。`,
           }),
@@ -236,7 +236,7 @@ export async function GET(req: NextRequest) {
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
           body: JSON.stringify({
             from: "Chinese Culture Studio <noreply@culture-of-china.com>",
-            to: ["22728717@qq.com"],
+            to: ["contact@culture-of-china.com"],
             subject: `[反抄袭警报] 今日查重发现 ${watch.hits.length} 条疑似全句匹配`,
             text: `今日自动查重 ${watch.checked} 篇,发现疑似搬运:\n\n${lines}\n\n处置流程见 PIRACY_LEDGER.md:存证(截图+HTML+WHOIS)→ DMCA 主机商 → 搜索引擎移除 → Lumen 备案。`,
           }),
@@ -258,7 +258,7 @@ export async function GET(req: NextRequest) {
             headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
             body: JSON.stringify({
               from: "Chinese Culture Studio <noreply@culture-of-china.com>",
-              to: ["22728717@qq.com"],
+              to: ["contact@culture-of-china.com"],
               subject: "[反抄袭周检] 本周关键句清单(手动查重)",
               text: `本周自动生成 ${phrases.length} 条关键句,请在浏览器粘贴 Google 逐条查(引号完整粘贴):全句匹配且非本站 = 实锤。
 
