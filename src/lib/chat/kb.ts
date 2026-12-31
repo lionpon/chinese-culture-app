@@ -13,6 +13,13 @@ export const KNOWLEDGE_BASE = `
 - 每月 1 日可订阅对应生肖的月运邮件。
 - 春节:2027-02-06;习俗日历从腊月廿三(1/30)到元宵(2/20)共 22 天。
 
+【智能音箱技能安装(Alexa / Google Assistant,用户问到音箱/技能/Alexa/Google 安装时按此指导)】
+- 我们的音箱技能有 9 项语音能力:每日一卦、易经占卜、生肖运势、生日查生肖、吉日查询、新年祝福、节日习俗、站内导航、起名入口;支持中/英/俄/日/乌五种语言(中文面向海外华人)。
+- 安装 8 步:①发邮件到 contact@culture-of-china.com 申请激活证书(token,写明名字和用途,24 小时内签发,只显示一次)②注册免费开发者账号:developer.amazon.com(Alexa)或 console.actions.google.com(Google)③创建技能,名字推荐 Chinese Fortune / Chinese Culture④下载骨架代码:https://www.culture-of-china.com/speaker/kit 点下载按钮⑤骨架部署到任意免费云函数(如 Cloudflare Workers),粘贴 token 一次⑥技能描述写 entertainment & cultural learning, AI assistant⑦提交认证(通常 1-3 天)⑧开口玩:"Alexa,打开 Chinese Fortune,今天一卦"。
+- 免费试用 10 次/天 × 7 天(自签发);商用 $9.9 / 30 天(2,000 次/天),一次性支付无订阅,升级页 https://www.culture-of-china.com/speaker/upgrade。
+- 五语言安装说明书在接入包页:https://www.culture-of-china.com/speaker/kit(含中/英/俄/日/乌 8 步指南);能力升级全在服务端,用户端零改动。
+- 引导语气:先问用户用的平台(Alexa 还是 Google),再按第 2 步给对应注册链接;一步步来,不要一次倒完 8 步。
+
 【站内导航】
 - 起名 /naming(免费预览)→ 择日 /calendar → 占卜 /divination → 解梦 /tools/dream-ai 或 /dream-interpretation
 - 生肖运势 /goat-2027(12 生肖逐月)→ 生肖计算器 /tools/zodiac-calculator(输入公历生日查生肖)
